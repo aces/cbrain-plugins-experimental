@@ -1,8 +1,21 @@
 
-class DRMAA_Minc2Jiv < DRMAATask
+#
+# CBRAIN Project
+#
+# DrmaaTask subclass
+#
+# Original author: Pierre Rioux
+#
+# $Id$
+#
 
-  def setup(params = {})
-    mincfile_id  = params[:id]
+class DrmaaMinc2jiv < DrmaaTask
+
+  Revision_info="$Id$"
+
+  def setup
+    params       = self.params
+    mincfile_id  = params[:mincfile_id]
     mincfile     = Userfile.find(mincfile_id)
     unless mincfile
       self.addlog("Could not find active record entry for userfile #{mincfile_id}")
@@ -13,45 +26,51 @@ class DRMAA_Minc2Jiv < DRMAATask
     true
   end
 
-  def drmaa_commands(params = {})
+  def drmaa_commands
+    params       = self.params
     [
+      "export PATH=\"/usr/local/bic/bin:\"$PATH",
       "minc2jiv.pl -output_path . in.mnc",
+      "sleep 5"
     ]
   end
 
-  def save_results(params = {})
-    mincfile_id  = params[:id]
+  def save_results
+    params       = self.params
+    mincfile_id  = params[:mincfile_id]
     mincfile     = Userfile.find(mincfile_id)
     tmpheader_file  = "in.header"
     tmprawbyte_file = "in.raw_byte.gz"
 
     unless (File.exists?(tmpheader_file) && File.exists?(tmprawbyte_file))
-      self.addlog("Could not find resultfiles #{tmpheader_file} && #{tmprawbyte_file}."
+      self.addlog("Could not find resultfiles #{tmpheader_file} && #{tmprawbyte_file}.")
       return false
     end
 
-    owner_id           = mincfile.owner_id
-    orig_plainbasename = mincfile.base_name.sub(/\.mnc$/,"")
+    user_id            = mincfile.user_id
+    orig_plainbasename = mincfile.name.sub(/\.mnc$/,"")
     numsaves = 0
 
     headerfile = Userfile.new(
-      :owner_id  => owner_id,
-      :base_name => orig_plainbasename + ".header",
+      :user_id   => user_id,
+      :name      => orig_plainbasename + ".header",
       :content   => File.read(tmpheader_file)
     )
     if headerfile.save
       numsaves += 1
+      headerfile.move_to_child_of(mincfile)
     else
       self.addlog("Could not save back result file '#{headerfile.basename}'.")
     end
 
     rawbytefile = Userfile.new(
-        :owner_id  => owner_id,
-        :base_name => orig_plainbasename + ".raw_byte.gz",
-        :content   => File.read(tmprawbyte_file)
+      :user_id   => user_id,
+      :name      => orig_plainbasename + ".raw_byte.gz",
+      :content   => File.read(tmprawbyte_file)
     )
     if rawbytefile.save
       numsaves += 1
+      rawbytefile.move_to_child_of(mincfile)
     else
       self.addlog("Could not save back result file '#{rawbytefile.basename}'.")
     end
