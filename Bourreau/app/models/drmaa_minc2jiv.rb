@@ -61,7 +61,7 @@ class DrmaaMinc2jiv < DrmaaTask
       headerfile.move_to_child_of(mincfile)
       self.addlog("Saved new header file #{headerfile.name}")
     else
-      self.addlog("Could not save back result file '#{headerfile.basename}'.")
+      self.addlog("Could not save back result file '#{headerfile.name}'.")
     end
 
     rawbytefile = Userfile.new(
@@ -74,7 +74,7 @@ class DrmaaMinc2jiv < DrmaaTask
       rawbytefile.move_to_child_of(mincfile)
       self.addlog("Saved new rawbyte file #{rawbytefile.name}")
     else
-      self.addlog("Could not save back result file '#{rawbytefile.basename}'.")
+      self.addlog("Could not save back result file '#{rawbytefile.name}'.")
     end
 
     return(numsaves == 2 ? true : false)
