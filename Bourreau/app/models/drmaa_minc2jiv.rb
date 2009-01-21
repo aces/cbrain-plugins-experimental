@@ -37,8 +37,10 @@ class DrmaaMinc2jiv < DrmaaTask
 
   def save_results
     params       = self.params
-    mincfile_id  = params[:mincfile_id]
-    mincfile     = Userfile.find(mincfile_id)
+    user_id      = self.user_id
+
+    mincfile_id     = params[:mincfile_id]
+    mincfile        = Userfile.find(mincfile_id)
     tmpheader_file  = "in.header"
     tmprawbyte_file = "in.raw_byte.gz"
 
@@ -47,7 +49,6 @@ class DrmaaMinc2jiv < DrmaaTask
       return false
     end
 
-    user_id            = mincfile.user_id
     orig_plainbasename = mincfile.name.sub(/\.mnc$/,"")
     numsaves = 0
 
