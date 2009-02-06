@@ -61,7 +61,7 @@ class DrmaaMinc2jiv < DrmaaTask
     if headerfile.save
       numsaves += 1
       headerfile.move_to_child_of(mincfile)
-      post_synchronize_userfile(mincfile)
+      post_synchronize_userfile(headerfile)
       self.addlog("Saved new header file #{headerfile.name}")
     else
       self.addlog("Could not save back result file '#{headerfile.name}'.")
@@ -75,7 +75,7 @@ class DrmaaMinc2jiv < DrmaaTask
     if rawbytefile.save
       numsaves += 1
       rawbytefile.move_to_child_of(mincfile)
-      post_synchronize_userfile(mincfile)
+      post_synchronize_userfile(rawbytefile)
       self.addlog("Saved new rawbyte file #{rawbytefile.name}")
     else
       self.addlog("Could not save back result file '#{rawbytefile.name}'.")
