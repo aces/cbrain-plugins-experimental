@@ -53,7 +53,7 @@ class DrmaaMinc2jiv < DrmaaTask
     orig_plainbasename = mincfile.name.sub(/\.mnc$/,"")
     numsaves = 0
 
-    headerfile = Userfile.new(
+    headerfile = SingleFile.new(
       :user_id   => user_id,
       :name      => orig_plainbasename + ".header",
       :content   => File.read(tmpheader_file)
@@ -67,7 +67,7 @@ class DrmaaMinc2jiv < DrmaaTask
       self.addlog("Could not save back result file '#{headerfile.name}'.")
     end
 
-    rawbytefile = Userfile.new(
+    rawbytefile = SingleFile.new(
       :user_id   => user_id,
       :name      => orig_plainbasename + ".raw_byte.gz",
       :content   => File.read(tmprawbyte_file)
