@@ -21,6 +21,7 @@ class DrmaaMinc2jiv < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{mincfile_id}")
       return false
     end
+    pre_synchronize_userfile(mincfile)
     vaultname    = mincfile.vaultname
     File.symlink(vaultname,"in.mnc")
     true
@@ -29,9 +30,9 @@ class DrmaaMinc2jiv < DrmaaTask
   def drmaa_commands
     params       = self.params
     [
-      "export PATH=\"/usr/local/bic/bin:\"$PATH",
+      "source #{CBRAIN::Quarantine_dir}/init.sh",
       "minc2jiv.pl -output_path . in.mnc",
-      "sleep 5"
+      "sleep 25"
     ]
   end
 
@@ -60,6 +61,7 @@ class DrmaaMinc2jiv < DrmaaTask
     if headerfile.save
       numsaves += 1
       headerfile.move_to_child_of(mincfile)
+      post_synchronize_userfile(mincfile)
       self.addlog("Saved new header file #{headerfile.name}")
     else
       self.addlog("Could not save back result file '#{headerfile.name}'.")
@@ -73,6 +75,7 @@ class DrmaaMinc2jiv < DrmaaTask
     if rawbytefile.save
       numsaves += 1
       rawbytefile.move_to_child_of(mincfile)
+      post_synchronize_userfile(mincfile)
       self.addlog("Saved new rawbyte file #{rawbytefile.name}")
     else
       self.addlog("Could not save back result file '#{rawbytefile.name}'.")
