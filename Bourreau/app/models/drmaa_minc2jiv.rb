@@ -32,7 +32,6 @@ class DrmaaMinc2jiv < DrmaaTask
     [
       "source #{CBRAIN::Quarantine_dir}/init.sh",
       "minc2jiv.pl -output_path . in.mnc",
-      "sleep 25"
     ]
   end
 
