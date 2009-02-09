@@ -31,7 +31,7 @@ class DrmaaMinc2jiv < DrmaaTask
     params       = self.params
     [
       "source #{CBRAIN::Quarantine_dir}/init.sh",
-      "minc2jiv.pl -output_path . in.mnc",
+      "minc2jiv.pl -force -output_path . in.mnc",
     ]
   end
 
