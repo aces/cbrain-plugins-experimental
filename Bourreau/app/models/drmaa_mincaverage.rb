@@ -33,10 +33,10 @@ class DrmaaMincaverage < DrmaaTask
   def drmaa_commands
     params       = self.params
     file_names  = Userfile.find(params[:filelist].values).map(&:name).join(" ")
-    outfile = params[:out_name]
+    out_name = params[:out_name]
     [
       "source #{CBRAIN::Quarantine_dir}/init.sh",
-      "mincaverage #{file_names} #{outfile}",
+      "mincaverage #{file_names} #{out_name}",
       "true"
     ]
   end
@@ -44,26 +44,26 @@ class DrmaaMincaverage < DrmaaTask
   def save_results
     params       = self.params
     user_id      = self.user_id
-    outfile = params[:out_name]
+    out_name = params[:out_name]
     
 
-    unless (File.exists?(outfile))
-      self.addlog("Could not find result file #{outfile}.")
+    unless (File.exists?(out_name))
+      self.addlog("Could not find result file #{out_name}.")
       return false
     end
 
 
     outfile = SingleFile.new(
       :user_id   => user_id,
-      :name      => outfile,
-      :content   => File.read(outfile)
+      :name      => out_name,
+      :content   => File.read(out_name)
     )
     if outfile.save
       post_synchronize_userfile(outfile)
-      self.addlog("Saved new average file #{outfile}")
+      self.addlog("Saved new average file #{out_name}")
       return true
     else
-      self.addlog("Could not save back result file '#{outfile}'.")
+      self.addlog("Could not save back result file '#{out_name}'.")
       return false
     end
   end
