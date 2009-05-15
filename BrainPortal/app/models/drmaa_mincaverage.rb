@@ -2,22 +2,39 @@
 #
 # CBRAIN Project
 #
-# DrmaaTask models as ActiveResource
+# DrmaaMincaverage model as ActiveResource
 #
-# Original author: Pierre Rioux
+# Original author: 
 #
-# $Id$
+# $Id: model.rb 207 2009-05-14 19:37:44Z tsherif $
 #
 
 class DrmaaMincaverage < DrmaaTask
 
-  Revision_info="$Id$"
-  
+  Revision_info="$Id: model.rb 207 2009-05-14 19:37:44Z tsherif $"
+
+  #########################################################################
+  #This method should indicate whether or not mincaverage requires 
+  # arguments in order to run. If so the tasks/new view will be rendered
+  # before the mincaverage job is sent to the cluster.
+  #########################################################################
   def self.has_args?
-    false
+    true
   end
   
-  def self.launch(params = {})
+  #########################################################################
+  #This method should return a hash containing the default arguments for
+  # mincaverage. These can be used to set up the tasks/new form.
+  #########################################################################
+  def self.get_default_args(params = {})
+    {}
+  end
+
+  #########################################################################
+  #This method actually launches the mincaverage job on the cluster, 
+  # and returns the flash message to be displayed.
+  #########################################################################
+  def self.launch(params)
     file_ids = params[:file_ids]
         
     ma = DrmaaMincaverage.new
@@ -30,3 +47,4 @@ class DrmaaMincaverage < DrmaaTask
     "Started mincaverage.\n"  #flash message
   end
 end
+
