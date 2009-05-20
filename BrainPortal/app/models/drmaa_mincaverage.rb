@@ -26,8 +26,15 @@ class DrmaaMincaverage < DrmaaTask
   #This method should return a hash containing the default arguments for
   # mincaverage. These can be used to set up the tasks/new form.
   #########################################################################
-  def self.get_default_args(params = {})
-    {}
+  def self.get_default_args(params = {})    
+    args = {}
+    if params[:file_ids].size == 1
+      args[:copy_header] = true
+    else
+      args[:copy_header] = false
+    end
+    
+    args
   end
 
   #########################################################################
@@ -36,12 +43,12 @@ class DrmaaMincaverage < DrmaaTask
   #########################################################################
   def self.launch(params)
     file_ids = params[:file_ids]
-        
+                
     ma = DrmaaMincaverage.new
     filehash = {}
     file_ids.each_with_index{ |id, i| filehash[i] =  id}
     ma.user_id = Userfile.find(file_ids[0], :include  => :user).user.id
-    ma.params = { :filelist => filehash, :out_name  => "average_#{Time.now.to_i}.mnc" }
+    ma.params = { :filelist => filehash, :out_name  => "average_#{Time.now.to_i}.mnc" }.merge params[:args]
     ma.save
     
     "Started mincaverage.\n"  #flash message
