@@ -55,7 +55,8 @@ class DrmaaMinc2jiv < DrmaaTask
     headerfile = SingleFile.new(
       :user_id   => user_id,
       :name      => orig_plainbasename + ".header",
-      :content   => File.read(tmpheader_file)
+      :content   => File.read(tmpheader_file),
+      :task	 => "Minc2jiv"
     )
     if headerfile.save
       numsaves += 1
@@ -70,6 +71,8 @@ class DrmaaMinc2jiv < DrmaaTask
       :user_id   => user_id,
       :name      => orig_plainbasename + ".raw_byte.gz",
       :content   => File.read(tmprawbyte_file)
+      :task	 => "Minc2jiv"
+
     )
     if rawbytefile.save
       numsaves += 1
