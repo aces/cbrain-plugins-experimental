@@ -34,10 +34,13 @@ class DrmaaMincaverage < DrmaaTask
     params       = self.params
     file_names  = Userfile.find(params[:filelist].values).map(&:name).join(" ")
     out_name = params[:out_name]
+    normalize = params[:normalize] ? "-normalize" : "-nonormalize"
+    copy_header = params[:copy_header] ? "-copy_header" : "-no_copy_header"
+    avg_dim = params[:avg_dim] ? "-avgdim #{params[:avg_dim]}" : ""
+    
     [
       "source #{CBRAIN::Quarantine_dir}/init.sh",
-      "mincaverage #{file_names} #{out_name}",
-      "true"
+      "mincaverage #{file_names} #{out_name} #{normalize} #{copy_header} #{avg_dim}",
     ]
   end
 
