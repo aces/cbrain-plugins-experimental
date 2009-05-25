@@ -27,14 +27,12 @@ class DrmaaMincmath < DrmaaTask
   # mincmath. These can be used to set up the tasks/new form.
   #########################################################################
   def self.get_default_args(params = {})
-
+    mincmath_args = {}
     
-
-    
+        
     mincmath_args = {
-        :add                 => true,       # -add together files
-	    :nocheck_coordinates => true
-      
+        :add   => true,       # -add together files
+	:nocheck_dimensions => true 
         }
     
         {:mincmath_args  => mincmath_args}
