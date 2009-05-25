@@ -70,7 +70,7 @@ class DrmaaMinc2jiv < DrmaaTask
     rawbytefile = SingleFile.new(
       :user_id   => user_id,
       :name      => orig_plainbasename + ".raw_byte.gz",
-      :content   => File.read(tmprawbyte_file)
+      :content   => File.read(tmprawbyte_file),
       :task	 => "Minc2jiv"
 
     )
