@@ -45,7 +45,6 @@
 #      or updates. This will schedule a rsync command to synchronized the
 #      userfile's content back to the BrainPortal's host.
 
-
 class DrmaaCw5filter < DrmaaTask
 
   Revision_info="$Id: drmaa_TEMPLATE.rb 150 2009-03-02 20:45:51Z prioux $"
@@ -100,13 +99,12 @@ class DrmaaCw5filter < DrmaaTask
     input_file_id  = params[:file_ids]
     input_file = Userfile.find(input_file_id)
     out_name =  File.basename(input_file.name, ".bin") + ".cw5"
-    
+    params[:out_name] = out_name 
     
     unless input_file
       self.addlog("Could not find active record entry for userfile #{input_file_id}")
       return false
     end
-    
     
     [
       "source #{CBRAIN::Quarantine_dir}/init.sh",
@@ -120,6 +118,10 @@ class DrmaaCw5filter < DrmaaTask
     user_id      = self.user_id
     out_name = params[:out_name]
 
+    input_file_id  = params[:file_ids]
+    input_file = Userfile.find(input_file_id)
+
+
     unless (File.exists?(out_name))
       self.addlog("Could not find result file #{out_name}.")
       return false
@@ -131,7 +133,8 @@ class DrmaaCw5filter < DrmaaTask
       :content   => File.read(out_name)
     )
     
-    if outfile.save
+   if outfile.save
+      outfile.move_to_child_of(input_file)
       post_synchronize_userfile(outfile)
       self.addlog("Saved new cw5 file #{out_name}")
       return true

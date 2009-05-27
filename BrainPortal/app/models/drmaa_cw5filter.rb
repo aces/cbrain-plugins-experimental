@@ -1,5 +1,3 @@
-
-#
 # CBRAIN Project
 #
 # DrmaaCw5filter model as ActiveResource
@@ -29,9 +27,16 @@ class DrmaaCw5filter < DrmaaTask
   #########################################################################
   def self.get_default_args(params = {})
         
-        filters = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:flt"))
-        probes = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:mls"))
 
+        configuration_col = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:flt"))
+
+       	unless filters = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:flt")) 
+          raise "No filter specify"
+        end
+
+        unless probes = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:mls"))
+          raise "No filter specify"
+        end
 
     {
 	:probes => probes, :filters => filters
@@ -45,16 +50,20 @@ class DrmaaCw5filter < DrmaaTask
   #########################################################################
   def self.launch(params)
     flash = "Flash[:notice] message."
+    file_id = params[:file_ids]
+    probe_id = params[:probe_id] 
+    filter_id = params[:filter_id] 
 
-      file_ids = params[:file_ids]
-                
-    ma = DrmaaMincmath.new
-    filehash = {}
-    file_ids.each_with_index{ |id, i| filehash[i] =  id}
-    ma.user_id = Userfile.find(file_ids[0], :include  => :user).user.id
-    ma.params = { :filelist => filehash, :out_name  => "mincmath_#{Time.now.to_i}.mnc" }.merge params[:args]
-    ma.save
-    
+     
+    userfile = Userfile.find(file_id, :include  => :user)       
+    task = DrmaaCw5filter.new
+       
+    task.user_id = userfile.user.id
+    task.params = { :file_ids => file_id ,:probe_id => probe_id, :filter_id => filter_id }
+    task.save
+       flash += "Started DrmaaCw5filter on file '#{userfile.name}'.\n"
+
+    flash
   end
 end
 

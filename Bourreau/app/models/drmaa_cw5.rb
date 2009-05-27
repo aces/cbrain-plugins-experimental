@@ -1,0 +1,149 @@
+#
+# CBRAIN Project
+#
+# DrmaaTask subclass
+#
+# Original author: Mathieu Desrosiers
+#
+# $Id: drmaa_dcm2mnc.rb 133 2009-02-18 22:01:29Z prioux $
+#
+
+class DrmaaCw5 < DrmaaTask
+
+  Revision_info="$Id: drmaa_dcm2mnc.rb 133 2009-02-18 22:01:29Z prioux $"
+
+  def setup
+
+    params      = self.params
+    optic_colid = params[:file_ids]  # the ID of a FileCollection
+    optic_col   = Userfile.find(optic_colid)
+
+    unless optic_col
+      self.addlog("Could not find active record entry for file collection #{optic_colid}")
+      return false
+    end
+
+    unless optic_col.class.to_s == "FileCollection"
+      self.addlog("Error: ActiveRecord entry #{optic_colid} is not a file collection.")
+      return false
+    end
+
+    vaultname = optic_col.vaultname
+    File.symlink(vaultname,"optic_col")
+    pre_synchronize_userfile(optic_col)
+
+
+    config_colid = params[:configuration_col_id]  # the ID of a FileCollection
+    config_col   = Userfile.find(config_colid)
+
+    unless config_col
+      self.addlog("Could not find active record entry for file collection #{config_colid}")
+      return false
+    end
+
+    unless config_col.class.to_s == "FileCollection"
+      self.addlog("Error: ActiveRecord entry #{config_colid} is not a file collection.")
+      return false
+    end
+
+    vaultname = config_col.vaultname
+    File.symlink(vaultname,"config_col")
+    pre_synchronize_userfile(config_col)
+
+    probe_id  = params[:probe_id]
+    probe_file = Userfile.find(probe_id)
+    unless probe_file
+      self.addlog("Could not find active record entry for userfile #{probe_id}")
+      return false
+    end
+    
+    vaultname    = probe_file.vaultname
+    File.symlink(vaultname, "probe.mls") #I What the name in a variable instead
+    pre_synchronize_userfile(probe_file)
+
+    filter_id  = params[:filter_id]
+    filter_file = Userfile.find(filter_id)
+    unless filter_file
+      self.addlog("Could not find active record entry for userfile #{filter_id}")
+      return false
+    end
+    
+    vaultname    = filter_file.vaultname
+    File.symlink(vaultname, "filter.flt") #I What the name in a variable instead
+    pre_synchronize_userfile(filter_file)
+    	
+
+    Dir.mkdir("result",0700)
+
+    true
+  end
+
+  def drmaa_commands
+    params       = self.params
+    
+    optic_colid = params[:file_ids]  # the ID of a FileCollection
+    optic_col   = Userfile.find(optic_colid)
+    vaultname = optic_col.vaultname
+ 
+    
+    matlab_command = "/opt/share/matlab-7.2/bin/matlab -nojvm -nodesktop -nodisplay -r \"chdir('result'); addpath('../config_col'); addpath('../optic_col'); "
+    cw5_command = ""
+    entry_name = ""
+
+    input_files_pattern = File.join('optic_col','**','*_0[A,B,C,D]00000.bin')
+      
+    input_files = Dir.glob(input_files_pattern)
+    input_files.each do |input_file|
+
+      if entry_name.empty?
+        entry_name = File.basename(input_file)
+        entry_name = entry_name[0..(entry_name.length)-13]
+      end
+      
+      out_name = "result/" + File.basename(input_file, ".bin") + ".cw5" 
+      cw5_command += "cw5filter -o #{out_name} -p probe.mls -f filter.flt #{input_file};\n"      
+    end
+    
+    #grep les ssdcnas
+    ssdcna_scripts_pattern = File.join('config_col','**','ssdcna*.m')
+    ssdcna_scripts = Dir.glob(ssdcna_scripts_pattern)
+    
+    ssdcna_scripts.each do |ssdcna_script|
+      ssdcna =  File.basename(ssdcna_script, ".m")
+      
+      cw5_command += "#{matlab_command} #{ssdcna} #{entry_name}\" </dev/null \n"
+    end
+    
+    [
+      "source #{CBRAIN::Quarantine_dir}/init.sh",
+      "#{cw5_command}"
+    ]
+  end
+
+  def save_results
+    params      = self.params
+    optic_colid = params[:file_ids]  # the ID of a FileCollection
+    optic_col   = Userfile.find(optic_colid)
+    user_id     = self.user_id
+
+    optic_tarresult = "cw5#{self.object_id}.tar"
+    system("tar -cpf #{optic_tarresult} result/*.mat")
+ 
+    opticresult = SingleFile.new(
+      :user_id   => user_id,
+      :name      => optic_tarresult,
+      :content   => File.read(optic_tarresult)
+    )
+
+    if opticresult.save
+      opticresult.move_to_child_of(optic_col)
+      self.addlog("Saved new cw5 result file #{opticresult.name}.")
+      post_synchronize_userfile(opticresult)
+      return true
+    else
+      self.addlog("Could not save back result file '#{opticresult.name}'.")
+      return false
+    end
+ 
+   end
+end
