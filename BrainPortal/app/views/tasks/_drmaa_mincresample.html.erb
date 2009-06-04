@@ -1,0 +1,84 @@
+<!-- 
+   Partial to be rendered for DrmaaMincresample
+-->
+<% title 'Mincresample Parameters' %>
+
+<h1>New Mincresample task</h1>
+
+<%
+     form_tag( '/tasks/create' ) do 
+-%>
+
+<big>Minc Resample Options:</big><BR>
+
+<%= hidden_field_tag :task, 'DrmaaMincresample' %>
+<% params[:file_ids].each do |id| %>
+	<%= hidden_field_tag 'file_ids[]',  id %>
+<% end %>
+
+
+
+<table class="userfiles">
+<tr>   
+<tr>
+	<tr class="list-even">
+  <td>
+	  <table class="userfiles" >
+ <tr>
+         <td>    
+                    Transform the input sampling with the transform.
+          </td>
+           <td>
+                   <%= check_box_tag('resample_args[transformation]', '1', default_args[:resample_args][:transformation]) %>
+           </td>
+   </tr>
+
+		  
+	
+    <tr>
+		<td> 
+	           Sinc option
+               </td>
+	        <td>
+	               <%= check_box_tag('resample_args[sinc]', '1', default_args[:resample_args][:sinc]) %>
+	       </td>
+    </tr>
+
+    </table>
+</td>
+<td rowspan="3">
+  <table class="userfiles" >
+  <tr>
+	<td>
+		Enter the transformation file transform.xfm if you would like to make a transformation:
+	</td>
+	<td>
+		<%= select_tag('resample_args[transformation_id]', options_for_select([""] + params[:file_ids].map{|u| [Userfile.find(u).name, u]}), :include => blank?) %>
+	</td>
+  </tr>
+   <tr>
+        <td>
+		Select the file to be used for the "like" option:
+        </td>
+	<td>
+	  	<%= select_tag ('resample_args[like_id]', options_for_select([""] + params[:file_ids].map{|u| [Userfile.find(u).name, u]})) %>
+		
+  	</td>
+</tr>
+</tr>
+</table>
+</td>
+</td>
+</table>
+
+
+<!-- 
+
+   Render form fields here.
+   Default arguments returned by DrmaaMincresample.get_default_args()
+     are stored in the hash: default_args
+-->
+
+<%= submit_tag 'Start Mincresample' %>
+
+<% end %>

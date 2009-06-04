@@ -54,30 +54,37 @@ class DrmaaMincmath < DrmaaTask
     params = self.params
     filelist  = params[:filelist].values
     filelist.each do |mincfile_id|
-      mincfile     = Userfile.find(mincfile_id)
-      unless mincfile
+    mincfile     = Userfile.find(mincfile_id)
+    unless mincfile
         self.addlog("Could not find active record entry for userfile #{mincfile_id}")
         return false
       end
       pre_synchronize_userfile(mincfile)
       vaultname    = mincfile.vaultname
-      File.symlink(vaultname, mincfile.name)  
-    end
+      File.symlink(vaultname, mincfile.name)
+    end 
     true
   end
 
+
   def drmaa_commands
     params       = self.params
-    user_id      = self.user_id
-    file_names  = Userfile.find(params[:filelist].values).map(&:name).join(" ")
-    [
-      "mincmath",
-      "true"
-    ]
-   out_name = params[:out_name]
+
+   file_names  = Userfile.find(params[:filelist].values).map(&:name).join(" ")
+    
+    mincmath_args= {}
+    add =""
+    no_check_d =""
+
+    add = params[:add] ? "-add" : ""
+    no_check_d = params[:nocheck_dimensions] ? "-nocheck_dimensions" : ""
+    
+    out_name = params[:out_name]
+	self.addlog("Here we go mincmath #{add} #{params[:nocheck_dimensions]} #{file_names} #{out_name}")
+
     [
       "source #{CBRAIN::Quarantine_dir}/init.sh",
-      "mincaverage #{file_names} #{out_name}",
+      "mincmath #{add} #{no_check_d} #{file_names} #{out_name}",
       "true"
     ]
   end

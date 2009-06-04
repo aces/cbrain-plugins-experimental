@@ -30,9 +30,11 @@ class DrmaaMincmath < DrmaaTask
     mincmath_args = {}
     
         
-    mincmath_args = {
-        :add   => true,       # -add together files
-	:nocheck_dimensions => true 
+    file_ids = params[:file_ids]
+   
+    mincmaith_args = {
+        :add   			=> true,       # -add together files
+	:nocheck_dimensions 	=> true 
         }
     
         {:mincmath_args  => mincmath_args}
@@ -48,7 +50,7 @@ class DrmaaMincmath < DrmaaTask
     mincmath_args = params[:mincmath_args]
                 
     task = DrmaaMincmath.new
-    filehash = {}
+    filehash = {} 
     file_ids.each_with_index{ |id, i| filehash[i] =  id}
     task.user_id = Userfile.find(file_ids[0], :include  => :user).user.id
     task.params = {:filelist => filehash, :out_name  => "mincmath_#{Time.now.to_i}.mnc" }.merge params[:mincmath_args] 
