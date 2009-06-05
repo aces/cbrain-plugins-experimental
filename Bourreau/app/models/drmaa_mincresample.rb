@@ -85,17 +85,36 @@ class DrmaaMincresample < DrmaaTask
 
   def setup
     params = self.params
-    mincfile_id  = params[:mincfile_id]
-    mincfile     = Userfile.find(mincfile_id)
-      unless mincfile
-        self.addlog("Could not find active record entry for userfile #{mincfile_id}")
-        return false
-      end
+     mincfile_id = params[:mincfile_id] 
+     mincfile = Userfile.find(mincfile_id)
+     unless mincfile
+	     self.addlog("Could not find active record entry fro userfile #{mincfile_id}")
+      return false
+     end
       pre_synchronize_userfile(mincfile)
-      vaultname    = mincfile.vaultname
-      File.symlink(vaultname, mincfile.name)
+      File.symlink(mincfile.vaultname, mincfile.name)
+
+      if(params[:transformation_id])
+	 process_input_files(params[:transformation_id])
+      end
+      if(params[:like_id])
+          process_input_files(params[:like_id])
+      end
+     
     true
   end
+
+  def process_input_files(id)
+	filename = Userfile.find(id)
+        unless filename
+          self.addlog("Could not find active record entry for userfile #{filename}")
+        return false
+        end
+        pre_synchronize_userfile(filename)
+        File.symlink(filename.vaultname, filename.name)
+  end
+
+
 
   def drmaa_commands
     params       = self.params
@@ -128,6 +147,8 @@ class DrmaaMincresample < DrmaaTask
     [
       "source #{CBRAIN::Quarantine_dir}/init.sh",
       "mincresample #{resample_sinc} #{resample_tid} #{resample_like} #{resample_t} #{mincfile_name} #{out_name}",
+      "true"
+      
     ]
   end
 
@@ -149,6 +170,7 @@ class DrmaaMincresample < DrmaaTask
       :task      => "Mincresample"
     )
     if outfile.save
+      outfile.move_to_child_of(Userfile.find(params[:mincfile_id]))
       post_synchronize_userfile(outfile)
       self.addlog("Saved new mincresample file #{out_name}")
       return true

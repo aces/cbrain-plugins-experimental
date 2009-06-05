@@ -52,10 +52,7 @@ resample_args = {
   def self.launch(params)
     flash = "Flash[:notice] message."
     resample_args = params[:resample_args]
-    #Example (you can uncomment this and use it as a template):
     file_ids = params[:file_ids]
-    # 
-    #
 
    likefile = ""
   
@@ -65,16 +62,20 @@ resample_args = {
    end
 
       flash = ""
-     
+    
+   count = 0
+
     file_ids.each do |file|
 	
 	userfile = Userfile.find(file, :include => user)
 
 
 	if((userfile.name=~/(\.mnc)/) && (userfile.name != likefile))
-	     task = DrmaaMincresample.new
+
+             count = count +1
+  	     task = DrmaaMincresample.new
 	     task.user_id = userfile.user.id
-	     task.params = {:mincfile_id => file, :out_name => "mincresample_#{Time.now.to_i}.mnc" }.merge params[:resample_args]
+	     task.params = {:mincfile_id => file, :out_name => "mincresample_#{count}_#{Time.now.to_i}.mnc" }.merge params[:resample_args]
 	     task.save
              flash += "Started DrmaaMincresample on file '#{userfile.name}'.\n"
 	end
