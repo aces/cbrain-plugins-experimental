@@ -1,16 +1,19 @@
+
+#
 # CBRAIN Project
 #
 # DrmaaCw5filter model as ActiveResource
 #
 # Original author: mathieu desrosiers
 #
-# $Id: model.rb 207 2009-05-14 19:37:44Z tsherif $
+# $Id$
 #
 # this task do not properly handle multiples files selection as input, need to be fix
+#
 
 class DrmaaCw5filter < DrmaaTask
 
-  Revision_info="$Id: model.rb 207 2009-05-14 19:37:44Z tsherif $"
+  Revision_info="$Id$"
 
   #########################################################################
   #This method should indicate whether or not cw5filter requires 

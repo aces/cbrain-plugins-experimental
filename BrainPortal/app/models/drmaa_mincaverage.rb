@@ -6,12 +6,12 @@
 #
 # Original author: 
 #
-# $Id: model.rb 207 2009-05-14 19:37:44Z tsherif $
+# $Id$
 #
 
 class DrmaaMincaverage < DrmaaTask
 
-  Revision_info="$Id: model.rb 207 2009-05-14 19:37:44Z tsherif $"
+  Revision_info="$Id$"
 
   #########################################################################
   #This method should indicate whether or not mincaverage requires 
