@@ -28,9 +28,9 @@ class DrmaaCw5 < DrmaaTask
       return false
     end
 
-    vaultname = optic_col.vaultname
-    File.symlink(vaultname,"optic_col")
     pre_synchronize_userfile(optic_col)
+    vaultname = optic_col.cache_full_path.to_s
+    File.symlink(vaultname,"optic_col")
 
 
     config_colid = params[:configuration_col_id]  # the ID of a FileCollection
@@ -46,9 +46,9 @@ class DrmaaCw5 < DrmaaTask
       return false
     end
 
-    vaultname = config_col.vaultname
-    File.symlink(vaultname,"config_col")
     pre_synchronize_userfile(config_col)
+    vaultname = config_col.cache_full_path.to_s
+    File.symlink(vaultname,"config_col")
 
     probe_id  = params[:probe_id]
     probe_file = Userfile.find(probe_id)
@@ -57,9 +57,9 @@ class DrmaaCw5 < DrmaaTask
       return false
     end
     
-    vaultname    = probe_file.vaultname
-    File.symlink(vaultname, "probe.mls") #I What the name in a variable instead
     pre_synchronize_userfile(probe_file)
+    vaultname    = probe_file.cache_full_path.to_s
+    File.symlink(vaultname, "probe.mls") #I What the name in a variable instead
 
     filter_id  = params[:filter_id]
     filter_file = Userfile.find(filter_id)
@@ -68,9 +68,9 @@ class DrmaaCw5 < DrmaaTask
       return false
     end
     
-    vaultname    = filter_file.vaultname
-    File.symlink(vaultname, "filter.flt") #I What the name in a variable instead
     pre_synchronize_userfile(filter_file)
+    vaultname    = filter_file.cache_full_path.to_s
+    File.symlink(vaultname, "filter.flt") #I What the name in a variable instead
     	
 
     Dir.mkdir("result",0700)
@@ -80,11 +80,6 @@ class DrmaaCw5 < DrmaaTask
 
   def drmaa_commands
     params       = self.params
-    
-    optic_colid = params[:file_ids]  # the ID of a FileCollection
-    optic_col   = Userfile.find(optic_colid)
-    vaultname = optic_col.vaultname
- 
     
     matlab_command = "/opt/share/matlab-7.2/bin/matlab -nojvm -nodesktop -nodisplay -r \"chdir('result'); addpath('../config_col'); addpath('../optic_col'); "
     cw5_command = ""

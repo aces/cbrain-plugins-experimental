@@ -22,7 +22,7 @@ class DrmaaMinc2jiv < DrmaaTask
       return false
     end
     pre_synchronize_userfile(mincfile)
-    vaultname    = mincfile.vaultname
+    vaultname    = mincfile.cache_full_path.to_s
     File.symlink(vaultname,"in.mnc")
     true
   end

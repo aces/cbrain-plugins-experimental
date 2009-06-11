@@ -61,11 +61,11 @@ class DrmaaCw5filter < DrmaaTask
       return false
     end
     
-    vaultname    = input_file.vaultname
+    pre_synchronize_userfile(input_file)
+    vaultname    = input_file.cache_full_path.to_s
     #input_filename = File.basename(vaultname)
     
     File.symlink(vaultname, input_file.name)
-    pre_synchronize_userfile(input_file)
     
     #filter and probe prabably dont need all those extra overhead, need I discussion with pierre.
 
@@ -75,9 +75,9 @@ class DrmaaCw5filter < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{probe_id}")
       return false
     end
-    vaultname    = probe_file.vaultname
-    File.symlink(vaultname, "probe.mls") #I What the name in a variable instead 
     pre_synchronize_userfile(probe_file)   
+    vaultname    = probe_file.cache_full_path.to_s
+    File.symlink(vaultname, "probe.mls") #I What the name in a variable instead 
      
     filter_id  = params[:filter_id]
     filter_file = Userfile.find(filter_id)
@@ -85,9 +85,9 @@ class DrmaaCw5filter < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{filter_id}")
       return false
     end
-    vaultname    = filter_file.vaultname
-    File.symlink(vaultname, "filter.flt") #I What the name in a variable instead 
     pre_synchronize_userfile(filter_file)    
+    vaultname    = filter_file.cache_full_path.to_s
+    File.symlink(vaultname, "filter.flt") #I What the name in a variable instead 
     
     true
   end

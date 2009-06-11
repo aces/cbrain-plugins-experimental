@@ -92,7 +92,7 @@ class DrmaaMincresample < DrmaaTask
       return false
      end
       pre_synchronize_userfile(mincfile)
-      File.symlink(mincfile.vaultname, mincfile.name)
+      File.symlink(mincfile.cache_full_path.to_s, mincfile.name)
 
       if(params[:transformation_id])
 	 process_input_files(params[:transformation_id])
@@ -111,7 +111,7 @@ class DrmaaMincresample < DrmaaTask
         return false
         end
         pre_synchronize_userfile(filename)
-        File.symlink(filename.vaultname, filename.name)
+        File.symlink(filename.cache_full_path.to_s, filename.name)
   end
 
 

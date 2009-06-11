@@ -60,7 +60,7 @@ class DrmaaMincmath < DrmaaTask
         return false
       end
       pre_synchronize_userfile(mincfile)
-      vaultname    = mincfile.vaultname
+      vaultname    = mincfile.cache_full_path.to_s
       File.symlink(vaultname, mincfile.name)
     end 
     true
