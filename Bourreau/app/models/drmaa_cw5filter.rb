@@ -7,7 +7,7 @@
 #
 # Original author: Mathieu Desrosiers
 # => base on template by Pierre Rioux
-# $Id: drmaa_cw5filter.rb 150 2009-03-02 20:45:51Z prioux $
+# $Id$
 #
 
 # GENERAL INSTRUCTIONS:
@@ -47,7 +47,7 @@
 
 class DrmaaCw5filter < DrmaaTask
 
-  Revision_info="$Id: drmaa_TEMPLATE.rb 150 2009-03-02 20:45:51Z prioux $"
+  Revision_info="$Id$"
 
   def setup
     params       = self.params

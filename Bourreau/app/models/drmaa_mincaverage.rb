@@ -7,12 +7,12 @@
 # Original author: Tarek Sherif
 #   base on template by Pierre Rioux
 #
-# $Id: drmaa_TEMPLATE.rb 150 2009-03-02 20:45:51Z prioux $
+# $Id$
 #
 
 class DrmaaMincaverage < DrmaaTask
 
-  Revision_info="$Id: drmaa_TEMPLATE.rb 150 2009-03-02 20:45:51Z prioux $"
+  Revision_info="$Id$"
 
   def setup
     params       = self.params

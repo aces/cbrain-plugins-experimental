@@ -5,12 +5,12 @@
 #
 # Original author: Mathieu Desrosiers
 #
-# $Id: drmaa_dcm2mnc.rb 133 2009-02-18 22:01:29Z prioux $
+# $Id$
 #
 
 class DrmaaCw5 < DrmaaTask
 
-  Revision_info="$Id: drmaa_dcm2mnc.rb 133 2009-02-18 22:01:29Z prioux $"
+  Revision_info="$Id$"
 
   def setup
 
