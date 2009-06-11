@@ -54,14 +54,15 @@ class DrmaaMincmath < DrmaaTask
     params = self.params
     filelist  = params[:filelist].values
     filelist.each do |mincfile_id|
-    mincfile     = Userfile.find(mincfile_id)
-    unless mincfile
+      mincfile     = Userfile.find(mincfile_id)
+      unless mincfile
         self.addlog("Could not find active record entry for userfile #{mincfile_id}")
         return false
       end
       pre_synchronize_userfile(mincfile)
       vaultname    = mincfile.cache_full_path.to_s
       File.symlink(vaultname, mincfile.name)
+      params[:data_provider_id] ||= mincfile.data_provider.id  # first mincfile decides destination?
     end 
     true
   end
@@ -101,10 +102,11 @@ class DrmaaMincmath < DrmaaTask
     end
 
     outfile = SingleFile.new(
-      :user_id   => user_id,
-      :name      => out_name,
-      :content   => File.read(out_name),
-      :task      => "Mincmath"
+      :user_id          => user_id,
+      :name             => out_name,
+      :content          => File.read(out_name),
+      :task             => "Mincmath",
+      :data_provider_id => params[:data_provider_id]
     )
     if outfile.save
       post_synchronize_userfile(outfile)

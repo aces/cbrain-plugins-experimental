@@ -32,6 +32,7 @@ class DrmaaCw5 < DrmaaTask
     vaultname = optic_col.cache_full_path.to_s
     File.symlink(vaultname,"optic_col")
 
+    params[:data_provider_id] ||= optic_col.data_provider.id
 
     config_colid = params[:configuration_col_id]  # the ID of a FileCollection
     config_col   = Userfile.find(config_colid)
@@ -125,9 +126,10 @@ class DrmaaCw5 < DrmaaTask
     system("tar -cpf #{optic_tarresult} result/*.mat")
  
     opticresult = SingleFile.new(
-      :user_id   => user_id,
-      :name      => optic_tarresult,
-      :content   => File.read(optic_tarresult)
+      :user_id          => user_id,
+      :name             => optic_tarresult,
+      :content          => File.read(optic_tarresult),
+      :data_provider_id => params[:data_provider_id]
     )
 
     if opticresult.save

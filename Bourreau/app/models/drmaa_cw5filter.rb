@@ -64,6 +64,8 @@ class DrmaaCw5filter < DrmaaTask
     pre_synchronize_userfile(input_file)
     vaultname    = input_file.cache_full_path.to_s
     #input_filename = File.basename(vaultname)
+
+    params[:data_provider_id] ||= input_file.data_provider.id
     
     File.symlink(vaultname, input_file.name)
     
@@ -128,9 +130,10 @@ class DrmaaCw5filter < DrmaaTask
     end
 
     outfile = SingleFile.new(
-      :user_id   => user_id,
-      :name      => out_name,
-      :content   => File.read(out_name)
+      :user_id          => user_id,
+      :name             => out_name,
+      :content          => File.read(out_name),
+      :data_provider_id => params[:data_provider_id]
     )
     
    if outfile.save

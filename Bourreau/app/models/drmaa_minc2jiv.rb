@@ -21,6 +21,7 @@ class DrmaaMinc2jiv < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{mincfile_id}")
       return false
     end
+    params[:data_provider_id] ||= mincfile.data_provider.id
     pre_synchronize_userfile(mincfile)
     vaultname    = mincfile.cache_full_path.to_s
     File.symlink(vaultname,"in.mnc")
@@ -53,10 +54,11 @@ class DrmaaMinc2jiv < DrmaaTask
     numsaves = 0
 
     headerfile = SingleFile.new(
-      :user_id   => user_id,
-      :name      => orig_plainbasename + ".header",
-      :content   => File.read(tmpheader_file),
-      :task	 => "Minc2jiv"
+      :user_id          => user_id,
+      :name             => orig_plainbasename + ".header",
+      :content          => File.read(tmpheader_file),
+      :task             => "Minc2jiv",
+      :data_provider_id => params[:data_provider_id]
     )
     if headerfile.save
       numsaves += 1
@@ -68,11 +70,11 @@ class DrmaaMinc2jiv < DrmaaTask
     end
 
     rawbytefile = SingleFile.new(
-      :user_id   => user_id,
-      :name      => orig_plainbasename + ".raw_byte.gz",
-      :content   => File.read(tmprawbyte_file),
-      :task	 => "Minc2jiv"
-
+      :user_id          => user_id,
+      :name             => orig_plainbasename + ".raw_byte.gz",
+      :content          => File.read(tmprawbyte_file),
+      :task             => "Minc2jiv",
+      :data_provider_id => params[:data_provider_id]
     )
     if rawbytefile.save
       numsaves += 1
