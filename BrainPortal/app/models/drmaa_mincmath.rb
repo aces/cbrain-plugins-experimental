@@ -26,7 +26,7 @@ class DrmaaMincmath < DrmaaTask
   #This method should return a hash containing the default arguments for
   # mincmath. These can be used to set up the tasks/new form.
   #########################################################################
-  def self.get_default_args(params = {})
+  def self.get_default_args(params = {}, saved_args = nil)
     mincmath_args = {}
     
         

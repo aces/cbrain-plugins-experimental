@@ -26,12 +26,16 @@ class DrmaaMincaverage < DrmaaTask
   #This method should return a hash containing the default arguments for
   # mincaverage. These can be used to set up the tasks/new form.
   #########################################################################
-  def self.get_default_args(params = {})    
-    args = {}
-    if params[:file_ids].size == 1
-      args[:copy_header] = true
+  def self.get_default_args(params = {}, saved_args = nil)
+    if saved_args
+      args = saved_args
     else
-      args[:copy_header] = false
+      args = {}
+      if params[:file_ids].size == 1
+        args[:copy_header] = true
+      else
+        args[:copy_header] = false
+      end
     end
     
     args
@@ -43,7 +47,21 @@ class DrmaaMincaverage < DrmaaTask
   #########################################################################
   def self.launch(params)
     file_ids = params[:file_ids]
-                
+    
+    if params[:args][:weights].all?{|k,v| v.blank?}
+      params[:args].delete :weights
+    end
+                            
+    if params[:args][:weights] && params[:args][:weights].any?{|k,v| v.blank?}
+      raise "Number of weights set must equal the number of input files (or must all be null)."
+    end
+    
+    #raise (params[:args][:weights].blank? || params[:args][:avgdim].blank? || file_ids.size == 1).to_s
+    
+    unless params[:args][:weights].blank? || params[:args][:avg_dim].blank? || file_ids.size == 1
+      raise "Only one input file allowed if average dimension and weights being used."
+    end 
+                    
     ma = DrmaaMincaverage.new
     filehash = {}
     file_ids.each_with_index{ |id, i| filehash[i] =  id}
@@ -52,6 +70,10 @@ class DrmaaMincaverage < DrmaaTask
     ma.save
     
     "Started mincaverage.\n"  #flash message
+  end
+  
+  def self.save_options(params)
+    params[:args]
   end
 end
 

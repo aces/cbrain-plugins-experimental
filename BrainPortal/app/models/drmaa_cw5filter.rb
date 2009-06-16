@@ -28,7 +28,7 @@ class DrmaaCw5filter < DrmaaTask
   #This method should return a hash containing the default arguments for
   # cw5filter. These can be used to set up the tasks/new form.
   #########################################################################
-  def self.get_default_args(params = {})
+  def self.get_default_args(params = {}, saved_args = nil)
         
 
         configuration_col = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:flt"))

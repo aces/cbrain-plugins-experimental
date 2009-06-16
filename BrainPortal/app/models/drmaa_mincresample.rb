@@ -28,7 +28,7 @@ class DrmaaMincresample < DrmaaTask
   #If an exception is raised here it will cause a redirect to the 
   # userfiles index page where the exception message will be displayed.
   #########################################################################
-  def self.get_default_args(params = {})
+  def self.get_default_args(params = {}, saved_args = nil)
        file_ids = params[:file_ids]
 
 resample_args = {
