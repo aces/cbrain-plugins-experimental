@@ -4,19 +4,16 @@
 #
 # Original author: mathieu desrosiers
 #
-# $Id: model.rb 207 2009-05-14 19:37:44Z tsherif $
+# $Id$
 #
 # this task do not properly handle multiples files selection as input, need to be fix
 
 class DrmaaCw5 < DrmaaTask
 
-
 #valider qu<il y ai au moins un fichier ssdcna dans le repertoire config
 #generaliser pour plusieurs collections soumisent en meme temps
 
-
-
-  Revision_info="$Id: model.rb 207 2009-05-14 19:37:44Z tsherif $"
+  Revision_info="$Id$"
 
   #########################################################################
   #This method should indicate whether or not cw5filter requires 
