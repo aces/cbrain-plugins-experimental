@@ -2,9 +2,11 @@
    Partial to be rendered for DrmaaMincaverage
 -->
 <% title 'Mincaverage Parameters' %>
+<div class = "generalcontent">
 
-<h1>New Mincaverage task</h1>
+<h2>New Mincaverage task</h2>
 
+<div class = "generalbox">
 <%
      form_tag( '/tasks/create' ) do 
 -%>
@@ -14,7 +16,7 @@
 <strong>Input files:</strong>
 <ol>
 <% files.each do |file| %>
-<li><strong><%= file.name %></strong> - weight: <%= text_field_tag "args[weights][#{file.id}]" %></li>
+<li><strong><%= file.name %></strong> - weight: <%= text_field_tag "args[weights][#{file.id}]" %></li><br>
 <%= hidden_field_tag 'file_ids[]',  file.id %>
 <% end %>
 </ol>
@@ -39,3 +41,5 @@ Save selections as defaults: <%= check_box_tag( :save_as_defaults, '1') %><br><b
 <%= submit_tag 'Start Mincaverage' %>
 
 <% end %>
+</div>
+</div>
