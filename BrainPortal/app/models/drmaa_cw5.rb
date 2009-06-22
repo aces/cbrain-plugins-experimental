@@ -42,7 +42,7 @@ class DrmaaCw5 < DrmaaTask
 
         probes = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:mls"))
 
-	if probes.empty?
+	      if probes.empty?
           raise "No filter specify"
         end
 
