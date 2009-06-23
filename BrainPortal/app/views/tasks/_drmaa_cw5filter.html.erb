@@ -7,8 +7,10 @@ options_from_collection_for_select
 
 -->
 <% title 'Cw5filter Parameters' %>
+<div class = "generalcontent">
+<h2>New Cw5filter Task</h2>
 
-<h1>New Cw5filter task</h1>
+<div class = "generalbox">
 
 <%
      form_tag( '/tasks/create' ) do 
@@ -60,15 +62,7 @@ options_from_collection_for_select
 </td>
 </tr>
 
-<tr>
-   <th>Pipeline Options</th>
-</tr>
-<tr class="list-even">
-<td>
-   <table border="0" class="userfiles">
-    </table>
-</td>
-</tr>
+
 
 </table>
 
@@ -78,3 +72,5 @@ Save results to:
 <%= submit_tag 'Start Cw5filter' %>
 
 <% end %>
+</div>
+</div>
