@@ -1,3 +1,4 @@
+
 #
 # CBRAIN Project
 #
@@ -28,9 +29,9 @@ class DrmaaCw5 < DrmaaTask
       return false
     end
 
-    pre_synchronize_userfile(optic_col)
-    vaultname = optic_col.cache_full_path.to_s
-    File.symlink(vaultname,"optic_col")
+    optic_col.sync_to_cache
+    cachename = optic_col.cache_full_path.to_s
+    File.symlink(cachename,"optic_col")
 
     params[:data_provider_id] ||= optic_col.data_provider.id
 
@@ -47,9 +48,9 @@ class DrmaaCw5 < DrmaaTask
       return false
     end
 
-    pre_synchronize_userfile(config_col)
-    vaultname = config_col.cache_full_path.to_s
-    File.symlink(vaultname,"config_col")
+    config_col.sync_to_cache
+    cachename = config_col.cache_full_path.to_s
+    File.symlink(cachename,"config_col")
 
     probe_id  = params[:probe_id]
     probe_file = Userfile.find(probe_id)
@@ -58,9 +59,9 @@ class DrmaaCw5 < DrmaaTask
       return false
     end
     
-    pre_synchronize_userfile(probe_file)
-    vaultname    = probe_file.cache_full_path.to_s
-    File.symlink(vaultname, "probe.mls") #I What the name in a variable instead
+    probe_file.sync_to_cache
+    cachename    = probe_file.cache_full_path.to_s
+    File.symlink(cachename, "probe.mls") #I What the name in a variable instead
 
     filter_id  = params[:filter_id]
     filter_file = Userfile.find(filter_id)
@@ -69,9 +70,9 @@ class DrmaaCw5 < DrmaaTask
       return false
     end
     
-    pre_synchronize_userfile(filter_file)
-    vaultname    = filter_file.cache_full_path.to_s
-    File.symlink(vaultname, "filter.flt") #I What the name in a variable instead
+    filter_file.sync_to_cache
+    cachename    = filter_file.cache_full_path.to_s
+    File.symlink(cachename, "filter.flt") #I What the name in a variable instead
     	
 
     Dir.mkdir("result",0700)
@@ -126,16 +127,16 @@ class DrmaaCw5 < DrmaaTask
     system("tar -cpf #{optic_tarresult} result/*.mat")
  
     opticresult = SingleFile.new(
-      :user_id          => user_id,
       :name             => optic_tarresult,
-      :content          => File.read(optic_tarresult),
-      :data_provider_id => params[:data_provider_id]
+      :user_id          => user_id,
+      :data_provider_id => params[:data_provider_id],
+      :task             => 'CW5'
     )
+    opticresult.cache_copy_from_local_file(optic_tarresult)
 
     if opticresult.save
       opticresult.move_to_child_of(optic_col)
       self.addlog("Saved new cw5 result file #{opticresult.name}.")
-      post_synchronize_userfile(opticresult)
       return true
     else
       self.addlog("Could not save back result file '#{opticresult.name}'.")

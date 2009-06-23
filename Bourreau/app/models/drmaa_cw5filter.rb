@@ -10,41 +10,6 @@
 # $Id$
 #
 
-# GENERAL INSTRUCTIONS:
-#
-# There are three methods that need to be completed, setup(),
-# drmaa_commands() and save_results(). These methods have the following
-# properties:
-# 
-#   a) They will all be invoked while ruby's current directory has already
-#      been changed to a work directory that is 'grid-aware' (usually,
-#      a subdirectory shared by the nodes).
-# 
-#   b) They all receive in their 'params' attribute a hash table containing
-#      the key-value pairs constructed on the BrainPortal side.
-# 
-#   c) Except for drmaa_commands(), they should all return true when
-#      everything is OK. A false return value in setup() or save_results()
-#      will cause the object to be stuck to the state "Failed To Setup"
-#      or "Failed To Postprocess", respectively.
-# 
-#   d) The method drmaa_commands() must returns an array of shell commands.
-# 
-#   e) The method setup() MUST call the method
-#      pre_synchronize_userfile(userfile) once for each userfile that it
-#      will need to access; this will have the effect of scheduling a rsync
-#      command to synchronize the userfile's content on the BrainPortal's
-#      host with the local cache. IMPORTANT: the rsync command is run
-#      JUST BEFORE the commands returned by drmaa_commands() are executed
-#      as a cluster job, not when pre_synchronize_userfile() is called!
-#      This means that the .name() and .vaultname() methods of Userfile
-#      could return path to files that do not yet exist locally!
-# 
-#   f) The method save_results() MUST call the method
-#      post_synchronize_userfile(userfile) once on any userfile it creates
-#      or updates. This will schedule a rsync command to synchronized the
-#      userfile's content back to the BrainPortal's host.
-
 class DrmaaCw5filter < DrmaaTask
 
   Revision_info="$Id$"
@@ -61,13 +26,12 @@ class DrmaaCw5filter < DrmaaTask
       return false
     end
     
-    pre_synchronize_userfile(input_file)
-    vaultname    = input_file.cache_full_path.to_s
-    #input_filename = File.basename(vaultname)
+    input_file.sync_to_cache
+    cachename    = input_file.cache_full_path.to_s
 
     params[:data_provider_id] ||= input_file.data_provider.id
     
-    File.symlink(vaultname, input_file.name)
+    File.symlink(cachename, input_file.name)
     
     #filter and probe prabably dont need all those extra overhead, need I discussion with pierre.
 
@@ -77,9 +41,9 @@ class DrmaaCw5filter < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{probe_id}")
       return false
     end
-    pre_synchronize_userfile(probe_file)   
-    vaultname    = probe_file.cache_full_path.to_s
-    File.symlink(vaultname, "probe.mls") #I What the name in a variable instead 
+    probe_file.sync_to_cache
+    cachename    = probe_file.cache_full_path.to_s
+    File.symlink(cachename, "probe.mls") #I What the name in a variable instead 
      
     filter_id  = params[:filter_id]
     filter_file = Userfile.find(filter_id)
@@ -87,9 +51,9 @@ class DrmaaCw5filter < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{filter_id}")
       return false
     end
-    pre_synchronize_userfile(filter_file)    
-    vaultname    = filter_file.cache_full_path.to_s
-    File.symlink(vaultname, "filter.flt") #I What the name in a variable instead 
+    filter_file.sync_to_cache
+    cachename    = filter_file.cache_full_path.to_s
+    File.symlink(cachename, "filter.flt") #I What the name in a variable instead 
     
     true
   end
@@ -130,15 +94,15 @@ class DrmaaCw5filter < DrmaaTask
     end
 
     outfile = SingleFile.new(
-      :user_id          => user_id,
       :name             => out_name,
-      :content          => File.read(out_name),
-      :data_provider_id => params[:data_provider_id]
+      :user_id          => user_id,
+      :data_provider_id => params[:data_provider_id],
+      :task             => 'CW5filter'
     )
+    outfile.cache_copy_from_local_file(out_name)
     
    if outfile.save
       outfile.move_to_child_of(input_file)
-      post_synchronize_userfile(outfile)
       self.addlog("Saved new cw5 file #{out_name}")
       return true
     else

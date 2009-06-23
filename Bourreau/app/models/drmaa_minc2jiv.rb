@@ -22,9 +22,9 @@ class DrmaaMinc2jiv < DrmaaTask
       return false
     end
     params[:data_provider_id] ||= mincfile.data_provider.id
-    pre_synchronize_userfile(mincfile)
-    vaultname    = mincfile.cache_full_path.to_s
-    File.symlink(vaultname,"in.mnc")
+    mincfile.sync_to_cache
+    cachename    = mincfile.cache_full_path.to_s
+    File.symlink(cachename,"in.mnc")
     true
   end
 
@@ -54,32 +54,30 @@ class DrmaaMinc2jiv < DrmaaTask
     numsaves = 0
 
     headerfile = SingleFile.new(
-      :user_id          => user_id,
       :name             => orig_plainbasename + ".header",
-      :content          => File.read(tmpheader_file),
-      :task             => "Minc2jiv",
-      :data_provider_id => params[:data_provider_id]
+      :user_id          => user_id,
+      :data_provider_id => params[:data_provider_id],
+      :task             => "Minc2jiv"
     )
+    headerfile.cache_copy_from_local_file(tmpheader_file)
     if headerfile.save
       numsaves += 1
       headerfile.move_to_child_of(mincfile)
-      post_synchronize_userfile(headerfile)
       self.addlog("Saved new header file #{headerfile.name}")
     else
       self.addlog("Could not save back result file '#{headerfile.name}'.")
     end
 
     rawbytefile = SingleFile.new(
-      :user_id          => user_id,
       :name             => orig_plainbasename + ".raw_byte.gz",
-      :content          => File.read(tmprawbyte_file),
-      :task             => "Minc2jiv",
-      :data_provider_id => params[:data_provider_id]
+      :user_id          => user_id,
+      :data_provider_id => params[:data_provider_id],
+      :task             => "Minc2jiv"
     )
+    rawbytefile.cache_copy_from_local_file(tmprawbyte_file)
     if rawbytefile.save
       numsaves += 1
       rawbytefile.move_to_child_of(mincfile)
-      post_synchronize_userfile(rawbytefile)
       self.addlog("Saved new rawbyte file #{rawbytefile.name}")
     else
       self.addlog("Could not save back result file '#{rawbytefile.name}'.")

@@ -10,28 +10,6 @@
 # $Id$
 #
 
-# GENERAL INSTRUCTIONS:
-# 
-# There are three methods that need to be completed, setup(),
-# drmaa_commands() and save_results(). These methods have the following
-# properties:
-# 
-#   a) They will all be invoked while ruby's current directory has already
-#      been changed to a work directory that is 'grid-aware' (usually,
-#      a subdirectory shared by the nodes).
-# 
-#   b) They all receive in their 'params' attribute a hash table containing
-#      the key-value pairs constructed on the BrainPortal side.
-# 
-#   c) Except for drmaa_commands(), they should all return true when
-#      everything is OK. A false return value in setup() or save_results()
-#      will cause the object to be stuck to the state "Failed To Setup"
-#      or "Failed To Postprocess", respectively.
-# 
-#   d) The method drmaa_commands() must returns an array of shell commands.
-# 
-#   e) The method setup() MUST call the method
-
 class DrmaaMincresample < DrmaaTask
 
   Revision_info="$Id$"
@@ -44,7 +22,7 @@ class DrmaaMincresample < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{mincfile_id}")
       return false
     end
-    pre_synchronize_userfile(mincfile)
+    mincfile.sync_to_cache
     File.symlink(mincfile.cache_full_path.to_s, mincfile.name)
 
     params[:data_provider_id] ||= mincfile.data_provider.id
@@ -65,7 +43,7 @@ class DrmaaMincresample < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{filename}")
       return false
     end
-    pre_synchronize_userfile(filename)
+    filename.sync_to_cache
     File.symlink(filename.cache_full_path.to_s, filename.name)
   end
 
@@ -117,16 +95,15 @@ class DrmaaMincresample < DrmaaTask
     end
 
     outfile = SingleFile.new(
-      :user_id          => user_id,
       :name             => out_name,
-      :content          => File.read(out_name),
-      :task             => "Mincresample",
-      :data_provider_id => params[:data_provider_id]
+      :user_id          => user_id,
+      :data_provider_id => params[:data_provider_id],
+      :task             => "Mincresample"
     )
+    outfile.cache_copy_from_local_file(out_name)
 
     if outfile.save
       outfile.move_to_child_of(Userfile.find(params[:mincfile_id]))
-      post_synchronize_userfile(outfile)
       self.addlog("Saved new mincresample file #{out_name}")
       return true
     else

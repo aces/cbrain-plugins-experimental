@@ -23,9 +23,9 @@ class DrmaaMincaverage < DrmaaTask
         self.addlog("Could not find active record entry for userfile #{mincfile_id}")
         return false
       end
-      pre_synchronize_userfile(mincfile)
-      vaultname    = mincfile.cache_full_path.to_s
-      File.symlink(vaultname, mincfile.name)  
+      mincfile.sync_to_cache
+      cachename    = mincfile.cache_full_path.to_s
+      File.symlink(cachename, mincfile.name)  
       params[:data_provider_id] ||= mincfile.data_provider.id  # first mincfile decides destination?
     end
     true
@@ -61,15 +61,14 @@ class DrmaaMincaverage < DrmaaTask
 
 
     outfile = SingleFile.new(
-      :user_id          => user_id,
       :name             => out_name,
-      :content          => File.read(out_name),
-      :task             => "Mincaverage",
-      :data_provider_id => params[:data_provider_id]
+      :user_id          => user_id,
+      :data_provider_id => params[:data_provider_id],
+      :task             => "Mincaverage"
     )
+    outfile.cache_copy_from_local_file(out_name)
     outfile_success = outfile.save
     if outfile_success
-      post_synchronize_userfile(outfile)
       self.addlog("Saved new average file #{out_name}")
     else
       self.addlog("Could not save back result file '#{out_name}'.")
@@ -77,15 +76,14 @@ class DrmaaMincaverage < DrmaaTask
     
     if params[:sdfile]
       sdfile = SingleFile.new(
-        :user_id   => user_id,
-        :name      => "sd_#{out_name}",
-        :content   => File.read("sd_#{out_name}"),
-        :task             => "Mincaverage",
-        :data_provider_id => params[:data_provider_id]
+        :name             => "sd_#{out_name}",
+        :user_id          => user_id,
+        :data_provider_id => params[:data_provider_id],
+        :task             => "Mincaverage"
       )
+      sdfile.cache_copy_from_local_file("sd_#{out_name}"),
       sdfile_success = sdfile.save
       if sdfile_success
-        post_synchronize_userfile(sdfile)
         self.addlog("Saved new standard deviation file sd_#{out_name}")
       else
         self.addlog("Could not save back standard deviation file 'sd_#{out_name}'.")
