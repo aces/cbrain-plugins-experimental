@@ -81,7 +81,7 @@ class DrmaaMincaverage < DrmaaTask
         :data_provider_id => params[:data_provider_id],
         :task             => "Mincaverage"
       )
-      sdfile.cache_copy_from_local_file("sd_#{out_name}"),
+      sdfile.cache_copy_from_local_file("sd_#{out_name}")
       sdfile_success = sdfile.save
       if sdfile_success
         self.addlog("Saved new standard deviation file sd_#{out_name}")
