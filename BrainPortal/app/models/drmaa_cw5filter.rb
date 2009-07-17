@@ -11,6 +11,7 @@
 # this task do not properly handle multiples files selection as input, need to be fix
 #
 
+#A subclass of DrmaaTask to launch cw5filter.
 class DrmaaCw5filter < DrmaaTask
 
   Revision_info="$Id$"
@@ -20,6 +21,8 @@ class DrmaaCw5filter < DrmaaTask
   # arguments in order to run. If so the tasks/new view will be rendered
   # before the cw5filter job is sent to the cluster.
   #########################################################################
+  
+  #See DrmaaTask.
   def self.has_args?
     true
   end
@@ -28,7 +31,9 @@ class DrmaaCw5filter < DrmaaTask
   #This method should return a hash containing the default arguments for
   # cw5filter. These can be used to set up the tasks/new form.
   #########################################################################
-  def self.get_default_args(params = {}, saved_args = nil)
+  
+  #See DrmaaTask.
+  def self.get_default_args(params = {}, saved_args = nil) 
         
 
         configuration_col = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:flt"))
@@ -51,6 +56,8 @@ class DrmaaCw5filter < DrmaaTask
   #This method actually launches the cw5filter job on the cluster, 
   # and returns the flash message to be displayed.
   #########################################################################
+  
+  #See DrmaaTask.
   def self.launch(params)
     flash = "Flash[:notice] message."
     file_id = params[:file_ids]

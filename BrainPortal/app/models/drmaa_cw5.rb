@@ -8,18 +8,23 @@
 #
 # this task do not properly handle multiples files selection as input, need to be fix
 
+#A subclass of DrmaaTask to launch cw5.
 class DrmaaCw5 < DrmaaTask
 
+  Revision_info="$Id$"
+
+#--
 #valider qu<il y ai au moins un fichier ssdcna dans le repertoire config
 #generaliser pour plusieurs collections soumisent en meme temps
-
-  Revision_info="$Id$"
+#++
 
   #########################################################################
   #This method should indicate whether or not cw5filter requires 
   # arguments in order to run. If so the tasks/new view will be rendered
   # before the cw5filter job is sent to the cluster.
   #########################################################################
+  
+  #See DrmaaTask.
   def self.has_args?
     true
   end
@@ -28,6 +33,8 @@ class DrmaaCw5 < DrmaaTask
   #This method should return a hash containing the default arguments for
   # cw5filter. These can be used to set up the tasks/new form.
   #########################################################################
+  
+  #See DrmaaTask.
   def self.get_default_args(params = {}, saved_args = nil)
         file_ids = params[:file_ids]
         
@@ -57,6 +64,8 @@ class DrmaaCw5 < DrmaaTask
   #This method actually launches the cw5filter job on the cluster, 
   # and returns the flash message to be displayed.
   #########################################################################
+  
+  #See DrmaaTask.
   def self.launch(params)
     flash = "Flash[:notice] message."
 

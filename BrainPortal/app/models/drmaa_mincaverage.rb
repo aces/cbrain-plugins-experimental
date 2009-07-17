@@ -9,6 +9,7 @@
 # $Id$
 #
 
+#A subclass of DrmaaTask to launch mincaverage.
 class DrmaaMincaverage < DrmaaTask
 
   Revision_info="$Id$"
@@ -18,7 +19,9 @@ class DrmaaMincaverage < DrmaaTask
   # arguments in order to run. If so the tasks/new view will be rendered
   # before the mincaverage job is sent to the cluster.
   #########################################################################
-  def self.has_args?
+  
+  #See DrmaaTask.
+  def self.has_args? 
     true
   end
   
@@ -26,6 +29,8 @@ class DrmaaMincaverage < DrmaaTask
   #This method should return a hash containing the default arguments for
   # mincaverage. These can be used to set up the tasks/new form.
   #########################################################################
+  
+  #See DrmaaTask.
   def self.get_default_args(params = {}, saved_args = nil)
     if saved_args
       args = saved_args
@@ -45,7 +50,9 @@ class DrmaaMincaverage < DrmaaTask
   #This method actually launches the mincaverage job on the cluster, 
   # and returns the flash message to be displayed.
   #########################################################################
-  def self.launch(params)
+  
+  #See DrmaaTask.
+  def self.launch(params) 
     file_ids = params[:file_ids]
     
     if params[:args][:weights].all?{|k,v| v.blank?}
@@ -72,6 +79,7 @@ class DrmaaMincaverage < DrmaaTask
     "Started mincaverage.\n"  #flash message
   end
   
+  #See DrmaaTask.
   def self.save_options(params)
     params[:args]
   end

@@ -9,6 +9,7 @@
 # $Id$
 #
 
+#A subclass of DrmaaTask to launch mincmath.
 class DrmaaMincmath < DrmaaTask
 
   Revision_info="$Id$"
@@ -18,6 +19,8 @@ class DrmaaMincmath < DrmaaTask
   # arguments in order to run. If so the tasks/new view will be rendered
   # before the mincmath job is sent to the cluster.
   #########################################################################
+  
+  #See DrmaaTask.
   def self.has_args?
     true
   end
@@ -26,26 +29,27 @@ class DrmaaMincmath < DrmaaTask
   #This method should return a hash containing the default arguments for
   # mincmath. These can be used to set up the tasks/new form.
   #########################################################################
-  def self.get_default_args(params = {}, saved_args = nil)
+  
+  #See DrmaaTask.
+  def self.get_default_args(params = {}, saved_args = nil) 
     mincmath_args = {}
-    
-        
     file_ids = params[:file_ids]
    
-    mincmaith_args = {
-        :add   			=> true,       # -add together files
-	:nocheck_dimensions 	=> true 
-        }
+    mincmath_args = {
+              :add   			=> true,       # -add together files
+              :nocheck_dimensions 	=> true 
+            }
     
-        {:mincmath_args  => mincmath_args}
-
+    {:mincmath_args  => mincmath_args}
   end
 
   #########################################################################
   #This method actually launches the mincmath job on the cluster, 
   # and returns the flash message to be displayed.
   #########################################################################
-  def self.launch(params)
+  
+  #See DrmaaTask.
+  def self.launch(params) 
     file_ids = params[:file_ids]
     mincmath_args = params[:mincmath_args]
                 
@@ -57,7 +61,6 @@ class DrmaaMincmath < DrmaaTask
     task.save
     
     "Started mincmath.\n"  #flash message
-    
 	end
 end
 

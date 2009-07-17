@@ -9,15 +9,18 @@
 # $Id$
 #
 
+#A subclass of DrmaaTask to launch minc2jiv.
 class DrmaaMinc2jiv < DrmaaTask
 
   Revision_info="$Id$"
   
-  def self.has_args?
+  #See DrmaaTask.
+  def self.has_args? 
     false
   end
   
-  def self.launch(params = {})
+  #See DrmaaTask.
+  def self.launch(params = {}) 
     file_ids = params[:file_ids]
     flash = ""
     

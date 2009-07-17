@@ -9,6 +9,7 @@
 # $Id$
 #
 
+#A subclass of DrmaaTask to launch mincresample.
 class DrmaaMincresample < DrmaaTask
 
   Revision_info="$Id$"
@@ -18,6 +19,8 @@ class DrmaaMincresample < DrmaaTask
   # arguments in order to run. If so the tasks/new view will be rendered
   # before the mincresample job is sent to the cluster.
   #########################################################################
+  
+  #See DrmaaTask.
   def self.has_args?
     true
   end
@@ -28,7 +31,9 @@ class DrmaaMincresample < DrmaaTask
   #If an exception is raised here it will cause a redirect to the 
   # userfiles index page where the exception message will be displayed.
   #########################################################################
-  def self.get_default_args(params = {}, saved_args = nil)
+  
+  #See DrmaaTask.
+  def self.get_default_args(params = {}, saved_args = nil) 
        file_ids = params[:file_ids]
 
 resample_args = {
@@ -49,7 +54,9 @@ resample_args = {
   # tasks/new page for mincresample where the exception message will be 
   # displayed.
   #########################################################################
-  def self.launch(params)
+  
+  #See DrmaaTask.
+  def self.launch(params) 
     flash = "Flash[:notice] message."
     resample_args = params[:resample_args]
     file_ids = params[:file_ids]
@@ -60,26 +67,25 @@ resample_args = {
    if(likeid != "")
       likefile = Userfile.find(likeid).name
    end
-
       flash = ""
-    
-   count = 0
 
-    file_ids.each do |file|
-	
-	userfile = Userfile.find(file, :include => user)
+    count = 0
+
+     file_ids.each do |file|
+
+ 	userfile = Userfile.find(file, :include => user)
 
 
-	if((userfile.name=~/(\.mnc)/) && (userfile.name != likefile))
+ 	if((userfile.name=~/(\.mnc)/) && (userfile.name != likefile))
 
-             count = count +1
-  	     task = DrmaaMincresample.new
-	     task.user_id = userfile.user.id
-	     task.params = {:mincfile_id => file, :out_name => "mincresample_#{count}_#{Time.now.to_i}.mnc" }.merge params[:resample_args]
-	     task.save
-             flash += "Started DrmaaMincresample on file '#{userfile.name}'.\n"
-	end
-     end
+              count = count +1
+   	     task = DrmaaMincresample.new
+ 	     task.user_id = userfile.user.id
+ 	     task.params = {:mincfile_id => file, :out_name => "mincresample_#{count}_#{Time.now.to_i}.mnc" }.merge params[:resample_args]
+ 	     task.save
+              flash += "Started DrmaaMincresample on file '#{userfile.name}'.\n"
+ 	end
+      end
     flash
 
 end
