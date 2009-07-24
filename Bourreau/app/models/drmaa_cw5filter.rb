@@ -96,6 +96,7 @@ class DrmaaCw5filter < DrmaaTask
     outfile = SingleFile.new(
       :name             => out_name,
       :user_id          => user_id,
+      :group_id         => input_file.group_id, 
       :data_provider_id => params[:data_provider_id],
       :task             => 'CW5filter'
     )

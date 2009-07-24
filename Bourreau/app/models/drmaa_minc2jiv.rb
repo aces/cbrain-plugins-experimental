@@ -42,6 +42,7 @@ class DrmaaMinc2jiv < DrmaaTask
 
     mincfile_id     = params[:mincfile_id]
     mincfile        = Userfile.find(mincfile_id)
+    group_id        = mincfile.group_id
     tmpheader_file  = "in.header"
     tmprawbyte_file = "in.raw_byte.gz"
 
@@ -56,6 +57,7 @@ class DrmaaMinc2jiv < DrmaaTask
     headerfile = SingleFile.new(
       :name             => orig_plainbasename + ".header",
       :user_id          => user_id,
+      :group_id         => group_id,
       :data_provider_id => params[:data_provider_id],
       :task             => "Minc2jiv"
     )
@@ -71,6 +73,7 @@ class DrmaaMinc2jiv < DrmaaTask
     rawbytefile = SingleFile.new(
       :name             => orig_plainbasename + ".raw_byte.gz",
       :user_id          => user_id,
+      :group_id         => group_id,
       :data_provider_id => params[:data_provider_id],
       :task             => "Minc2jiv"
     )

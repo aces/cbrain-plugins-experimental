@@ -129,6 +129,7 @@ class DrmaaCw5 < DrmaaTask
     opticresult = SingleFile.new(
       :name             => optic_tarresult,
       :user_id          => user_id,
+      :group_id         => optic_col.group_id, 
       :data_provider_id => params[:data_provider_id],
       :task             => 'CW5'
     )

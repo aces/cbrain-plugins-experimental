@@ -51,6 +51,8 @@ class DrmaaMincaverage < DrmaaTask
   def save_results
     params       = self.params
     user_id      = self.user_id
+    user         = User.find(user_id)
+    group_id     = SystemGroup.find_by_name(user.login).id
     out_name = params[:out_name]
     
 
@@ -63,6 +65,7 @@ class DrmaaMincaverage < DrmaaTask
     outfile = SingleFile.new(
       :name             => out_name,
       :user_id          => user_id,
+      :group_id         => group_id,
       :data_provider_id => params[:data_provider_id],
       :task             => "Mincaverage"
     )
@@ -78,6 +81,7 @@ class DrmaaMincaverage < DrmaaTask
       sdfile = SingleFile.new(
         :name             => "sd_#{out_name}",
         :user_id          => user_id,
+        :group_id         => group_id,
         :data_provider_id => params[:data_provider_id],
         :task             => "Mincaverage"
       )
