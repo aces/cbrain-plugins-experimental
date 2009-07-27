@@ -10,10 +10,12 @@
 # $Id$
 #
 
+#A subclass of DrmaaTask to run cw5filter.
 class DrmaaCw5filter < DrmaaTask
 
   Revision_info="$Id$"
 
+  #See DrmaaTask.
   def setup
     params       = self.params
     user_id      = self.user_id
@@ -58,6 +60,7 @@ class DrmaaCw5filter < DrmaaTask
     true
   end
 
+  #See DrmaaTask.
   def drmaa_commands
     params       = self.params
     user_id      = self.user_id
@@ -79,6 +82,7 @@ class DrmaaCw5filter < DrmaaTask
     
   end
 
+  #See DrmaaTask.
   def save_results
     params       = self.params
     user_id      = self.user_id

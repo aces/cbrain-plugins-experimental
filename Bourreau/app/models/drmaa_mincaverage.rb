@@ -10,10 +10,12 @@
 # $Id$
 #
 
+#A subclass of DrmaaTask to run mincaverage.
 class DrmaaMincaverage < DrmaaTask
 
   Revision_info="$Id$"
 
+  #See DrmaaTask.
   def setup
     params       = self.params
     filelist  = params[:filelist].values
@@ -31,6 +33,7 @@ class DrmaaMincaverage < DrmaaTask
     true
   end
 
+  #See DrmaaTask.
   def drmaa_commands
     params       = self.params
     file_names  = Userfile.find(params[:filelist].values).map(&:name).join(" ")
@@ -48,6 +51,7 @@ class DrmaaMincaverage < DrmaaTask
     ]
   end
 
+  #See DrmaaTask.
   def save_results
     params       = self.params
     user_id      = self.user_id

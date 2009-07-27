@@ -9,10 +9,12 @@
 # $Id$
 #
 
+#A subclass of DrmaaTask to run minc2jiv.
 class DrmaaMinc2jiv < DrmaaTask
 
   Revision_info="$Id$"
 
+  #See DrmaaTask.
   def setup
     params       = self.params
     mincfile_id  = params[:mincfile_id]
@@ -28,6 +30,7 @@ class DrmaaMinc2jiv < DrmaaTask
     true
   end
 
+  #See DrmaaTask.
   def drmaa_commands
     params       = self.params
     [
@@ -36,6 +39,7 @@ class DrmaaMinc2jiv < DrmaaTask
     ]
   end
 
+  #See DrmaaTask.
   def save_results
     params       = self.params
     user_id      = self.user_id

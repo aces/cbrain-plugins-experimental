@@ -10,10 +10,12 @@
 # $Id$
 #
 
+#A subclass of DrmaaTask to run mincresample.
 class DrmaaMincresample < DrmaaTask
 
   Revision_info="$Id$"
 
+  #See DrmaaTask.
   def setup
     params = self.params
     mincfile_id = params[:mincfile_id] 
@@ -37,6 +39,8 @@ class DrmaaMincresample < DrmaaTask
     true
   end
 
+  #Sync the transformation or like file to this
+  #Bourreau's cache.
   def process_input_files(id)
     filename = Userfile.find(id)
     unless filename
@@ -47,6 +51,7 @@ class DrmaaMincresample < DrmaaTask
     File.symlink(filename.cache_full_path.to_s, filename.name)
   end
 
+  #See DrmaaTask.
   def drmaa_commands
     params       = self.params
     user_id      = self.user_id
@@ -83,6 +88,7 @@ class DrmaaMincresample < DrmaaTask
     ]
   end
 
+  #See DrmaaTask.
   def save_results
     params       = self.params
     user_id      = self.user_id

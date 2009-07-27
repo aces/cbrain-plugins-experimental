@@ -9,10 +9,12 @@
 # $Id$
 #
 
+#A subclass of DrmaaTask to run cw5.
 class DrmaaCw5 < DrmaaTask
 
   Revision_info="$Id$"
 
+  #See DrmaaTask.
   def setup
 
     params      = self.params
@@ -80,6 +82,7 @@ class DrmaaCw5 < DrmaaTask
     true
   end
 
+  #See DrmaaTask.
   def drmaa_commands
     params       = self.params
     
@@ -117,6 +120,7 @@ class DrmaaCw5 < DrmaaTask
     ]
   end
 
+  #See DrmaaTask.
   def save_results
     params      = self.params
     optic_colid = params[:file_ids]  # the ID of a FileCollection
