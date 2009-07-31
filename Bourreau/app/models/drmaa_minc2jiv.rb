@@ -34,8 +34,11 @@ class DrmaaMinc2jiv < DrmaaTask
   def drmaa_commands
     params       = self.params
     [
+      "# The darn quarantine init resets the path",
+      "CURPATH=\"$PATH\"",
       "source #{CBRAIN::Quarantine_dir}/init.sh",
-      "minc2jiv.pl -force -output_path . in.mnc",
+      "export PATH=\"$PATH:$CURPATH\"",
+      "minc2jiv.pl -output_path . in.mnc"
     ]
   end
 
