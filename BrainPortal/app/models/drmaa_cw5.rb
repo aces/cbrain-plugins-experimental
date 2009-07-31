@@ -78,7 +78,7 @@ class DrmaaCw5 < DrmaaTask
     userfile = Userfile.find(file_id, :include  => :user)       
     task = DrmaaCw5.new
        
-    task.user_id = userfile.user.id
+    task.user_id = params[:user_id]
     task.params = { :file_ids => file_id ,:probe_id => probe_id, :filter_id => filter_id, :configuration_col_id => configuration_col_id }
     task.save
        flash += "Started DrmaaCw5 Pipeline on file '#{userfile.name}'.\n"

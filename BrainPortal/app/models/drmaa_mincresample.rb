@@ -80,7 +80,7 @@ resample_args = {
 
               count = count +1
    	     task = DrmaaMincresample.new
- 	     task.user_id = userfile.user.id
+ 	     task.user_id = params[:user_id]
  	     task.params = {:mincfile_id => file, :out_name => "mincresample_#{count}_#{Time.now.to_i}.mnc" }.merge params[:resample_args]
  	     task.save
               flash += "Started DrmaaMincresample on file '#{userfile.name}'.\n"

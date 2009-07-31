@@ -68,7 +68,7 @@ class DrmaaCw5filter < DrmaaTask
     userfile = Userfile.find(file_id, :include  => :user)       
     task = DrmaaCw5filter.new
        
-    task.user_id = userfile.user.id
+    task.user_id = params[:user_id]
     task.params = { :file_ids => file_id ,:probe_id => probe_id, :filter_id => filter_id }
     task.save
        flash += "Started DrmaaCw5filter on file '#{userfile.name}'.\n"

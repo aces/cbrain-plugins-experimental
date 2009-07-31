@@ -27,7 +27,7 @@ class DrmaaMinc2jiv < DrmaaTask
     file_ids.each do |id|
       userfile = Userfile.find(id, :include  => :user)
       mj = DrmaaMinc2jiv.new
-      mj.user_id = userfile.user.id
+      mj.user_id = params[:user_id]
       mj.params = { :mincfile_id => id }
       mj.save
       

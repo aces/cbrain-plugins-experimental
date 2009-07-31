@@ -70,7 +70,7 @@ class DrmaaMincaverage < DrmaaTask
     ma = DrmaaMincaverage.new
     filehash = {}
     file_ids.each_with_index{ |id, i| filehash[i] =  id}
-    ma.user_id = Userfile.find(file_ids[0], :include  => :user).user.id
+    ma.user_id = params[:user_id]
     ma.params = { :filelist => filehash, :out_name  => "average_#{Time.now.to_i}.mnc"}.merge params[:args]
     ma.save
     

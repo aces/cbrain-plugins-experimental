@@ -56,7 +56,7 @@ class DrmaaMincmath < DrmaaTask
     task = DrmaaMincmath.new
     filehash = {} 
     file_ids.each_with_index{ |id, i| filehash[i] =  id}
-    task.user_id = Userfile.find(file_ids[0], :include  => :user).user.id
+    task.user_id = params[:user_id]
     task.params = {:filelist => filehash, :out_name  => "mincmath_#{Time.now.to_i}.mnc" }.merge params[:mincmath_args] 
     task.save
     
