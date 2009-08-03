@@ -67,7 +67,7 @@ class DrmaaCw5 < DrmaaTask
   
   #See DrmaaTask.
   def self.launch(params)
-    flash = "Flash[:notice] message."
+    flash = ""
 
     file_id = params[:file_ids]
     probe_id = params[:probe_id] 
@@ -81,7 +81,9 @@ class DrmaaCw5 < DrmaaTask
     task.user_id = params[:user_id]
     task.params = { :file_ids => file_id ,:probe_id => probe_id, :filter_id => filter_id, :configuration_col_id => configuration_col_id }
     task.save
-       flash += "Started DrmaaCw5 Pipeline on file '#{userfile.name}'.\n"
+    userfile.addlog "Sent to Cw5 Pipeline, task ID #{task.bname_tid}"
+
+    flash += "Started DrmaaCw5 Pipeline on file '#{userfile.name}'.\n"
     flash
   end
 end

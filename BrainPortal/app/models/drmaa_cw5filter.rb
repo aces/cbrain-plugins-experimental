@@ -59,7 +59,7 @@ class DrmaaCw5filter < DrmaaTask
   
   #See DrmaaTask.
   def self.launch(params)
-    flash = "Flash[:notice] message."
+    flash = ""
     file_id = params[:file_ids]
     probe_id = params[:probe_id] 
     filter_id = params[:filter_id] 
@@ -71,7 +71,9 @@ class DrmaaCw5filter < DrmaaTask
     task.user_id = params[:user_id]
     task.params = { :file_ids => file_id ,:probe_id => probe_id, :filter_id => filter_id }
     task.save
-       flash += "Started DrmaaCw5filter on file '#{userfile.name}'.\n"
+    userfile.addlog "Sent to Cw5filter, task #{task.bname_tid}"
+
+    flash += "Started DrmaaCw5filter on file '#{userfile.name}'.\n"
 
     flash
   end

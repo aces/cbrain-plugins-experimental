@@ -30,6 +30,7 @@ class DrmaaMinc2jiv < DrmaaTask
       mj.user_id = params[:user_id]
       mj.params = { :mincfile_id => id }
       mj.save
+      userfile.addlog "Started Minc2Jiv, task #{mj.bname_tid}"
       
       flash += "Started Minc2Jiv on file '#{userfile.name}'.\n"
     end

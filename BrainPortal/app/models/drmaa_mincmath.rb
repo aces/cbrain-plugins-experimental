@@ -59,8 +59,10 @@ class DrmaaMincmath < DrmaaTask
     task.user_id = params[:user_id]
     task.params = {:filelist => filehash, :out_name  => "mincmath_#{Time.now.to_i}.mnc" }.merge params[:mincmath_args] 
     task.save
+    message = "Used for Mincmath, task #{ma.bname_tid}"
+    file_ids.each { |id| u=Userfile.find(id);u.addlog message if u }
     
     "Started mincmath.\n"  #flash message
-	end
+  end
 end
 
