@@ -60,7 +60,7 @@ class DrmaaCw5 < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{probe_id}")
       return false
     end
-    
+
     probe_file.sync_to_cache
     cachename    = probe_file.cache_full_path.to_s
     File.symlink(cachename, "probe.mls") #I What the name in a variable instead
@@ -71,11 +71,10 @@ class DrmaaCw5 < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{filter_id}")
       return false
     end
-    
+
     filter_file.sync_to_cache
     cachename    = filter_file.cache_full_path.to_s
     File.symlink(cachename, "filter.flt") #I What the name in a variable instead
-    	
 
     Dir.mkdir("result",0700)
 
@@ -85,13 +84,13 @@ class DrmaaCw5 < DrmaaTask
   #See DrmaaTask.
   def drmaa_commands
     params       = self.params
-    
+
     matlab_command = "/opt/share/matlab-7.2/bin/matlab -nojvm -nodesktop -nodisplay -r \"chdir('result'); addpath('../config_col'); addpath('../optic_col'); "
     cw5_command = ""
     entry_name = ""
 
     input_files_pattern = File.join('optic_col','**','*_0[A,B,C,D]00000.bin')
-      
+
     input_files = Dir.glob(input_files_pattern)
     input_files.each do |input_file|
 
@@ -99,21 +98,21 @@ class DrmaaCw5 < DrmaaTask
         entry_name = File.basename(input_file)
         entry_name = entry_name[0..(entry_name.length)-13]
       end
-      
-      out_name = "result/" + File.basename(input_file, ".bin") + ".cw5" 
-      cw5_command += "cw5filter -o #{out_name} -p probe.mls -f filter.flt #{input_file};\n"      
+
+      out_name = "result/" + File.basename(input_file, ".bin") + ".cw5"
+      cw5_command += "cw5filter -o #{out_name} -p probe.mls -f filter.flt #{input_file};\n"
     end
-    
+
     #grep les ssdcnas
     ssdcna_scripts_pattern = File.join('config_col','**','ssdcna*.m')
     ssdcna_scripts = Dir.glob(ssdcna_scripts_pattern)
-    
+
     ssdcna_scripts.each do |ssdcna_script|
       ssdcna =  File.basename(ssdcna_script, ".m")
-      
+
       cw5_command += "#{matlab_command} #{ssdcna} #{entry_name}\" </dev/null \n"
     end
-    
+
     [
       "source #{CBRAIN::Quarantine_dir}/init.sh",
       "#{cw5_command}"
@@ -129,11 +128,11 @@ class DrmaaCw5 < DrmaaTask
 
     optic_tarresult = "cw5#{self.object_id}.tar"
     system("tar -cpf #{optic_tarresult} result/*.mat")
- 
+
     opticresult = SingleFile.new(
       :name             => optic_tarresult,
       :user_id          => user_id,
-      :group_id         => optic_col.group_id, 
+      :group_id         => optic_col.group_id,
       :data_provider_id => params[:data_provider_id],
       :task             => 'CW5'
     )
@@ -147,6 +146,6 @@ class DrmaaCw5 < DrmaaTask
       self.addlog("Could not save back result file '#{opticresult.name}'.")
       return false
     end
- 
+
    end
 end
