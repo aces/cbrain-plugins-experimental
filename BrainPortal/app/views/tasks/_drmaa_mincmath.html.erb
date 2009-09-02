@@ -16,46 +16,44 @@
 
 <div class = "generalcontent">
 
-<h2>New Mincmath Task</h2>
+   <h2>New Mincmath Task</h2>
 
-<div class = "generalbox">
+   <div class = "generalbox">
 
-<%
-     form_tag( '/tasks/create' ) do 
--%>
+      <% form_tag( '/tasks/create' ) do -%>
 
-<%= hidden_field_tag :task, 'DrmaaMincmath' %>
+         <%= hidden_field_tag :task, 'DrmaaMincmath' %>
 
-<% params[:file_ids].each do |id| %>
-  <%= hidden_field_tag 'file_ids[]',  id %>
-<% end %>
+         <% params[:file_ids].each do |id| %>
+           <%= hidden_field_tag 'file_ids[]',  id %>
+         <% end %>
 
-<big>Command options:</big><BR>
+         <big>Command options:</big><BR>
 
-  <table border="0" class="userfiles">
-   <tr>
-      <td>
-  Add
-      </td>
-      <td>
-        <%= check_box_tag('mincmath_args[add]', '1', default_args[:mincmath_args][:add]) %>       
-      </td>
-   </tr>
-   <tr>
-    <td>
-      Don't Check Dimensions 
-    </td>
-    <td>
-      <%= check_box_tag('mincmath_args[nocheck_dimensions]', '1', default_args[:mincmath_args][:nocheck_dimensions]) %>       
-    </td>
-   </tr>
-  </table>
+           <table border="0" class="userfiles">
+            <tr>
+               <td>
+           Add
+               </td>
+               <td>
+                 <%= check_box_tag('mincmath_args[add]', '1', default_args[:mincmath_args][:add]) %>       
+               </td>
+            </tr>
+            <tr>
+             <td>
+               Don't Check Dimensions 
+             </td>
+             <td>
+               <%= check_box_tag('mincmath_args[nocheck_dimensions]', '1', default_args[:mincmath_args][:nocheck_dimensions]) %>       
+             </td>
+            </tr>
+           </table>
   
-Save results to:
-<%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %><br><br>
+         Save results to:
+         <%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %><br><br>
 
-<%= submit_tag 'Start Mincmath' %>
+         <%= submit_tag 'Start Mincmath' %>
 
-<% end %>
-</div>
-</div>
+      <% end %>  <!-- End form -->
+   </div>  <!-- End class="generalbox" -->
+</div>  <!-- End class="generalcontent" -->

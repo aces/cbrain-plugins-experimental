@@ -18,70 +18,68 @@ options_from_collection_for_select
 
 -->
 <% title 'Cw5filter Parameters' %>
-<div class = "generalcontent">
-<h2>New Cw5filter Task</h2>
+<div class="generalcontent">
+   <h2>New Cw5filter Task</h2>
 
-<div class = "generalbox">
+   <div class="generalbox">
 
-<%
-     form_tag( '/tasks/create' ) do 
--%>
+      <% form_tag( '/tasks/create' ) do %>
 
-<%= hidden_field_tag :task, 'DrmaaCw5filter' %>
-<%= hidden_field_tag :file_ids, params[:file_ids] %>
+      <%= hidden_field_tag :task, 'DrmaaCw5filter' %>
+      <%= hidden_field_tag :file_ids, params[:file_ids] %>
 
-<big>Command options:</big><BR>
+      <big>Command options:</big><BR>
 
-<table class="userfiles">
-<tr>
-   <th>Pipeline Control Options</th>
-   <th>CW5Filter Options</th>
-<tr>
-<tr class="list-even">
-<td>
-   <table border="0" class="userfiles">
-   <tr>
-      <td>
-          Print status report:
-      </td>
-      <td>
-          <%= check_box_tag( 'cw5filter_params[print_status_report]', '1',  '1') %>
-      </td>
-   </tr>
-   </table>
-</td>
-<td rowspan="3">
-   <table border="0" class="userfiles">
-      <tr>
+      <table class="userfiles">
+         <tr>
+            <th>Pipeline Control Options</th>
+            <th>CW5Filter Options</th>
+         <tr>
+         <tr class="list-even">
          <td>
-            Filter file:
+            <table border="0" class="userfiles">
+            <tr>
+               <td>
+                   Print status report:
+               </td>
+               <td>
+                   <%= check_box_tag( 'cw5filter_params[print_status_report]', '1',  '1') %>
+               </td>
+            </tr>
+            </table>
          </td>
-         <td>
-           <%=select_tag(:filter_id,options_for_select(default_args[:filters].map{|p| [p.name,p.id]}))  %>
+         <td rowspan="3">
+            <table border="0" class="userfiles">
+               <tr>
+                  <td>
+                     Filter file:
+                  </td>
+                  <td>
+                    <%=select_tag(:filter_id,options_for_select(default_args[:filters].map{|p| [p.name,p.id]}))  %>
+                  </td>
+               </tr>
+               <tr>
+                  <td>
+                     Probe file:
+                  </td>
+                  <td>
+                     <%= select_tag(:probe_id,options_for_select(default_args[:probes].map{|p| [p.name,p.id]})) %>
+                  </td>
+               </tr>
+
+             </table>
          </td>
-      </tr>
-      <tr>
-         <td>
-            Probe file:
-         </td>
-         <td>
-            <%= select_tag(:probe_id,options_for_select(default_args[:probes].map{|p| [p.name,p.id]})) %>
-         </td>
-      </tr>
-
-    </table>
-</td>
-</tr>
+         </tr>
 
 
 
-</table>
+         </table>
 
-Save results to:
-<%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %><br><br>
+         Save results to:
+         <%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %><br><br>
 
-<%= submit_tag 'Start Cw5filter' %>
+         <%= submit_tag 'Start Cw5filter' %>
 
-<% end %>
-</div>
-</div>
+      <% end %> <!-- End form -->
+   </div>  <!-- End class="generalbox" -->
+</div>  <!-- End class="generalcontent" -->

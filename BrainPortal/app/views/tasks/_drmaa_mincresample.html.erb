@@ -16,86 +16,84 @@
 
 <div class = "generalcontent">
 
-<h2>Mincresample Task</h2>
+   <h2>Mincresample Task</h2>
 
-<div class = "generalbox">
+   <div class = "generalbox">
 
-<%
-     form_tag( '/tasks/create' ) do 
--%>
+      <% form_tag( '/tasks/create' ) do -%>
 
-<big>Minc Resample Options:</big><BR>
+      <big>Minc Resample Options:</big><BR>
 
-Note: The files specified for the -like operation and any transformation file will not be resampled.  However all other files will be resampled with these options.
+      Note: The files specified for the -like operation and any transformation file will not be resampled.  However all other files will be resampled with these options.
 
-<%= hidden_field_tag :task, 'DrmaaMincresample' %>
-<% params[:file_ids].each do |id| %>
-  <%= hidden_field_tag 'file_ids[]',  id %>
-<% end %>
+      <%= hidden_field_tag :task, 'DrmaaMincresample' %>
+      <% params[:file_ids].each do |id| %>
+        <%= hidden_field_tag 'file_ids[]',  id %>
+      <% end %>
 
 
-<table class="userfiles">
-<tr>   
-<tr>
-  <tr class="list-even">
-    <td>
-      <table class="userfiles" >
-        <tr>
-          <td>    
-            Transform the input sampling with the transform.
-          </td>
+      <table class="userfiles">
+      <tr>   
+      <tr>
+        <tr class="list-even">
           <td>
-            <%= check_box_tag('resample_args[transformation]', '1', default_args[:resample_args][:transformation]) %>
+            <table class="userfiles" >
+              <tr>
+                <td>    
+                  Transform the input sampling with the transform.
+                </td>
+                <td>
+                  <%= check_box_tag('resample_args[transformation]', '1', default_args[:resample_args][:transformation]) %>
+                </td>
+         </tr>
+          <tr>
+          <td> 
+                Sinc option
           </td>
-   </tr>
-    <tr>
-    <td> 
-          Sinc option
-    </td>
-          <td>
-              <%= check_box_tag('resample_args[sinc]', '1', default_args[:resample_args][:sinc]) %>
-         </td>
-    </tr>
+                <td>
+                    <%= check_box_tag('resample_args[sinc]', '1', default_args[:resample_args][:sinc]) %>
+               </td>
+          </tr>
 
-    </table>
-</td>
-<td rowspan="3">
-  <table class="userfiles" >
-  <tr>
-  <td>
-    Enter the transformation file transform.xfm if you would like to make a transformation:
-  </td>
-  <td>
-  <%= select_tag('resample_args[transformation_id]', options_for_select([""] + params[:file_ids].map{|u| [Userfile.find(u).name, u]}), :include => blank?) %>
-  </td>
-  </tr>
-   <tr>
-      <td>
-        Select the file to be used for the "like" option:
+          </table>
       </td>
-  <td>
-      <%= select_tag ('resample_args[like_id]', options_for_select([""] + params[:file_ids].map{|u| [Userfile.find(u).name, u]})) %>
-  </td>
-</tr>
-</tr>
-</table>
-</td>
-</td>
-</table>
+      <td rowspan="3">
+        <table class="userfiles" >
+        <tr>
+        <td>
+          Enter the transformation file transform.xfm if you would like to make a transformation:
+        </td>
+        <td>
+        <%= select_tag('resample_args[transformation_id]', options_for_select([""] + params[:file_ids].map{|u| [Userfile.find(u).name, u]}), :include => blank?) %>
+        </td>
+        </tr>
+         <tr>
+            <td>
+              Select the file to be used for the "like" option:
+            </td>
+        <td>
+            <%= select_tag ('resample_args[like_id]', options_for_select([""] + params[:file_ids].map{|u| [Userfile.find(u).name, u]})) %>
+        </td>
+      </tr>
+      </tr>
+      </table>
+      </td>
+      </td>
+      </table>
 
 
-<!-- 
+      <!-- 
 
-   Render form fields here.
-   Default arguments returned by DrmaaMincresample.get_default_args()
-     are stored in the hash: default_args
--->
+         Render form fields here.
+         Default arguments returned by DrmaaMincresample.get_default_args()
+           are stored in the hash: default_args
+      -->
 
-Save results to:
-<%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %><br><br>
+      Save results to:
+      <%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %><br><br>
 
-<%= submit_tag 'Start Mincresample' %>
+      <%= submit_tag 'Start Mincresample' %>
 
-<% end %>
-</div>
-</div>
+      <% end %>  <!-- End form -->
+   </div>  <!-- End class="generalbox" -->
+</div>  <!-- End class="generalcontent" -->

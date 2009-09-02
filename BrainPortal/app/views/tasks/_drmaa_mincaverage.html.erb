@@ -15,42 +15,40 @@
 <% title 'Mincaverage Parameters' %>
 <div class = "generalcontent">
 
-<h2>New Mincaverage task</h2>
+   <h2>New Mincaverage task</h2>
 
-<div class = "generalbox">
-<%
-     form_tag( '/tasks/create' ) do 
--%>
+   <div class = "generalbox">
+      <% form_tag( '/tasks/create' ) do -%>
 
-<%= hidden_field_tag :task, 'DrmaaMincaverage' %>
+         <%= hidden_field_tag :task, 'DrmaaMincaverage' %>
 
-<strong>Input files:</strong>
-<ol>
-<% files.each do |file| %>
-<li><strong><%= file.name %></strong> - weight: <%= text_field_tag "args[weights][#{file.id}]" %></li><br>
-<%= hidden_field_tag 'file_ids[]',  file.id %>
-<% end %>
-</ol>
-Normalize:
-<%= check_box_tag( 'args[normalize]', '1', false) %>
-<br>
-Copy Header:
-<%= check_box_tag( 'args[copy_header]', '1', default_args[:copy_header]) %>
-<br>
-Average Dimension:
-<%= text_field_tag 'args[avg_dim]' %>
-<br>
-Standard Deviation File: 
-<%= check_box_tag( 'args[sdfile]', '1', default_args[:copy_header]) %>
-<br><br>
+         <strong>Input files:</strong>
+         <ol>
+         <% files.each do |file| %>
+         <li><strong><%= file.name %></strong> - weight: <%= text_field_tag "args[weights][#{file.id}]" %></li><br>
+         <%= hidden_field_tag 'file_ids[]',  file.id %>
+         <% end %>
+         </ol>
+         Normalize:
+         <%= check_box_tag( 'args[normalize]', '1', false) %>
+         <br>
+         Copy Header:
+         <%= check_box_tag( 'args[copy_header]', '1', default_args[:copy_header]) %>
+         <br>
+         Average Dimension:
+         <%= text_field_tag 'args[avg_dim]' %>
+         <br>
+         Standard Deviation File: 
+         <%= check_box_tag( 'args[sdfile]', '1', default_args[:copy_header]) %>
+         <br><br>
 
-Save results to:
-<%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %><br><br>
+         Save results to:
+         <%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %><br><br>
 
-Save selections as defaults: <%= check_box_tag( :save_as_defaults, '1') %><br><br>
+         Save selections as defaults: <%= check_box_tag( :save_as_defaults, '1') %><br><br>
 
-<%= submit_tag 'Start Mincaverage' %>
+         <%= submit_tag 'Start Mincaverage' %>
 
-<% end %>
-</div>
-</div>
+      <% end %>  <!-- End form -->
+   </div>  <!-- End class="generalbox" -->
+</div>  <!-- End class="generalcontent" -->
