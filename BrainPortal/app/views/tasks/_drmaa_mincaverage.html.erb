@@ -21,6 +21,7 @@
       <% form_tag( '/tasks/create' ) do -%>
 
          <%= hidden_field_tag :task, 'DrmaaMincaverage' %>
+         <%= hidden_field_tag 'bourreau_id', params[:bourreau_id] %>
 
          <strong>Input files:</strong>
          <ol>
