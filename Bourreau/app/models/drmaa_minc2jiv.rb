@@ -23,10 +23,17 @@ class DrmaaMinc2jiv < DrmaaTask
       self.addlog("Could not find active record entry for userfile #{mincfile_id}")
       return false
     end
+    unless mincfile.name =~ /\.mnc(\.gz|\.Z)?$/i
+      raise "Error: unknown extension for file '#{mincfile.name}' (expected .mnc, .mnc.gz or .mnc.Z)"
+    end
     params[:data_provider_id] ||= mincfile.data_provider.id
     mincfile.sync_to_cache
     cachename    = mincfile.cache_full_path.to_s
-    File.symlink(cachename,"in.mnc")
+    if cachename =~ /\.mnc$/i
+      File.symlink(cachename,"in.mnc")
+    else
+      system("gunzip -c <'#{cachename}' >in.mnc")
+    end
     true
   end
 
