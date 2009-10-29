@@ -64,6 +64,7 @@ class DrmaaCw5filter < DrmaaTask
     task = DrmaaCw5filter.new
 
     task.user_id = params[:user_id]
+    task.description  = params[:description]
     task.params = { :file_ids => file_id ,:probe_id => probe_id, :filter_id => filter_id }
     task.save
     userfile.addlog "Sent to Cw5filter, task #{task.bname_tid}"

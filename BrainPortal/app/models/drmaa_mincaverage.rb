@@ -71,6 +71,7 @@ class DrmaaMincaverage < DrmaaTask
     filehash = {}
     file_ids.each_with_index{ |id, i| filehash[i] =  id}
     ma.user_id = params[:user_id]
+    ma.description  = params[:description]
     ma.params = { :filelist => filehash, :out_name  => "average_#{Time.now.to_i}.mnc"}.merge params[:args]
     ma.save
     message = "Used for Mincaverage, task #{ma.bname_tid}"

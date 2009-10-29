@@ -28,6 +28,7 @@ class DrmaaMinc2jiv < DrmaaTask
       userfile = Userfile.find(id, :include  => :user)
       mj = DrmaaMinc2jiv.new
       mj.user_id = params[:user_id]
+      mj.description  = params[:description]
       mj.params = { :mincfile_id => id }
       mj.save
       

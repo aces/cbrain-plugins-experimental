@@ -74,6 +74,7 @@ class DrmaaCw5 < DrmaaTask
     task = DrmaaCw5.new
 
     task.user_id = params[:user_id]
+    task.description  = params[:description]
     task.params = { :file_ids => file_id ,:probe_id => probe_id, :filter_id => filter_id, :configuration_col_id => configuration_col_id }
     task.save
     userfile.addlog "Sent to Cw5 Pipeline, task ID #{task.bname_tid}"
