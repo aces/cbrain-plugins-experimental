@@ -32,6 +32,7 @@ class DrmaaMincresample < DrmaaTask
     if(params[:transformation_id])
       process_input_files(params[:transformation_id])
     end
+    
     if(params[:like_id])
       process_input_files(params[:like_id])
     end
