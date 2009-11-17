@@ -1,0 +1,55 @@
+<!-- 
+   Partial to be rendered for DrmaaAnalyze2hrrt
+-->
+<% title 'Analyze2hrrt Parameters' %>
+
+<h2>Convert Analyze collection to HRRT collection.</h2>
+
+<%
+     form_tag( '/tasks/create' ) do 
+-%>
+
+<%= hidden_field_tag :task, 'DrmaaAnalyze2hrrt' %>
+<% params[:file_ids].each do |id| %>
+<%= hidden_field_tag 'file_ids[]',  id %>
+<% end %>
+
+<!-- 
+   Render form fields here.
+   Default arguments returned by DrmaaAnalyze2hrrt.get_default_args()
+   are stored in the hash: default_args
+-->
+<table class="userfiles" >
+  <tr><th>Options:</th></tr>
+  <tr>
+    <td>
+      Multiframe option:
+    </td>
+    <td>
+      <%= check_box_tag 'tool_args[multiframe]', '1', default_args[:tool_args][:multiframe] %>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Number of frames:
+    </td>
+    <td>
+      <%= text_field_tag 'tool_args[number_of_frames]', default_args[:tool_args][:number_of_frames] %>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Output collection name:
+    </td>
+    <td>
+      <%= text_field_tag 'tool_args[output_collection_name]', default_args[:tool_args][:output_collection_name], :size=>40 %>
+    </td>
+  </tr>
+  <tr>
+    <td>Save results to:</td>
+    <td><%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %></td>
+  </tr>
+  <tr><td><%= submit_tag 'Start Analyze2hrrt' %></td></tr>
+</table>
+
+<% end %>
