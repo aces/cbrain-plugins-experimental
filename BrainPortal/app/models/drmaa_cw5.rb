@@ -38,16 +38,16 @@ class DrmaaCw5 < DrmaaTask
   def self.get_default_args(params = {}, saved_args = nil)
     file_ids = params[:file_ids]
 
-    unless configuration_col = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("name:configuration"))
+    unless configuration_col = Userfile.find(:all, :conditions => ["(userfiles.name LIKE ?)", "%configuration%"])
       raise "No configuration found"
     end
 
-    unless filters = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:flt"))
+    unless filters = Userfile.find(:all, :conditions =>  ["(userfiles.name LIKE ?)", "%.flt"])
     #if filters.empty?
       raise "No filter specify"
     end
 
-    probes = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:mls"))
+    probes = Userfile.find(:all, :conditions => ["(userfiles.name LIKE ?)", "%.mls"])
 
     if probes.empty?
       raise "No filter specify"

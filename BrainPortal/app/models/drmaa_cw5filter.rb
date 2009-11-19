@@ -35,13 +35,13 @@ class DrmaaCw5filter < DrmaaTask
   #See DrmaaTask.
   def self.get_default_args(params = {}, saved_args = nil)
 
-    configuration_col = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:flt"))
+    configuration_col = Userfile.find(:all, :conditions =>  ["(userfiles.name LIKE ?)", "%.flt"])
 
-    unless filters = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:flt"))
+    unless filters = Userfile.find(:all, :conditions =>  ["(userfiles.name LIKE ?)", "%.flt"])
       raise "No filter specify"
     end
 
-    unless probes = Userfile.find(:all, :conditions => Userfile.convert_filters_to_sql_query("file:mls"))
+    unless probes = Userfile.find(:all, :conditions => ["(userfiles.name LIKE ?)", "%.mls"])
       raise "No filter specify"
     end
 
