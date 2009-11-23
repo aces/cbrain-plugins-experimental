@@ -6,13 +6,13 @@
 #
 # Original author: Anton Zoubarev
 #
-# $Id: model.rb 342 2009-07-17 22:07:21Z tsherif $
+# $Id$
 #
 
 #A subclass of DrmaaTask to launch minc2analyze.
 class DrmaaMinc2analyze < DrmaaTask
 
-  Revision_info="$Id: model.rb 342 2009-07-17 22:07:21Z tsherif $"
+  Revision_info="$Id$"
   
   #See DrmaaTask.
   def self.has_args?
