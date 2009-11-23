@@ -22,6 +22,9 @@
 
          <%= hidden_field_tag :task, 'DrmaaMincaverage' %>
          <%= hidden_field_tag 'bourreau_id', params[:bourreau_id] %>
+         
+         <strong>Description (optional)</strong><BR>
+         <%=  text_area_tag :description, nil, :cols  => 40 %><br><br>
 
          <strong>Input files:</strong>
          <ol>
