@@ -38,11 +38,11 @@ class DrmaaCw5filter < DrmaaTask
     configuration_col = Userfile.find(:all, :conditions =>  ["(userfiles.name LIKE ?)", "%.flt"])
 
     unless filters = Userfile.find(:all, :conditions =>  ["(userfiles.name LIKE ?)", "%.flt"])
-      raise "No filter specify"
+      cb_error "No filter specify"
     end
 
     unless probes = Userfile.find(:all, :conditions => ["(userfiles.name LIKE ?)", "%.mls"])
-      raise "No filter specify"
+      cb_error "No filter specify"
     end
 
     { :probes => probes, :filters => filters }

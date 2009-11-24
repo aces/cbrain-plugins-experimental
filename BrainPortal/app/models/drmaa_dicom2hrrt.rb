@@ -23,7 +23,7 @@ class DrmaaDicom2hrrt < DrmaaTask
     #TODO: How to allow only one collection to be selected.
     collection_id = params[:file_ids][0]
     collection = Userfile.find(collection_id)
-    return "Error: No collection found for id '#{collection_id}'" unless collection && collection.is_a?(FileCollection)
+    cb_error "Error: No collection found for id '#{collection_id}'" unless collection && collection.is_a?(FileCollection)
     
     task = DrmaaDicom2hrrt.new
     task.user_id = params[:user_id]

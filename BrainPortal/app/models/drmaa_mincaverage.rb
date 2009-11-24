@@ -60,11 +60,11 @@ class DrmaaMincaverage < DrmaaTask
     end
                             
     if params[:args][:weights] && params[:args][:weights].any?{|k,v| v.blank?}
-      raise "Number of weights set must equal the number of input files (or must all be null)."
+      cb_error "Number of weights set must equal the number of input files (or must all be null)."
     end
         
     unless params[:args][:weights].blank? || params[:args][:avg_dim].blank? || file_ids.size == 1
-      raise "Only one input file allowed if average dimension and weights being used."
+      cb_error "Only one input file allowed if average dimension and weights being used."
     end 
                     
     ma = DrmaaMincaverage.new

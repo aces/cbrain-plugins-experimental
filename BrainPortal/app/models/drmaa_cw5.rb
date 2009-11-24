@@ -39,18 +39,18 @@ class DrmaaCw5 < DrmaaTask
     file_ids = params[:file_ids]
 
     unless configuration_col = Userfile.find(:all, :conditions => ["(userfiles.name LIKE ?)", "%configuration%"])
-      raise "No configuration found"
+      cb_error "No configuration found"
     end
 
     unless filters = Userfile.find(:all, :conditions =>  ["(userfiles.name LIKE ?)", "%.flt"])
     #if filters.empty?
-      raise "No filter specify"
+      cb_error "No filter specify"
     end
 
     probes = Userfile.find(:all, :conditions => ["(userfiles.name LIKE ?)", "%.mls"])
 
     if probes.empty?
-      raise "No filter specify"
+      cb_error "No filter specify"
     end
 
     { :probes => probes, :filters => filters, :configuration_col => configuration_col }

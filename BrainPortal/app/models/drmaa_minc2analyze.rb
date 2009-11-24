@@ -36,7 +36,7 @@ class DrmaaMinc2analyze < DrmaaTask
 
     unless input_collection && input_collection.is_a?(FileCollection)
       # Use new messaging system?
-      return "Error: No collection found for id #{input_collection_id}"
+      cb_error "Error: No collection found for id #{input_collection_id}"
     end
     
     task = DrmaaMinc2analyze.new
