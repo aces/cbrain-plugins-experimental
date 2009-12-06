@@ -6,13 +6,13 @@
 # Original author: Anton Zoubarev
 # Template author: Pierre Rioux
 #
-# $Id: drmaa_TEMPLATE.rb 361 2009-07-27 21:24:22Z tsherif $
+# $Id$
 #
 
 #A subclass of DrmaaTask to run dicom2hrrt.
 class DrmaaDicom2hrrt < DrmaaTask
 
-  Revision_info="$Id: drmaa_TEMPLATE.rb 361 2009-07-27 21:24:22Z tsherif $"
+  Revision_info="$Id$"
 
   #See DrmaaTask.
   def setup

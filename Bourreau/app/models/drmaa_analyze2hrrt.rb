@@ -6,7 +6,7 @@
 # Original author: Anton Zoubarev
 # Template author: Pierre Rioux
 #
-# $Id: drmaa_TEMPLATE.rb 361 2009-07-27 21:24:22Z tsherif $
+# $Id$
 #
 
 # This will call ana2hrrt command line tool which assumes the following:
@@ -15,7 +15,7 @@
 #A subclass of DrmaaTask to run analyze2hrrt.
 class DrmaaAnalyze2hrrt < DrmaaTask
 
-  Revision_info="$Id: drmaa_TEMPLATE.rb 361 2009-07-27 21:24:22Z tsherif $"
+  Revision_info="$Id$"
 
   #See DrmaaTask.
   def setup
@@ -23,9 +23,9 @@ class DrmaaAnalyze2hrrt < DrmaaTask
       collection_id = self.params[:analyze_collection_id]
       collection = Userfile.find(collection_id)      # RecordNotFound will be raised if nothing found?
       collection.sync_to_cache
-      File.symlink (collection.cache_full_path.to_s, "input")
+      File.symlink(collection.cache_full_path.to_s, "input")
   
-      Dir.mkdir ("output", 0700)
+      Dir.mkdir("output", 0700)
       
       file_names = collection.list_files
       # Use first file of a collection since the script itself will construct filename for a file with frame_0.
@@ -33,7 +33,7 @@ class DrmaaAnalyze2hrrt < DrmaaTask
       # We'll need it during drmaa_commands stage.
       self.params[:file_base] = file_base
     rescue => e
-      self.addlog ("An error occured during AnalyzeToHRRT setup: #{e.message}")
+      self.addlog("An error occured during AnalyzeToHRRT setup: #{e.message}")
       false
     end
     true
