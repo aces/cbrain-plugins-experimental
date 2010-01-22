@@ -1,0 +1,128 @@
+
+<%
+
+#
+# CBRAIN Project
+#
+# $Id$
+#
+
+-%>
+
+<% title 'Mincpik Parameters' %>
+
+<div class = "generalcontent">
+
+   <h2>New Mincpik Task</h2>
+
+   <div class = "generalbox">
+
+<%
+     form_tag( '/tasks/create' ) do 
+-%>
+
+<!-- 
+  Make sure parameters 'task' and 'file_ids' are always set to something,
+  as they are required internally.
+-->
+
+<%= hidden_field_tag :task, 'DrmaaMincpik' %>
+<%= hidden_field_tag 'bourreau_id', params[:bourreau_id] %>
+<% params[:file_ids].each do |id| %>
+<%= hidden_field_tag 'file_ids[]',  id %>
+<% end %>
+
+   <big>Command options: (defaults will be used if no value is entered)</big><BR>
+
+       <table border="0" class="userfiles">
+        <tr>
+           <td>
+               <br\>Scaling Factor:
+           </td>
+           <td>
+               <%= text_field_tag 'mincpik_args[scale]', default_args[:mincpik_args][:scale] %>
+           </td>  
+         </tr>
+         <tr>
+             <td>
+                 <br\>Slice Number:
+             </td>
+           <td>
+               <%= text_field_tag 'mincpik_args[slice]', default_args[:mincpik_args][:slice] %>
+           </td>
+           </tr>
+              <tr>
+              <td>
+                  <br\>Width:
+              </td>
+              <td>
+                  <%= text_field_tag 'mincpik_args[width]', default_args[:mincpik_args][:width] %>
+              </td>
+            </tr>
+            <tr>
+               <td>
+                   <br\>Depth:
+               </td>                    
+               <td>
+                   <%= text_field_tag 'mincpik_args[depth]', default_args[:mincpik_args][:depth] %>
+               </td>               
+            </tr>
+            <tr>
+               <td>
+                   <br\>Image Range
+               </td>
+               <td>
+                   <%= text_field_tag 'mincpik_args[image_range_1]', default_args[:mincpik_args][:image_range_1] %>
+               </td>
+               <td>
+                   <%= text_field_tag 'mincpik_args[image_range_2]', default_args[:mincpik_args][:image_range_2] %>
+               </td>
+            </tr>
+           <tr>   
+               <td>
+                   <br\>Image Color Scheme
+               </td>
+               <td>
+                   <select name="mincpik_args[image_color]">
+                        <%= options_for_select(
+                            [ "", "hotmetal", "grey", "spectral"])
+                        %>
+                </select>
+               </td>
+           </tr>
+           <tr>
+               <td>
+                    <br\>Slicing Options
+               </td>
+               <td>
+                   <select name="mincpik_args[slicing_options]">
+                        <%= options_for_select(
+                              [ "", "transverse", "axial", "coronal", "sagittal"])
+                        %>
+                    </select>
+               </td>
+            </tr>
+            <tr>
+                <td>
+                    <br\>Image format
+                </td>
+                <td>
+                    <select name="mincpik_args[image_format]">
+                        <%= options_for_select(
+                              ["png", "jpg"])
+                        %>
+                    </select>
+                </td>
+            </tr>
+       </table>
+
+Save results to:
+<%= select_tag "data_provider_id", options_for_select([["Data provider of input files", nil]] + data_providers.collect{ |p| [ p.name, p.id ] }, current_user.user_preference.data_provider_id) %><br><br>
+
+Save selections as defaults: <%= check_box_tag( :save_as_defaults, '1') %><br><br>
+
+<%= submit_tag 'Start Mincpik' %>
+
+<% end %>
+</div>
+</div>
