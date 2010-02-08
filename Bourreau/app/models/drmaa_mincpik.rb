@@ -4,8 +4,8 @@
 #
 # DrmaaMincpik subclass for running mincpik
 #
-# Original author:
-# Template author: Angela McCloskey
+# Original author: Angela McCloskey
+# Template author: 
 #
 # $Id$
 #
