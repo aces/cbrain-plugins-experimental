@@ -24,7 +24,7 @@ class DrmaaMinc2analyze < DrmaaTask
   
       Dir.mkdir("output", 0700)
       
-      file_names = collection.list_files
+      file_names = collection.list_files.map(&:name)
       # Use first file of a collection since the script itself will construct filename for file with frame_0.
       file_name = File.basename(file_names[0])
       # We'll need it during drmaa_commands stage.

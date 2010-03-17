@@ -30,7 +30,7 @@ class DrmaaAsipro2minc < DrmaaTask
       collection.sync_to_cache
       File.symlink(collection.cache_full_path.to_s, "input")
 
-      file_names = collection.list_files
+      file_names = collection.list_files.map(&:name)
       file_name = File.basename(file_names[0])
       # We'll need this name during drmaa_commands stage.
       self.params[:file_name] = file_name
