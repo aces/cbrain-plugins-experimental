@@ -1,0 +1,23 @@
+
+<% title 'Mincmath Parameters' %>
+
+         <big>Command options:</big><BR>
+
+           <table border="0" class="userfiles">
+            <tr>
+               <td>
+           Add
+               </td>
+               <td>
+                 <%= check_box_tag(:add.to_la, '1', params[:add]) %>       
+               </td>
+            </tr>
+            <tr>
+             <td>
+               Don't Check Dimensions 
+             </td>
+             <td>
+               <%= check_box_tag(:nocheck_dimensions.to_la, '1', params[:nocheck_dimensions]) %>       
+             </td>
+            </tr>
+           </table>

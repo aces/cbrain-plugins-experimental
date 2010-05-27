@@ -1,0 +1,33 @@
+
+<% title 'Analyze2hrrt Parameters' %>
+
+<h2>Convert Analyze collection to HRRT collection.</h2>
+
+<table class="userfiles" >
+  <tr><th colspan="2">Options:</th></tr>
+  <tr>
+    <td>
+      Multiframe option:
+    </td>
+    <td>
+      <%= check_box_tag :multiframe.to_la , '1', params[:multiframe] %>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Number of frames:
+    </td>
+    <td>
+      <%= text_field_tag :number_of_frames.to_la , params[:number_of_frames] %>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Output collection name:
+    </td>
+    <td>
+      <%= text_field_tag :output_collection_name.to_la , params[:output_collection_name], :size=>40 %>
+    </td>
+  </tr>
+</table>
+

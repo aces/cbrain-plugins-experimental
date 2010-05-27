@@ -1,0 +1,42 @@
+
+<%
+
+#
+# CBRAIN Project
+#
+# $Id$
+#
+
+-%>
+
+<!-- 
+   Partial to be rendered for Cw5filter
+  author: Mathieu Desrosiers
+
+
+options_from_collection_for_select
+
+-->
+<% title 'Cw5filter Parameters' %>
+
+      <big>Command options:</big><BR>
+
+            <table border="0" class="userfiles">
+               <tr>
+                  <td>
+                     Filter file:
+                  </td>
+                  <td>
+                    <%=select_tag(:filter_id.to_la,options_for_select(params[:filters].map{|p| [p.name,p.id]}))  %>
+                  </td>
+               </tr>
+               <tr>
+                  <td>
+                     Probe file:
+                  </td>
+                  <td>
+                     <%= select_tag(:probe_id.to_la,options_for_select(params[:probes].map{|p| [p.name,p.id]})) %>
+                  </td>
+               </tr>
+
+             </table>

@@ -1,0 +1,25 @@
+<% title 'Rpm Parameters' %>
+
+<%= hidden_field_tag :cpt_ref_file_id.to_la,   params[:cpt_ref_file_id] %>
+<%= hidden_field_tag :img_collection_id.to_la, params[:img_collection_id] %>
+
+<h4>Inputs:</h4>
+<ul>
+  <li>CPT reference file: <%= Userfile.find(params[:cpt_ref_file_id]).name %></li>
+  <li>Image collection: 
+<ul>
+  <% collection_files = Userfile.find(params[:img_collection_id]).list_files.map(&:name) %>
+  <% collection_files.each do |file| %>
+    <li><%= h(file) %></li>
+  <% end %>  
+</ul></li>  
+</ul>
+
+<h4>Settings:</h4>
+Number of subtasks:
+<%= text_field_tag(:number_of_subtasks.to_la, params[:number_of_subtasks], :size => 3, :maxlength => 2) %><br>
+Number of slices (along z):
+<%= text_field_tag(:number_of_slices.to_la, params[:number_of_slices], :size => 3, :maxlength => 3) %><br>
+Output filename:
+<%= text_field_tag(:output_filename.to_la, params[:output_filename], :size => 25, :maxlength => 40) %><br>
+
