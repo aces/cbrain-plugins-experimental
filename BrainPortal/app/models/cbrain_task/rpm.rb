@@ -24,8 +24,7 @@ class CbrainTask::Rpm < CbrainTask::PortalTask
   def self.default_launch_args #:nodoc:
     {
      :number_of_subtasks => 10,
-     :number_of_slices => 207,
-     :output_filename => "RPM_BP.i"
+     :output_filename => "RPM_H001"
     }
   end
 
@@ -36,16 +35,21 @@ class CbrainTask::Rpm < CbrainTask::PortalTask
       params[:cpt_ref_file_id]    = id if Userfile.find(id).name =~ /.*\.cpt/
       params[:img_collection_id]  = id if Userfile.find(id).is_a?(FileCollection)
     end
+    ""
   end
 
   def final_task_list #:nodoc:
     params = self.params
-
-    return [ self ] if self.new_record?
+    number_of_subtasks = params[:number_of_subtasks].to_i 
     
-    number_of_subtasks = params[:number_of_subtasks].to_i
-    number_of_slices   = params[:number_of_slices].to_i
-    chunk_size = ( number_of_slices.to_f / number_of_subtasks.to_f ).ceil
+    rpm_combiner = self.clone #CbrainTask::Rpm.new
+    rpm_combiner.status='New'
+    rpm_combiner.params = params.merge({
+      :rpm_task_type      => 'combiner',
+      :number_of_subtasks => number_of_subtasks
+    })
+
+    #return [ self ] if self.new_record?
 
     img_collection = FileCollection.find(params[:img_collection_id])
     file_names = img_collection.list_files.map(&:name)
@@ -55,29 +59,24 @@ class CbrainTask::Rpm < CbrainTask::PortalTask
 
     shared_workdir_tid = nil
 
-    rpm_combiner = self.clone
-    rpm_combiner.params.merge!({
-      :rpm_task_type      => 'combiner',
-      :number_of_subtasks => number_of_subtasks,
-    })
-
     task_list = []
     number_of_subtasks.times do |i| 
-      rpm_subtask = self.clone
-      rpm_subtask.params.merge!({
+      rpm_subtask = self.clone #CbrainTask::Rpm.new
+      rpm_subtask.status = 'New'
+      rpm_subtask.params = params.merge({
         :rpm_task_type     => 'subtask',
         :image_filename    => image_filename,
         :subtask_id        => i,
-        :chunk_size        => chunk_size 
+        :number_of_subtasks => number_of_subtasks
       })
       
       # All subtasks will share workdir with 1st task.
-      if i == 0        
-        rpm_subtask.save!
+      if i == 0
+        rpm_subtask.save
         shared_workdir_tid = rpm_subtask.id 
       else
-        rpm_subtask.share_wd_tid = shared_workdir_tid         
-        rpm_subtask.save!
+        rpm_subtask.share_workdir_with(shared_workdir_tid, "Queued")         
+        rpm_subtask.save
       end
       rpm_combiner.add_prerequisites_for_setup(rpm_subtask.id, "Completed")
 
@@ -85,7 +84,7 @@ class CbrainTask::Rpm < CbrainTask::PortalTask
     end
         
     rpm_combiner.share_wd_tid = shared_workdir_tid
-    rpm_combiner.save!
+    rpm_combiner.save
 
     task_list << rpm_combiner
     
