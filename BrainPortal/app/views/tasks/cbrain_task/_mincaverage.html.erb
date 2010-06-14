@@ -9,14 +9,18 @@
          <% end %>
          </ol>
          Normalize:
+         <span title="Normalize volumes to their global average before averaging them (based on the mean of voxels with value greater than 2 percent of full range above the minimum).">
          <%= check_box_tag( :normalize.to_la, '1', params[:normalize]) %>
          <br>
          Copy Header:
+          <span title="Copy all of the additional header information from the first input file (default for one input file).">
          <%= check_box_tag( :copy_header.to_la, '1', params[:copy_header]) %>
          <br>
          Average Dimension:
+         <span title="Specify  the  name of a dimension over which we should be averaging (or calculating standard deviation). If normalization is done, it still only applies to separate files only - no normalization is done within a file.">
          <%= text_field_tag :avg_dim.to_la, params[:avg_dim] %>
          <br>
          Standard Deviation File: 
+         <span title="Specify the name of an output standard deviation file, to be calculated in addition to the mean that is normally calculated.">
          <%= check_box_tag( :sdfile.to_la, '1', params[:sdfile]) %>
 
