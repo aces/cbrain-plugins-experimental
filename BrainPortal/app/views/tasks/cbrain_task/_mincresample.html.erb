@@ -37,6 +37,7 @@
           Enter the transformation file transform.xfm if you would like to make a transformation:
         </td>
         <td>
+           <span title="Specify a file giving the world coordinate transformation  (default is the identity transformation).">            
         <%= select_tag(:transformation_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:transformation_id])) %>
         </td>
         </tr>
@@ -45,6 +46,7 @@
               Select the file to be used for the "like" option:
             </td>
         <td>
+            <span title="Specify a model file that gives the output world to voxel transformation and number of elements (ie. transform this file so that it looks like that one)">
             <%= select_tag (:like_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:like_id] )) %>
         </td>
       </tr>

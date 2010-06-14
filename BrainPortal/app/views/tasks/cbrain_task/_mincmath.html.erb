@@ -9,6 +9,7 @@
            Add
                </td>
                <td>
+                 <span title="Cumulatively add two or more volumes, or add a volume and a constant.">
                  <%= check_box_tag(:add.to_la, '1', params[:add]) %>       
                </td>
             </tr>
@@ -17,6 +18,7 @@
                Don't Check Dimensions 
              </td>
              <td>
+               <span title="Check that all input files have matching sampling in world dimensions (default).">
                <%= check_box_tag(:nocheck_dimensions.to_la, '1', params[:nocheck_dimensions]) %>       
              </td>
             </tr>

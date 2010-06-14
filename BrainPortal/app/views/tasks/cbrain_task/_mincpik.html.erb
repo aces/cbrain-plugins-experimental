@@ -7,6 +7,7 @@
                <br\>Scaling Factor:
            </td>
            <td>
+               <span title="Scaling factor for resulting image, by default images are output at twice their original resolution.">
                <%= text_field_tag :scale.to_la, params[:scale] %>
            </td>  
          </tr>
@@ -15,6 +16,7 @@
                  <br\>Slice Number:
              </td>
            <td>
+               <span title="Slice number to get (note this is in voxel co-ordinates).">
                <%= text_field_tag :slice.to_la, params[:slice] %>
            </td>
            </tr>
@@ -39,6 +41,7 @@
                    <br\>Image Range
                </td>
                <td>
+                   <span title="Range of image values to use for pixel intensity.">
                    <%= text_field_tag :image_range_1.to_la, params[:image_range_1] %>
                </td>
                <td>
