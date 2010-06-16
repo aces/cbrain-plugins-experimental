@@ -1,6 +1,8 @@
 
 <% title 'Mincaverage Parameters' %>
-
+<div class = "help_button_tools">
+    <a class = "overlay_link" data-url = "/doc/tasks/mincaverage_options.html">Mincaverage Options</a>
+</div>
          <strong>Input files:</strong>
          <ol>
          <% params[:interface_userfile_ids].each do |fileid| %>
@@ -23,4 +25,7 @@
          Standard Deviation File: 
          <span title="Specify the name of an output standard deviation file, to be calculated in addition to the mean that is normally calculated.">
          <%= check_box_tag( :sdfile.to_la, '1', params[:sdfile]) %>
+<br>
+<br>
+
 
