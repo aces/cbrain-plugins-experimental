@@ -13,6 +13,10 @@ class CbrainTask::Cw5 < CbrainTask::PortalTask
 
   Revision_info="$Id$"
 
+  def self.properties #:nodoc:
+    { :no_presets => true }
+  end
+
   def before_form #:nodoc:
     params   = self.params
     user     = self.user
@@ -42,6 +46,10 @@ class CbrainTask::Cw5 < CbrainTask::PortalTask
     params[:file_ids] = file_ids # bad var name....
 
     ""
+  end
+
+  def untouchable_params_attributes #:nodoc:
+    { :file_ids => true }
   end
 
 end

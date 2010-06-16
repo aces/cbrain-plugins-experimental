@@ -41,12 +41,11 @@ class CbrainTask::Mincaverage < CbrainTask::PortalTask
       cb_error "Only one input file allowed if average dimension and weights being used."
     end 
                     
-    filehash = {}
-    file_ids.each_with_index{ |id, i| filehash[i] = id }
-
-    params.merge!({ :filelist => filehash, :out_name  => "average_#{Time.now.to_i}.mnc"})
-    
     ""
+  end
+
+  def untouchable_params_attributes #:nodoc:
+    { :out_name => true }  # not necessary I think
   end
   
 end

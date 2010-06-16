@@ -21,18 +21,9 @@ class CbrainTask::Mincmath < CbrainTask::PortalTask
     }
   end
 
-  def after_form #:nodoc:
-
-    params = self.params
-
-    file_ids = params[:interface_userfile_ids]
-
-    filehash = {}
-    file_ids.each_with_index{ |id, i| filehash[i] =  id}
-
-    params.merge!({:filelist => filehash, :out_name  => "mincmath_#{Time.now.to_i}.mnc" })
-
-    ""
+  def untouchable_params_attributes #:nodoc:
+    { :out_name => true }
   end
+
 end
 

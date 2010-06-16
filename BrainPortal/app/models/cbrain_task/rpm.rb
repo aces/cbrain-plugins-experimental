@@ -35,6 +35,8 @@ class CbrainTask::Rpm < CbrainTask::PortalTask
       params[:cpt_ref_file_id]    = id if Userfile.find(id).name =~ /.*\.cpt/
       params[:img_collection_id]  = id if Userfile.find(id).is_a?(FileCollection)
     end
+    cb_error "We need to be provided with one '.cpt' file and one FileCollection." if
+      params[:cpt_ref_file_id].blank? || params[:img_collection_id].blank? or file_ids.size != 2
     ""
   end
 
@@ -48,8 +50,6 @@ class CbrainTask::Rpm < CbrainTask::PortalTask
       :rpm_task_type      => 'combiner',
       :number_of_subtasks => number_of_subtasks
     })
-
-    #return [ self ] if self.new_record?
 
     img_collection = FileCollection.find(params[:img_collection_id])
     file_names = img_collection.list_files.map(&:name)
@@ -72,11 +72,11 @@ class CbrainTask::Rpm < CbrainTask::PortalTask
       
       # All subtasks will share workdir with 1st task.
       if i == 0
-        rpm_subtask.save
+        rpm_subtask.save!
         shared_workdir_tid = rpm_subtask.id 
       else
         rpm_subtask.share_workdir_with(shared_workdir_tid, "Queued")         
-        rpm_subtask.save
+        rpm_subtask.save!
       end
       rpm_combiner.add_prerequisites_for_setup(rpm_subtask.id, "Completed")
 
@@ -84,11 +84,15 @@ class CbrainTask::Rpm < CbrainTask::PortalTask
     end
         
     rpm_combiner.share_wd_tid = shared_workdir_tid
-    rpm_combiner.save
+    rpm_combiner.save!
 
     task_list << rpm_combiner
     
     task_list # they're all saved anyway at this point.
+  end
+
+  def untouchable_params_attributes #:nodoc:
+    { :rpm_task_type => true, :image_filename => true, :subtask_id => true }
   end
  
 end

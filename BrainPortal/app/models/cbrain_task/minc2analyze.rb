@@ -24,7 +24,9 @@ class CbrainTask::Minc2analyze < CbrainTask::PortalTask
   
   def before_form #:nodoc:
     params = self.params
-    input_collection_id = params[:interface_userfile_ids][0]
+    collections = params[:interface_userfile_ids] || []
+    cb_error "This program must be run on one FileCollection." unless collections.size == 1
+    input_collection_id = collections[0]
     input_collection = Userfile.find(input_collection_id)    
 
     unless input_collection && input_collection.is_a?(FileCollection)
@@ -40,6 +42,10 @@ class CbrainTask::Minc2analyze < CbrainTask::PortalTask
     params[:minc_collection_id] = input_collection_id
 
     ""
+  end
+
+  def untouchable_params_attributes #:nodoc:
+    { :minc_collection_id => true, :file_name => true }
   end
   
 end

@@ -34,9 +34,13 @@ class CbrainTask::Cw5filter < CbrainTask::PortalTask
 
     file_id = params[:interface_userfile_ids][0]
 
-    self.params[:file_ids] = file_id
+    self.params[:file_ids] = file_id  # bad variable name
 
     ""
+  end
+
+  def untouchable_params_attributes #:nodoc:
+    { :file_ids => true, :out_name => true }
   end
 
 end

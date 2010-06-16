@@ -19,6 +19,10 @@ options_from_collection_for_select
 -->
 <% title 'Cw5filter Parameters' %>
 
+<%= render :partial => 'utility_interface_file_list',
+           :locals  => { :toolname => 'Cw5filter', :params_var => :file_ids }
+%>
+
       <big>Command options:</big><BR>
 
             <table border="0" class="userfiles">
@@ -27,7 +31,7 @@ options_from_collection_for_select
                      Filter file:
                   </td>
                   <td>
-                    <%=select_tag(:filter_id.to_la,options_for_select(params[:filters].map{|p| [p.name,p.id]}))  %>
+                    <%=select_tag(:filter_id.to_la,options_for_select(params[:filters].map{|p| [p.name,p.id.to_s]}, params[:filter_id]))  %>
                   </td>
                </tr>
                <tr>
@@ -35,7 +39,7 @@ options_from_collection_for_select
                      Probe file:
                   </td>
                   <td>
-                     <%= select_tag(:probe_id.to_la,options_for_select(params[:probes].map{|p| [p.name,p.id]})) %>
+                     <%= select_tag(:probe_id.to_la,options_for_select(params[:probes].map{|p| [p.name,p.id.to_s]}, params[:probe_id])) %>
                   </td>
                </tr>
 

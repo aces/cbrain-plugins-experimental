@@ -39,12 +39,18 @@ class CbrainTask::Mincpik < CbrainTask::PortalTask
           if((userfile.name=~/(\.mnc)/))
             count = count +1
             task = self.clone
-            task.params[:mincfile_id] = file
-            task.params[:out_name]    = "mincpik_#{count}_#{Time.now.to_i}.#{params[:image_format]}"
+            task.params[:mincfile_id]            = file
+            task.params[:interface_userfile_ids] = [ file ]
+            task.params[:out_name]               = "mincpik_#{count}_#{Time.now.to_i}.#{params[:image_format]}"
             task_list << task
           end
       end
       task_list
   end
+
+  def untouchable_params_attributes #:nodoc:
+    { :mincfile_id => true, :out_name => true }
+  end
+
 end
 

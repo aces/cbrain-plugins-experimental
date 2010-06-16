@@ -32,7 +32,7 @@ class CbrainTask::Mincresample < CbrainTask::PortalTask
     likefile = ""
 
     likeid = params[:like_id]
-    if(likeid != "")
+    unless likeid.blank?
       likefile = Userfile.find(likeid).name
     end
 
@@ -41,16 +41,20 @@ class CbrainTask::Mincresample < CbrainTask::PortalTask
     task_list = []
     file_ids.each do |file|
       userfile = Userfile.find(file)
-      if((userfile.name=~/(\.mnc)/) && (userfile.name != likefile))
-        count = count +1
-        task = self.clone
-        task.params[:mincfile_id] = file
-        task.params[:out_name]    = "mincresample_#{count}_#{Time.now.to_i}.mnc"
-        task_list << task
-      end
+      next if userfile.name !~ /\.mnc/ || userfile.name == likefile # ignore this one
+      count = count +1
+      task = self.clone
+      task.params[:mincfile_id]            = file
+      task.params[:interface_userfile_ids] = [ file ]
+      task.params[:out_name]               = "mincresample_#{count}_#{Time.now.to_i}.mnc"
+      task_list << task
     end
 
     task_list
-end
+  end
+
+  def untouchable_params_attributes #:nodoc:
+    { :mincfile_id => true, :out_name => true }
+  end
 
 end
