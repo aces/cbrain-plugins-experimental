@@ -1,0 +1,79 @@
+<h1>Mincaverage Options</h1>
+<b><center>Not all options listed are provided on CBRAIN</center></b>
+<center>To request additional options, leave feedback.</center>
+<br>
+<b>NAME</b>
+<br>
+    mincaverage - average minc files.
+<br>
+<br>
+
+<b>SYNOPSIS</b>
+<br>
+       mincaverage [&lt; options &gt;] &lt; in1 &gt; .mnc [&lt; in2 &gt; .mnc...] &lt; out &gt; .mnc
+<br>
+<br>
+<b>DESCRIPTION</b>
+<br>
+    Mincaverage averages minc files together. A range of optional behaviour is permitted as well: pre-normalizing volumes, creating a standard deviation volume, averaging over a specified dimension of the input files.
+<br>
+<br>
+<b>OPTIONS</b>
+<br>
+       Note  that  options  can  be specified in abbreviated form (as long as they are unique) and can be given
+       anywhere on the command line.
+<br>
+<br>
+<b>General options</b>
+<ul>
+    <li><b>clobber:</b> Overwrite an existing file.</li>
+    <li><b>noclobber:</b> Don't overwrite an existing file (default).</li>
+    <li><b>verbose:</b> Print out progress information for each chunk of data copied (default).</li>
+    <li><b>quiet:</b> Do not print out progress information.</li>
+    <li><b>debug:</b> Print extra information (e.g. normalization factors).</li>
+    <li><b>filelist:</b> Specify a file containing a list of input file names. If "-" is given, then  file  names are read from stdin. If this option is given, then there should be no input file names specified on the command line. Empty lines in the input file are ignored.</li>
+    <li><b>max_buffer_size_in_kb:</b> Specify the maximum size of the internal buffers (in kbytes).  Default is 4096 kbytes.</li>
+</ul>
+<br>
+<b>Output type options</b>
+    <ul>
+        <li><b>filetype:</b> Don't do any type conversion (default).</li>
+        <li><b>byte:</b> Write out bytes values.</li>
+        <li><b>short:</b> Write out short integer values.</li>
+        <li><b>int:</b> Write out 32-bit integer values.</li>
+        <li><b>long:</b> Superseded by -int.</li>
+        <li><b>float:</b> Write out single-precision floating point values.</li>
+        <li><b>double:</b> Write out double-precision floating point values.</li>
+        <li><b>signed:</b>  Write  out  values as signed integers (default for short and long). Ignored for floating point types.</li>
+       <li><b>unsigned:</b> Write out values as unsigned integers (default for byte). Ignored for floating point types.</li>
+       <li><b>range &lt; min &gt; &lt; max &gt;:</b> specifies the valid range of output voxel values in  their  integer  representation.  Default  is  the full range for the type and sign. This option is ignored for floating point values. For it to have any effect, you must specify a type.</li>
+    </ul>
+<br>
+<b>Averaging options</b>
+<ul>
+    <li><b>normalize:</b> Normalize volumes to their global average before averaging them (based on the mean of voxels with value greater than 2 percent of full range above the minimum).</li>
+    <li><b>nonormalize:</b> Do not normalize volumes (default).</li>
+    <li><b>sdfile &lt; sdfile &gt;.mnc:</b>  Specify the name of an output standard deviation file, to be calculated in addition the mean that is normally calculated.</li>
+    <li><b>copy_header:</b> Copy all of the additional header information from the first input file (default  for one input file).</li>
+    <li><b>nocopy_header:</b> Do not copy additional header information (default for many input files).</li>
+    <li><b>avgdim  &lt; dimname &gt;:</b>  Specify  the  name of a dimension over which we should be averaging (or calculating standard deviation). If normalization is done, it still only applies to separate files only - no normalization is done within a file.</li>
+    <li><b>binarize:</b> Binarize the input volumes before calculating the average. The binarization is done by specifying a range of values that contribute 1 to the average. Normalization of the input  is  not  permitted when performing binarization.</li>
+    <li><b>binrange &lt; min &gt; &lt; max &gt;:</b> Specify the range of values for binarization.</li>
+    <li><b>binvalue  &lt; value &gt;:</b> Specify a single legal value (integer) for binarization. The range is set to be +/-0.5 around this value to achieve an effective rounding of input values.</li>
+    <li><b>weights &lt; w1,w2,...&gt;:</b> Specify a series of weights for averaging. The number  of  weighting  values must match  the  number  of  input  files and the values must be provided as a single argument with commas or spaces as separators. The sum of the weights must be non-zero. If weights are  used  with  an  averaging dimension, then only one input file can be specified.</li>
+    <li><b>width_weighted:</b>  This  option  can  only be used when averaging across a dimension (-avgdim option). It specifies that weighting should be done using the width  variable  that  corresponds  to  the  averaging dimension.  For  example,  using  -width_weighted  with -avgdim time will use the time-width variable to weight the values.</li>
+</ul>
+<br>
+<b>Generic options for all commands:</b>
+<ul>
+    <li><b>help:</b> Print summary of command-line options and abort.</li>
+</ul>
+<b>AUTHOR</b>
+<br>
+    Peter Neelin
+<br>
+<br>
+<b>COPYRIGHTS</b>
+<br>
+    Copyright 1995 by Peter Neelin
+

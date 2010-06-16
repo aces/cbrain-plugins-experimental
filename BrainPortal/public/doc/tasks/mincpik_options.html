@@ -1,0 +1,56 @@
+<h1>Mincpik Options</h1>
+<b><center>Not all options listed are provided on CBRAIN</center></b>
+<center>To request additional options, leave feedback.</center>
+<br>
+<b>NAME</b>
+<br>
+    mincpik - generate images from minc files
+<br>
+<br>
+<b>SYNOPSIS</b>
+<br>
+    mincpik [options] &lt;infile&gt;.mnc [&lt;image.type&gt;]
+<br>
+<br>
+<b>DESCRIPTION</b>
+<br>
+    mincpik generates image files from MINC volumes using the Imagemagick convert utility. For a complete list of output file types see the convert man pages.
+<br>
+<br>
+<b>General options</b>
+    <ul>
+        <li><b>verbose:</b> print out extra information</li>
+        <li><b>slice:</b> slice number to get (note this is in voxel co-ordinates)</li>
+        <li><b>scale:</b> scaling factor for resulting image, by default images are output at twice their original resolution </li>
+    </ul>
+<br>
+<b>Image range and lookup table options</b>
+    <ul>
+       <li><b>range:</b> valid range of values to use from MINC file</li>
+       <li><b>image_range:</b> range of image values to use for pixel intensity</li>
+       <li><b>lookup:</b> arguments to pass to minclookup</li>
+    </ul>
+<br>
+<b>Slicing options</b>
+    <ul>
+       <li><b>transverse:</b> get a transverse slice</li>
+       <li><b>axial:</b> synonym for transverse</li>
+       <li><b>coronal:</b> get a coronal slice</li>
+       <li><b>sagittal:</b> get a sagital slice</li>
+       <li><b>allthree:</b> get all three dimensions</li>
+    </ul>
+<br>
+
+<b>Generic options for all commands</b>
+    <ul>
+       <li><b>help:</b> Print summary of command-line options and abort.</li>
+    </ul>
+
+<b>AUTHOR</b>
+<br>
+    Peter Neelin
+<br>
+<br>
+<b>COPYRIGHTS</b>
+<br>
+    Copyright 1995 by Peter Neelin

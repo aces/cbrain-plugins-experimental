@@ -1,0 +1,116 @@
+<h1>Mincmath Options</h1>
+<b><center>Not all options listed are provided on CBRAIN</center></b>
+<center>To request additional options, leave feedback.</center>
+<br>
+
+<b>NAME</b>
+<br>
+    mincmath - perform simple math operations on minc files
+<br>
+<br>
+<b>SYNOPSIS</b>
+<br>
+       mincmath [&lt; options &gt;] &lt; in1 &gt; .mnc [&lt; in2 &gt; .mnc...] &lt; out &gt;.mnc
+<br>
+<br>
+<b>DESCRIPTION</b>
+<br>
+    Mincmath will perform simple, voxel-by-voxel math operations, on one or more minc files of the same shape and having the same coordinate sampling, producing a single output file. Operations can be unary (operate on one file), binary (two input files) or cumulative (operate on two or more input files). Cumulative operations can also be performed across a specified dimension of the input files.
+<br>
+<br>
+
+<b>OPTIONS</b>
+<br>
+       Note that options can be specified in abbreviated form (as long as they are unique)  and  can  be  given
+       anywhere on the command line.
+<br>
+<br>
+
+<b>General options</b>
+    <ul>       
+        <li><b>clobber:</b> Overwrite an existing file.</li>
+        <li><b>noclobber:</b> Don't overwrite an existing file (default).</li>
+        <li><b>no_clobber:</b> Synonym for -noclobber.</li>
+        <li><b>verbose:</b> Print out progress information for each chunk of data copied (default).</li>
+        <li><b>quiet:</b> Do not print out progress information.</li>
+        <li><b>debug:</b> Print out debugging information.</li>
+        <li><b>filelist:</b> Specify a file containing a list of input file names. If &quot;-&quot; is given, then file names are read from stdin. If this option is given, then there should be no input file names specified on the command line. Empty lines in the input file are ignored.</li>
+        <li><b>copy_header:</b> Copy all of the header information from the first input file (default for one input file).</li>
+        <li><b>nocopy_header:</b> Do not copy all of the header from the first input file; copy only  coordinate  information (default for more than one input file).</li>
+        <li><b>filetype:</b> Create an output file with the same type as the first input file (default).</li>
+        <li><b>byte:</b> Create an output file of type byte.</li>
+        <li><b>short:</b> Create an output file of type short.</li>
+        <li><b>int:</b> Create an output file of type int.</li>
+        <li><b>long:</b> Superseded by -int.</li>
+        <li><b>float:</b> Create an output file of type float.</li>
+        <li><b>double:</b> Create an output file of type double.</li>
+        <li><b>signed:</b>  Create an output file with data stored in a signed type. This only has an effect if the one of the -byte, -short or -long options is specified.</li>
+       <li><b>unsigned:</b> Create an output file with data stored in an unsigned type. This only has an effect if the
+       one of the -byte, -short or -long options is specified.</li>
+       <li><b>range &lt;min&gt;  &lt;max&gt;:</b>  Create an output file with integer data stored in the specified valid range. This only has an effect if the one of the -byte, -short or -long options is specified.</li>
+       <li><b>max_buffer_size_in_kb &lt;size&gt;:</b> Specify the maximum size of the internal buffers (in kbytes). Default  is 4 MB.</li>
+       <li><b>dimension &lt;dimname&gt;:</b> Specify a dimension along which we wish to perform a cumulative operation.</li>
+       <li><b>check_dimensions:</b> Check that all input files have matching sampling in world dimensions (default).</li>
+       <li><b>nocheck_dimensions:</b> Ignore any differences in world dimensions sampling for input files.</li>
+       <li><b>propagate_nan:</b>  Invalid  data  (Not-A-Number  or NaN) at a voxel in any of the input files will produce invalid data in the output file at that voxel (default).</li>
+       <li><b>ignore_nan:</b> For cumulative operations, invalid data (NaN) in an input file is ignored, ie.  treated  as though it is not present.</li>
+       <li><b>nan:</b> When an illegal operation is attempted at a voxel (such as divide by zero), invalid data (NaN) is stored in the output file (default). Having no valid input data for a cumulative operation is also  considered an illegal operation when -ignore_nan is used.</li>
+       <li><b>zero:</b> When an illegal operation is attempted at a voxel (such as divide by zero), value zero is stored in the output file.</li>
+       <li><b>illegal_value &lt;value&gt;:</b> When an illegal operation is attempted at a voxel (such as divide by zero),  the specified value is stored in the output file.</li>
+</ul>
+<br>
+<b>Options for specifying constants</b>
+     <ul>
+       <li><b>constant &lt;value&gt;:</b> Specify a single constant.</li>
+       <li><b>const &lt;value&gt;:</b> Synonym for -constant.</li>
+       <li><b>const2 &lt;value1&gt; &lt;value2&gt;:</b> Specify two constants.</li>
+     </ul>
+<br>
+<b>Operations</b>
+    <ul>
+       <li><b>add:</b> Cumulatively add two or more volumes, or add a volume and a constant.</li>
+       <li><b>sub:</b> Subtract two volumes or a volume minus a constant.</li>
+       <li><b>mult:</b> Cumulatively multiply two or more volumes, or multiply a volume and a constant.</li>
+       <li><b>div:</b> Divide two volumes or a volume divided by a constant.</li>
+       <li><b>invert:</b> Calculate  1/x  at  each voxel, where x is the input voxel value. If a constant c is specified (with -constant), then calculate c/x at each voxel.</li>
+       <li><b>sqrt:</b> Calculate the square root of a volume.</li>
+       <li><b>square:</b> Calculate the square of a volume.</li>
+       <li><b>abs:</b> Calculate the absolute value of a volume.</li>
+       <li><b>maximum:</b> Calculate the maximum of a series of volumes.</li>
+       <li><b>minimum:</b> Calculate the minimum of a series of volumes.</li>
+       <li><b>exp:</b> Calculate c2*exp(c1*x) at each voxel of a volume, where x is the voxel value and  c1  and  c2  are constants specified by -constant c1 or -const2 c1 c2. The default value for these constants is 1.0.</li>
+       <li><b>log:</b> Calculate  log(x/c2)/c1  for each voxel of a volume, where x is the voxel value and c1 and c2 are constants specified by -constant c1 or -const2 c1 c2. The default value for these constants is 1.0.</li>
+       <li><b>scale:</b> Scale a volume either by multiplying by a single constant (use -constant) or by  multiplying  by the first constant and adding the second (use -const2).</li>
+       <li><b>clamp:</b> Clamp a volume to lie between two values specified with -const2.</li>
+       <li><b>segment:</b> Segment (binarize) a volume so that values within the range specified by -const2 give value 1 and those outside it give value 0.</li>
+       <li><b>nsegment:</b> Opposite of -segment: values within the range specified by -const2 give  value  0  and  those outside it give value 1.</li>
+       <li><b>percentdiff:</b> Calculate the percent difference between two volumes (normalized to the first volume). If the first volume is less than a threshold (or zero), then the value specified by -nan or -zero is  used.  The threshold is specified using -constant, with a default of zero.</li>
+       <li><b>pd:</b> Synonym for -percentdiff.</li>
+       <li><b>eq:</b> Test  for  equality  of two volumes or a volume and a constant.  Values are rounded to the nearest integer before performing the test. Output 1 for true and 0 for false at each voxel.</li>
+       <li><b>ne:</b> Test for inequality of two volumes or a volume and a constant.  Values are rounded to  the  nearest integer before performing the test.  Output 1 for true and 0 for false at each voxel.</li>
+       <li><b>gt:</b> Test  for  volume 1 &gt; volume 2 or a volume &gt; a constant. Output 1 for true and 0 for false at each voxel.</li>
+       <li><b>ge:</b> Test for volume 1 &gt;= volume 2 or a volume &gt;= a constant. Output 1 for true and 0 for false at  each voxel.</li>
+       <li><b>lt:</b> Test  for  volume 1 &lt; volume 2 or a volume &lt; a constant. Output 1 for true and 0 for false at each voxel.</li>
+       <li><b>le:</b> Test for volume 1 &lt;= volume 2 or a volume &lt;= a constant. Output 1 for true and 0 for false at  each voxel.<li>
+       <li><b>and:</b> Test for volume 1 &amp;&amp; volume 2 or a volume &amp;&amp; a constant. Values are rounded to the nearest integer before performing the test. Output 1 for true and 0 for false at each voxel.</li>
+       <li><b>or:</b> Test for volume 1 || volume 2 or a volume || a constant. Values are rounded to the nearest  integer before performing the test. Output 1 for true and 0 for false at each voxel.</li>
+       <li><b>not:</b> Perform logical negation on a volume: convert non-zero to zero and zero to one. Values are rounded to the nearest integer before the negation.</li>
+       <li><b>isnan:</b> Test a volume for invalid values (NaN). Output 1 for invalid values and 0 for valid values.</li>
+       <li><b>nisnan:</b> Opposite of -isnan. Output 0 for invalid values and 1 for valid values.</li>
+       <li><b>count_valid:</b> Count the number of valid voxels across a series of volumes. If none of  the  volumes  has valid data, then zero is written out (ie. -zero and -ignore_nan are always assumed, unlike other cumulative operations).</li>
+</ul>
+<br>
+<b>Generic options for all commands:</b>
+    <ul>
+        <li><b>help:</b> Print summary of command-line options and abort.</li>
+    </ul>
+
+<b>AUTHOR</b>
+<br>
+    Peter Neelin
+<br>
+<br>
+    <b>COPYRIGHTS</b>
+<br>
+    Copyright 1995 by Peter Neelin
+    
