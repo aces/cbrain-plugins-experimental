@@ -32,7 +32,7 @@ class CbrainTask::Minc2jiv < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :mincfile_id => true }
+    { :mincfile_id => true, :header_id => true, :raw_byte_id => true }
   end
 
 end
