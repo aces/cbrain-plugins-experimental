@@ -1,0 +1,20 @@
+
+<STRONG>MINC files averaged:</STRONG>
+<P>
+<UL>
+<% params[:interface_userfile_ids].each do |id| %>
+  <LI>Userfile: <%= link_to_userfile_if_accessible id %> Weight=<%= h((params[:weights] || {})[id.to_s]) %></LI>
+<% end %>
+</UL>
+Normalize? <%= params[:normalize].blank? ? "No" : "Yes" %>
+<BR>
+Copy header? <%= params[:copy_header].blank? ? "No" : "Yes" %>
+<BR>
+Average dimension: <%= h(params[:avg_dim]) %>
+<P>
+<STRONG>Outputs:</STRONG>
+<P>
+Average MINC: <%= link_to_userfile_if_accessible params[:outfile_id] %>
+<BR>
+Standard deviation file: <%= link_to_userfile_if_accessible params[:sdfile_id] %>
+

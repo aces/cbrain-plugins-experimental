@@ -35,7 +35,7 @@ class CbrainTask::Dicom2hrrt < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :dicom_collection_id => true }
+    { :dicom_collection_id => true, :hrrt_collection_id => true }
   end
   
 end

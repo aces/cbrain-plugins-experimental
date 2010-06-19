@@ -22,7 +22,7 @@ class CbrainTask::Mincmath < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :out_name => true }
+    { :out_name => true, :outfile_id => true }
   end
 
 end

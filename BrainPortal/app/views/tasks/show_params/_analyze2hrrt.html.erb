@@ -1,0 +1,14 @@
+
+<STRONG>Input:</STRONG>
+<P>
+Analyze collection: <%= link_to_userfile_if_accessible params[:analyze_collection_id] %>
+<BR>
+Multiframe? <%= params[:multiframe].blank? ? "No" : "Yes" %>
+<BR>
+Number of frames: <%= h(params[:number_of_frames]) %>
+<P>
+<STRONG>Output:</STRONG>
+<P>
+HRRT collection: <%= link_to_userfile_if_accessible params[:hrrt_collection_id] %>
+<BR>
+

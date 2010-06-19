@@ -38,7 +38,7 @@ class CbrainTask::Asipro2minc < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :asipro_collection_id => true }
+    { :asipro_collection_id => true, :mincfile_collection_id => true }
   end
 
 end

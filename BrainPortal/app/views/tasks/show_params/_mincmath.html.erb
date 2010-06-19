@@ -1,0 +1,16 @@
+
+<STRONG>MINC files operated on:</STRONG>
+<P>
+<UL>
+<% params[:interface_userfile_ids].each do |id| %>
+  <LI>Userfile: <%= link_to_userfile_if_accessible id %></LI>
+<% end %>
+</UL>
+Add? <%= params[:add].blank? ? "No" : "Yes" %>
+<BR>
+Check dimensions? <%= params[:nocheck_dimensions].blank? ? "Yes" : "No" %>
+<P>
+<STRONG>Output:</STRONG>
+<P>
+Final MINC file: <%= link_to_userfile_if_accessible params[:outfile_id] %>
+

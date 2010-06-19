@@ -45,7 +45,7 @@ class CbrainTask::Analyze2hrrt < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :analyze_collection_id => true, :file_base => true }
+    { :analyze_collection_id => true, :file_base => true, :hrrt_collection_id => true }
   end
   
 end

@@ -92,7 +92,7 @@ class CbrainTask::Rpm < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :rpm_task_type => true, :image_filename => true, :subtask_id => true }
+    { :rpm_task_type => true, :image_filename => true, :subtask_id => true, :rpm_task_type => true, :results_collection_id => true}
   end
  
 end

@@ -5,23 +5,26 @@
 
 <h4>Inputs:</h4>
 <ul>
-  <li>CPT reference file:
-    <ul><li><%= Userfile.find(params[:cpt_ref_file_id]).name %></li></ul>
-  </li>
-  <li>Image collection: 
+  <li>CPT reference file: <%= link_to_userfile_if_accessible params[:cpt_ref_file_id] %> </li>
+  <% collection = Userfile.find(params[:img_collection_id]) %>
+  <li>Image collection: <%= link_to_userfile_if_accessible collection %>
     <ul>
-      <% collection_files = Userfile.find(params[:img_collection_id]).list_files.map(&:name) %>
-      <% collection_files.each do |file| %>
-        <li><%= h(file) %></li>
-      <% end %>  
+      <% if @task.new_record? %>
+        <% collection_files = collection.list_files.map(&:name) %>
+        <% collection_files.each do |file| %>
+          <li><%= h(file) %></li>
+        <% end %>  
+      <% else %>
+          <li><%= h(params[:image_filename]) %>
+      <% end %>
     </ul>
-   </li>  
+  </li>  
 </ul>
 
 <h4>Settings:</h4>
 <table style="border-style: none">
 <tr><td style="text-align: left; border-style: none">Number of subtasks:</td>
-<td style="text-align: left; border-style: none"><%= text_field_tag(:number_of_subtasks.to_la, params[:number_of_subtasks], :size => 3, :maxlength => 2) %></td></tr>
+<td style="text-align: left; border-style: none"><%= text_field_tag(:number_of_subtasks.to_la, params[:number_of_subtasks], :size => 3, :maxlength => 2, :disabled => !@task.new_record? ) %></td></tr>
 <tr><td style="text-align: left; border-style: none">Output file collection name:</td>
 <td style="text-align: left; border-style: none"><%= text_field_tag(:output_filename.to_la, params[:output_filename], :size => 25, :maxlength => 40) %></td></tr>
 </table>

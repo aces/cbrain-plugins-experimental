@@ -45,7 +45,7 @@ class CbrainTask::Mincaverage < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :out_name => true }  # not necessary I think
+    { :out_name => true, :outfile_id => true, :sdfile_id => true }
   end
   
 end

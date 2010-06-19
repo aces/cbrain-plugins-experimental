@@ -49,7 +49,7 @@ class CbrainTask::Mincpik < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :mincfile_id => true, :out_name => true }
+    { :mincfile_id => true, :out_name => true, :outfile_id => true }
   end
 
 end

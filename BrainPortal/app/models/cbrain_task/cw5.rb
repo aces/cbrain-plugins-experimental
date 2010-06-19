@@ -49,7 +49,7 @@ class CbrainTask::Cw5 < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :file_ids => true }
+    { :file_ids => true, :opticresult_id => true }
   end
 
 end

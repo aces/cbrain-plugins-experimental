@@ -45,7 +45,7 @@ class CbrainTask::Minc2analyze < CbrainTask::PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :minc_collection_id => true, :file_name => true }
+    { :minc_collection_id => true, :file_name => true, :analyze_collection_id => true }
   end
   
 end

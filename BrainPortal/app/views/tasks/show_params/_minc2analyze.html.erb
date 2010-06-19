@@ -1,0 +1,13 @@
+
+<STRONG>Input:</STRONG>
+<P>
+MINCfile collection: <%= link_to_userfile_if_accessible params[:minc_collection_id] %>
+<BR>
+Analysis type: <%= h(params[:type]) %> (TODO: explain!)
+<BR>
+Number of frames: <%= h(params[:number_of_frames]) %>
+<P>
+<STRONG>Output:</STRONG>
+<P>
+Analyze collection: <%= link_to_userfile_if_accessible params[:analyze_collection_id] %>
+

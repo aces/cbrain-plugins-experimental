@@ -1,0 +1,11 @@
+
+<STRONG>Input:</STRONG>
+<P>
+MINC inputfile: <%= link_to_userfile_if_accessible params[:mincfile_id] %>
+<P>
+<STRONG>Output:</STRONG>
+<P>
+MINC outputfile: <%= link_to_userfile_if_accessible params[:outfile_id] %>
+<P>
+See this task's <%= link_to "edit page", "/tasks/edit/#{task.id}" %> for more information.
+

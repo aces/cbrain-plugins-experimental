@@ -1,0 +1,15 @@
+
+<STRONG>Input:</STRONG>
+<P>
+Optic collection: <%= link_to_userfile_if_accessible params[:file_ids] %>
+<BR>
+Configuration collection: <%= link_to_userfile_if_accessible params[:configuration_col_id] %>
+<BR>
+Probe file: <%= link_to_userfile_if_accessible params[:probe_id] %>
+<BR>
+Filter file: <%= link_to_userfile_if_accessible params[:filter_id] %>
+<P>
+<STRONG>Output:</STRONG>
+<P>
+Optic result file: <%= link_to_userfile_if_accessible params[:opticresult_id] %>
+
