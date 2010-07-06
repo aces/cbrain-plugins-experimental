@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch mincmath.
-class CbrainTask::Mincmath < CbrainTask::PortalTask
+#A subclass of PortalTask to launch mincmath.
+class CbrainTask::Mincmath < PortalTask
 
   Revision_info="$Id$"
 

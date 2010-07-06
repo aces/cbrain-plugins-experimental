@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch mincpik.
-class CbrainTask::Mincpik < CbrainTask::PortalTask
+#A subclass of PortalTask to launch mincpik.
+class CbrainTask::Mincpik < PortalTask
 
   Revision_info="$Id$"
 

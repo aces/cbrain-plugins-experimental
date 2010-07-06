@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch analyze2hrrt.
-class CbrainTask::Analyze2hrrt < CbrainTask::PortalTask
+#A subclass of PortalTask to launch analyze2hrrt.
+class CbrainTask::Analyze2hrrt < PortalTask
 
   Revision_info="$Id$"
 

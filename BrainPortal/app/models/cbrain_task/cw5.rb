@@ -8,8 +8,8 @@
 #
 # this task do not properly handle multiples files selection as input, need to be fix
 
-#A subclass of CbrainTask::PortalTask to launch cw5.
-class CbrainTask::Cw5 < CbrainTask::PortalTask
+#A subclass of PortalTask to launch cw5.
+class CbrainTask::Cw5 < PortalTask
 
   Revision_info="$Id$"
 

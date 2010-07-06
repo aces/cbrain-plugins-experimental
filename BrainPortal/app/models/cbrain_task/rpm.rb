@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch rpm.
-class CbrainTask::Rpm < CbrainTask::PortalTask
+#A subclass of PortalTask to launch rpm.
+class CbrainTask::Rpm < PortalTask
 
   Revision_info="$Id$"
 

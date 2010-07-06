@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch mincaverage.
-class CbrainTask::Mincaverage < CbrainTask::PortalTask
+#A subclass of PortalTask to launch mincaverage.
+class CbrainTask::Mincaverage < PortalTask
 
   Revision_info="$Id$"
 

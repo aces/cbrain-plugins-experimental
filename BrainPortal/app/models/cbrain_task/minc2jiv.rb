@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch minc2jiv.
-class CbrainTask::Minc2jiv < CbrainTask::PortalTask
+#A subclass of PortalTask to launch minc2jiv.
+class CbrainTask::Minc2jiv < PortalTask
 
   Revision_info="$Id$"
 

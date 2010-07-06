@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch minc2analyze.
-class CbrainTask::Minc2analyze < CbrainTask::PortalTask
+#A subclass of PortalTask to launch minc2analyze.
+class CbrainTask::Minc2analyze < PortalTask
 
   Revision_info="$Id$"
   

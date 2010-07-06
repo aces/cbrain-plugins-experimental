@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch asipro2minc.
-class CbrainTask::Asipro2minc < CbrainTask::PortalTask
+#A subclass of PortalTask to launch asipro2minc.
+class CbrainTask::Asipro2minc < PortalTask
 
   Revision_info="$Id$"
 

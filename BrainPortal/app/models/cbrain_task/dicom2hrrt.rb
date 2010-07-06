@@ -8,8 +8,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch dicom2hrrt.
-class CbrainTask::Dicom2hrrt < CbrainTask::PortalTask
+#A subclass of PortalTask to launch dicom2hrrt.
+class CbrainTask::Dicom2hrrt < PortalTask
 
   Revision_info="$Id$"
 

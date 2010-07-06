@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A subclass of CbrainTask::PortalTask to launch mincresample.
-class CbrainTask::Mincresample < CbrainTask::PortalTask
+#A subclass of PortalTask to launch mincresample.
+class CbrainTask::Mincresample < PortalTask
 
   Revision_info="$Id$"
 
