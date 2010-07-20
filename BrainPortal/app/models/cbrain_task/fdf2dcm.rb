@@ -6,7 +6,7 @@
 #
 # Original author: Ronghai Tu
 #
-# $Id: portal_task_model.rb 1146 2010-06-16 00:14:12Z prioux $
+# $Id$
 #
 
 # A subclass of CbrainTask to launch Fdf2dcm.
