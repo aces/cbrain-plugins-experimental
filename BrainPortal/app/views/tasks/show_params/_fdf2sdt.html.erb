@@ -1,0 +1,17 @@
+
+<STRONG>Input:</STRONG>
+<P>
+Varian Fdf collection: <%= link_to_userfile_if_accessible params[:fdf_colid] %>
+<P>
+<STRONG>Outputs:</STRONG>
+<P>
+<UL>
+<% if params[:created_sdtfile_ids] %>
+<%   params[:created_sdtfile_ids].each do |id| %>
+  <LI>Sdt file: <%= link_to_userfile_if_accessible id %></LI>
+<%   end %>
+<% else %>
+  <LI>(No sdt files created yet)</LI>
+<% end %>
+</UL>
+   
