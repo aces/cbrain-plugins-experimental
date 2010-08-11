@@ -8,24 +8,24 @@
            :locals  => { :toolname => 'Cw5filter', :params_var => :file_ids }
 %>
 
-      <big>Command options:</big><BR>
+<big>Command options:</big><BR>
 
-            <table class="simple">
-               <tr>
-                  <td>
-                     Filter file:
-                  </td>
-                  <td>
-                    <%=select_tag(:filter_id.to_la,options_for_select(params[:filters].map{|p| [p.name,p.id.to_s]}, params[:filter_id]))  %>
-                  </td>
-               </tr>
-               <tr>
-                  <td>
-                     Probe file:
-                  </td>
-                  <td>
-                     <%= select_tag(:probe_id.to_la,options_for_select(params[:probes].map{|p| [p.name,p.id.to_s]}, params[:probe_id])) %>
-                  </td>
-               </tr>
+<table class="simple">
+   <tr>
+      <td>
+         Filter file:
+      </td>
+      <td>
+        <%=select_tag(:filter_id.to_la,options_for_select(params[:filters].map{|p| [p.name,p.id.to_s]}, params[:filter_id]))  %>
+      </td>
+   </tr>
+   <tr>
+      <td>
+         Probe file:
+      </td>
+      <td>
+         <%= select_tag(:probe_id.to_la,options_for_select(params[:probes].map{|p| [p.name,p.id.to_s]}, params[:probe_id])) %>
+      </td>
+   </tr>
 
-             </table>
+</table>

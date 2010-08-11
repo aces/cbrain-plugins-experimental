@@ -1,23 +1,21 @@
 
-         <big>Command options:</big><BR>
+<big>Command options:</big><BR>
 
-           <table class="simple">
-            <tr>
-               <td>
-           Add
-               </td>
-               <td>
-                 <span title="Cumulatively add two or more volumes, or add a volume and a constant.">
-                 <%= check_box_tag(:add.to_la, '1', params[:add]) %>       
-               </td>
-            </tr>
-            <tr>
-             <td>
-               Don't Check Dimensions 
-             </td>
-             <td>
-               <span title="Check that all input files have matching sampling in world dimensions (default).">
-               <%= check_box_tag(:nocheck_dimensions.to_la, '1', params[:nocheck_dimensions]) %>       
-             </td>
-            </tr>
-           </table>
+  <table class="simple">
+   <tr title="Cumulatively add two or more volumes, or add a volume and a constant.">
+      <td>
+        Add
+      </td>
+      <td>
+        <%= check_box_tag(:add.to_la, '1', params[:add]) %>       
+      </td>
+   </tr>
+   <tr title="Check that all input files have matching sampling in world dimensions (default).">
+    <td>
+      Don't Check Dimensions 
+    </td>
+    <td>
+      <%= check_box_tag(:nocheck_dimensions.to_la, '1', params[:nocheck_dimensions]) %>       
+    </td>
+   </tr>
+</table>

@@ -9,31 +9,31 @@
 %>
 
 
-         <big>Command options:</big><BR>
+<big>Command options:</big><BR>
 
-               <table class="simple">
-                  <tr>
-                     <td>
-                        Filter file:
-                     </td>
-                     <td>
-                       <%=select_tag(:filter_id.to_la,options_for_select(params[:filters].map{|p| [p.name,p.id.to_s]}, params[:filter_id]))  %>
-                     </td>
-                  </tr>
-                  <tr>
-                     <td>
-                        Probe file:
-                     </td>
-                     <td>
-                        <%= select_tag(:probe_id.to_la,options_for_select(params[:probes].map{|p| [p.name,p.id.to_s]}, params[:probe_id])) %>
-                     </td>
-                  </tr>
-                  <tr>
-                     <td>
-                        Configuration collection:
-                     </td>
-                     <td>
-                       <%= select_tag(:configuration_col_id.to_la, options_for_select(params[:configuration_col].map{|p| [p.name,p.id.to_s]}, params[:configuration_col_id]))  %>
-                     </td>
-                  </tr> 
-                </table>
+<table class="simple">
+   <tr>
+      <td>
+         Filter file:
+      </td>
+      <td>
+        <%=select_tag(:filter_id.to_la,options_for_select(params[:filters].map{|p| [p.name,p.id.to_s]}, params[:filter_id]))  %>
+      </td>
+   </tr>
+   <tr>
+      <td>
+         Probe file:
+      </td>
+      <td>
+         <%= select_tag(:probe_id.to_la,options_for_select(params[:probes].map{|p| [p.name,p.id.to_s]}, params[:probe_id])) %>
+      </td>
+   </tr>
+   <tr>
+      <td>
+         Configuration collection:
+      </td>
+      <td>
+        <%= select_tag(:configuration_col_id.to_la, options_for_select(params[:configuration_col].map{|p| [p.name,p.id.to_s]}, params[:configuration_col_id]))  %>
+      </td>
+   </tr> 
+</table>

@@ -1,88 +1,84 @@
+<big>Command options: (defaults will be used if no value is entered)</big><BR>
 
-   <big>Command options: (defaults will be used if no value is entered)</big><BR>
-
-       <table class="simple">
-        <tr>
-           <td>
-               <br\>Scaling Factor:
-           </td>
-           <td>
-               <span title="Scaling factor for resulting image, by default images are output at twice their original resolution.">
-               <%= text_field_tag :scale.to_la, params[:scale] %>
-           </td>  
-         </tr>
-         <tr>
-             <td>
-                 <br\>Slice Number:
-             </td>
-           <td>
-               <span title="Slice number to get (note this is in voxel co-ordinates).">
-               <%= text_field_tag :slice.to_la, params[:slice] %>
-           </td>
-           </tr>
-              <tr>
-              <td>
-                  <br\>Width:
-              </td>
-              <td>
-                  <%= text_field_tag :width.to_la, params[:width] %>
-              </td>
-            </tr>
-            <tr>
-               <td>
-                   <br\>Depth:
-               </td>                    
-               <td>
-                   <%= text_field_tag :depth.to_la, params[:depth] %>
-               </td>               
-            </tr>
-            <tr>
-               <td>
-                   <br\>Image Range
-               </td>
-               <td>
-                   <span title="Range of image values to use for pixel intensity.">
-                   <%= text_field_tag :image_range_1.to_la, params[:image_range_1] %>
-               </td>
-               <td>
-                   <%= text_field_tag :image_range_2.to_la, params[:image_range_2] %>
-               </td>
-            </tr>
-           <tr>   
-               <td>
-                   <br\>Image Color Scheme
-               </td>
-               <td>
-                   <select name="<%= :image_color.to_la %>">
-                        <%= options_for_select(
-                            [ "", "hotmetal", "grey", "spectral"])
-                        %>
-                </select>
-               </td>
-           </tr>
-           <tr>
-               <td>
-                    <br\>Slicing Options
-               </td>
-               <td>
-                   <select name="<%= :slicing_options.to_la %>">
-                        <%= options_for_select(
-                              [ "", "transverse", "axial", "coronal", "sagittal"])
-                        %>
-                    </select>
-               </td>
-            </tr>
-            <tr>
-                <td>
-                    <br\>Image format
-                </td>
-                <td>
-                    <select name="<%= :image_format.to_la %>">
-                        <%= options_for_select(
-                              ["png", "jpg"])
-                        %>
-                    </select>
-                </td>
-            </tr>
-       </table>
+<table class="simple">
+ <tr title="Scaling factor for resulting image, by default images are output at twice their original resolution.">
+    <td>
+        <br\>Scaling Factor:
+    </td>
+    <td>
+        <%= text_field_tag :scale.to_la, params[:scale] %>
+    </td>  
+  </tr>
+  <tr title="Slice number to get (note this is in voxel co-ordinates).">
+      <td>
+          <br\>Slice Number:
+      </td>
+    <td>
+        <%= text_field_tag :slice.to_la, params[:slice] %>
+    </td>
+    </tr>
+       <tr>
+       <td>
+           <br\>Width:
+       </td>
+       <td>
+           <%= text_field_tag :width.to_la, params[:width] %>
+       </td>
+     </tr>
+     <tr>
+        <td>
+            <br\>Depth:
+        </td>                    
+        <td>
+            <%= text_field_tag :depth.to_la, params[:depth] %>
+        </td>               
+     </tr>
+     <tr title="Range of image values to use for pixel intensity.">
+        <td>
+            <br\>Image Range
+        </td>
+        <td>
+            <%= text_field_tag :image_range_1.to_la, params[:image_range_1] %>
+        </td>
+        <td>
+            <%= text_field_tag :image_range_2.to_la, params[:image_range_2] %>
+        </td>
+     </tr>
+    <tr>   
+        <td>
+            <br\>Image Color Scheme
+        </td>
+        <td>
+            <select name="<%= :image_color.to_la %>">
+                 <%= options_for_select(
+                     [ "", "hotmetal", "grey", "spectral"])
+                 %>
+         </select>
+        </td>
+    </tr>
+    <tr>
+        <td>
+             <br\>Slicing Options
+        </td>
+        <td>
+            <select name="<%= :slicing_options.to_la %>">
+                 <%= options_for_select(
+                       [ "", "transverse", "axial", "coronal", "sagittal"])
+                 %>
+             </select>
+        </td>
+     </tr>
+     <tr>
+         <td>
+             <br\>Image format
+         </td>
+         <td>
+             <select name="<%= :image_format.to_la %>">
+                 <%= options_for_select(
+                       ["png", "jpg"])
+                 %>
+             </select>
+         </td>
+     </tr>
+</table>
 

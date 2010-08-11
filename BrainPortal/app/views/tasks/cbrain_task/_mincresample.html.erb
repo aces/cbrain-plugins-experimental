@@ -1,39 +1,37 @@
 
-      <big>Minc Resample Options:</big><BR>
+<big>Minc Resample Options:</big><BR>
 
-      Note: The files specified for the -like operation and any transformation file will not be resampled.  However all other files will be resampled with these options.
+Note: The files specified for the -like operation and any transformation file will not be resampled.  However all other files will be resampled with these options.
 
+<table class="simple">
+  <tr class="list-even">
+    <td>
       <table class="simple">
-        <tr class="list-even">
-          <td>
-            <table class="simple">
-              <tr>
-                <td>Transform the input sampling with the transform.</td>
-                <td><%= check_box_tag(:transformation.to_la, '1', params[:transformation]) %></td>
-              </tr>
-              <tr>
-                <td>Sinc option</td>
-                <td><%= check_box_tag(:sinc.to_la, '1', params[:sinc]) %></td>
-              </tr>
-            </table>
-          </td>
-          <td>
-            <table class="simple">
-              <tr>
-                <td>Enter the transformation file transform.xfm if you would like to make a transformation:</td>
-                <td>
-                  <span title="Specify a file giving the world coordinate transformation  (default is the identity transformation).">            
-                  <%= select_tag(:transformation_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:transformation_id])) %>
-                </td>
-              </tr>
-              <tr>
-                <td>Select the file to be used for the "like" option:</td>
-                <td>
-                  <span title="Specify a model file that gives the output world to voxel transformation and number of elements (ie. transform this file so that it looks like that one)">
-                  <%= select_tag (:like_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:like_id] )) %>
-                </td>
-              </tr>
-            </table>
-          </td>
-      </tr>
+        <tr>
+          <td>Transform the input sampling with the transform.</td>
+          <td><%= check_box_tag(:transformation.to_la, '1', params[:transformation]) %></td>
+        </tr>
+        <tr>
+          <td>Sinc option</td>
+          <td><%= check_box_tag(:sinc.to_la, '1', params[:sinc]) %></td>
+        </tr>
       </table>
+    </td>
+    <td>
+      <table class="simple">
+        <tr title="Specify a file giving the world coordinate transformation  (default is the identity transformation).">
+          <td>Enter the transformation file transform.xfm if you would like to make a transformation:</td>
+          <td>
+            <%= select_tag(:transformation_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:transformation_id])) %>
+          </td>
+        </tr>
+        <tr title="Specify a model file that gives the output world to voxel transformation and number of elements (ie. transform this file so that it looks like that one)">
+          <td>Select the file to be used for the "like" option:</td>
+          <td>
+            <%= select_tag (:like_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:like_id] )) %>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
