@@ -85,15 +85,12 @@ class CbrainTask::Rpm < ClusterTask
      task_type = self.params[:rpm_task_type]
      return true if task_type != 'combiner'
 
-     user_id = self.user_id
      data_provider_id = self.params[:data_provider_id]
 
-     # Use group id of one of the input files.
      cpt_ref_file_id   = self.params[:cpt_ref_file_id]
      img_collection_id = self.params[:img_collection_id]
      cpt_ref_file    = Userfile.find(cpt_ref_file_id)
      img_collection  = Userfile.find(img_collection_id)
-     group_id        = cpt_ref_file.group_id
 
      unless (  File.exists?("./output/rpm_out_bp.i") ||
                File.exists?("./output/rpm_out_r1.i") ||
@@ -105,8 +102,6 @@ class CbrainTask::Rpm < ClusterTask
 
      results_collection = safe_userfile_find_or_new(FileCollection,
         :name             => self.params[:output_filename],
-        :user_id          => user_id,
-        :group_id         => group_id,
         :data_provider_id => self.params[:data_provider_id],
         :task             => "RPM"
      )

@@ -60,10 +60,8 @@ class CbrainTask::Mincpik < ClusterTask
   
   def save_results #:nodoc:
       params       = self.params
-      user_id      = self.user_id
       mincfile_id = params[:mincfile_id] 
       mincfile = Userfile.find(mincfile_id)
-      group_id = mincfile.group_id
       out_name = params[:out_name]
 
       unless (File.exists?(out_name))
@@ -73,8 +71,6 @@ class CbrainTask::Mincpik < ClusterTask
 
       outfile = safe_userfile_find_or_new(SingleFile,
         :name             => out_name,
-        :user_id          => user_id,
-        :group_id         => group_id,
         :data_provider_id => params[:data_provider_id],
         :task             => "Mincpik"
       )

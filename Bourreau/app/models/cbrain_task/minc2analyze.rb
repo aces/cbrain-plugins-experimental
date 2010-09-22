@@ -69,8 +69,6 @@ class CbrainTask::Minc2analyze < ClusterTask
 
       file_collection = safe_userfile_find_or_new(FileCollection,
         :name             => params[:output_collection_name],
-        :user_id          => self.user_id,
-        :group_id         => get_user_group_id,
         :data_provider_id => params[:data_provider_id],
         :task             => "MincToAnalyze"
       )
@@ -86,14 +84,6 @@ class CbrainTask::Minc2analyze < ClusterTask
       return false
     end
     true
-  end
-
-  # Helper method to get group id of the user executing the task.
-  # TODO: maybe move it to super class.
-  def get_user_group_id #:nodoc:
-    user         = User.find(user_id)
-    group_id     = SystemGroup.find_by_name(user.login).id
-    return group_id
   end
 
 end

@@ -72,8 +72,6 @@ class CbrainTask::Asipro2minc < ClusterTask
 
       minc_collection = safe_userfile_find_or_new(FileCollection,
           :name             => "#{asipro_collection.name}_#{Time.now.to_i}_MINC",
-          :user_id          => self.user_id,
-          :group_id         => asipro_collection.group_id,
           :data_provider_id => self.params[:data_provider_id],
           :task             => "AsiproToMinc"
         )

@@ -20,7 +20,6 @@ class CbrainTask::Cw5filter < ClusterTask
 
   def setup #:nodoc:
     params       = self.params
-    user_id      = self.user_id
 
     input_file_id  = params[:file_ids]
     input_file = Userfile.find(input_file_id)
@@ -64,7 +63,6 @@ class CbrainTask::Cw5filter < ClusterTask
 
   def cluster_commands #:nodoc:
     params       = self.params
-    user_id      = self.user_id
  
     input_file_id  = params[:file_ids]
     input_file = Userfile.find(input_file_id)
@@ -84,7 +82,6 @@ class CbrainTask::Cw5filter < ClusterTask
 
   def save_results #:nodoc:
     params       = self.params
-    user_id      = self.user_id
     out_name = params[:out_name]
 
     input_file_id  = params[:file_ids]
@@ -98,8 +95,6 @@ class CbrainTask::Cw5filter < ClusterTask
 
     outfile = safe_userfile_find_or_new(SingleFile,
       :name             => out_name,
-      :user_id          => user_id,
-      :group_id         => input_file.group_id, 
       :data_provider_id => params[:data_provider_id],
       :task             => 'CW5filter'
     )

@@ -123,15 +123,12 @@ class CbrainTask::Cw5 < ClusterTask
     params      = self.params
     optic_colid = params[:file_ids]  # the ID of a FileCollection
     optic_col   = Userfile.find(optic_colid)
-    user_id     = self.user_id
 
     optic_tarresult = "cw5#{self.object_id}.tar"
     system("tar -cpf #{optic_tarresult} result/*.mat")
 
     opticresult = safe_userfile_find_or_new(SingleFile,
       :name             => optic_tarresult,
-      :user_id          => user_id,
-      :group_id         => optic_col.group_id,
       :data_provider_id => params[:data_provider_id],
       :task             => 'CW5'
     )
