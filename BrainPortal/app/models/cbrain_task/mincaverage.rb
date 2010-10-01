@@ -14,7 +14,7 @@ class CbrainTask::Mincaverage < PortalTask
 
   Revision_info="$Id$"
 
-  def before_form
+  def before_form #:nodoc:
     params   = self.params
     file_ids = params[:interface_userfile_ids]
   
