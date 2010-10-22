@@ -54,6 +54,10 @@ class CbrainTask::Mincresample < ClusterTask
     safe_symlink(filename.cache_full_path.to_s, filename.name)
   end
 
+  def job_walltime_estimate #:nodoc:
+    1.hours
+  end
+
   def cluster_commands #:nodoc:
     params       = self.params
     

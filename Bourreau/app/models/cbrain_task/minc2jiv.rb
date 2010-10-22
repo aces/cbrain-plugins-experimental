@@ -42,6 +42,10 @@ class CbrainTask::Minc2jiv < ClusterTask
     true
   end
 
+  def job_walltime_estimate #:nodoc:
+    10.minutes
+  end
+
   def cluster_commands #:nodoc:
     params       = self.params
     [
