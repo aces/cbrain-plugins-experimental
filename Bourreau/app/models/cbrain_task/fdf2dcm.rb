@@ -69,7 +69,7 @@ class CbrainTask::Fdf2dcm < ClusterTask
         file = file.sub(/\n$/,"")
         basename = File.basename(file)
         
-        dcmfile  = safe_userfile_find_or_new(SingleFile,
+        dcmfile  = safe_userfile_find_or_new(DicomFile,
           :name             => basename,
           :data_provider_id => params[:data_provider_id],
           :task             => "Fdf2dcm"

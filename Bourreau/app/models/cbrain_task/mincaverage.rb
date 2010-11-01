@@ -69,7 +69,7 @@ class CbrainTask::Mincaverage < ClusterTask
     end
 
 
-    outfile = safe_userfile_find_or_new(SingleFile,
+    outfile = safe_userfile_find_or_new(MincFile,
       :name             => out_name,
       :data_provider_id => params[:data_provider_id],
       :task             => "Mincaverage"
