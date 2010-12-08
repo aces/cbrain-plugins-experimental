@@ -1,0 +1,935 @@
+<script src="/javascripts/virtualpaginate.js"  type="text/javascript" ></script>
+<script src="/javascripts/rriplsnpairs1.js"  type="text/javascript" ></script>
+<% title 'Rriplsnpairs1 Parameters' %>
+<h3> Please select the Npairs-PLS step to run:
+<div id="taskselect" class="paginationstyle" style="width: 100%"><select></select></div>
+</h3>
+
+<div class="virtualpage5 hidepiece" >
+<div style="width: 97%; border: 1px dashed gray; padding: 10px ;  background-color:#FFFFCC">
+<!-- *************************** -->
+<h3>NPAIRS Block: Create Session Profile:</h3>
+<!-- *********************** -->
+<!-- ##############
+###### SESSION FILE SECTION NPAIRS Block
+##################### -->
+
+
+<div id="div_nb_cs_sessionfile"  style="display:inline">
+	<br>
+	<b><font color=red>SESSION FILE</font></b>
+	<li><b>SESSION DESCRIPTION: </b><br>
+	<textarea name=nb_cs_DESCRIPTION id=nb_cs_DESCRIPTION  cols = 50 rows=2 %></textarea>    
+        <li><b>SESSION FILE PREFIX: </b><br>
+	<input type=text name=nb_cs_SESSION_FILE_PREFIX id=nb_cs_SESSION_FILE_PREFIX size=50   %>
+</div>
+<!-- ##############
+######CONDITIONS SECTION NPAIRS Block
+##################### -->
+
+<div id="div_nb_cs_conditions"  style="display:inline">
+	<br><br>
+	<b><font color="red">EDIT CONDITIONS</font></b><br>
+	<table id="div_nb_cs_conditions_table" >
+	<tr><td>&nbsp;&nbsp;</td><td>&nbsp;Condition Name&nbsp;</td></tr>
+	<tr><td><input type='checkbox' id='nb_cs_conditions_cond_checkbox' name='nb_cs_conditions_cond_checkbox'></td><td><input type=text size=20 name='div_nb_cs_conditions_name[]' id='div_nb_cs_conditions_name[]' onchange ='nb_cs_update_CONDITION_INFO();'></td></tr>
+	</table>
+	<input type=button value="Add Condition" onclick = "nb_cs_add_row_conditions();" >
+	<input type=button value="Remove Condition" onclick = "nb_cs_remove_row_conditions();" >
+	
+</div>
+
+<div id="div_nb_cs_runs_input_type"  style="display:inline">
+<br><br>
+<b><font color="red">EDIT RUNS  and BLOCK ONSET & LENGTH</font></b><br>
+	<li><b>Block Onset  and Length Input</b><br>
+	<input type="radio" value="1"   name="nb_cs_runs_input_type[]" id="nb_cs_runs_input_type"
+	onclick="
+	document.getElementById('div_nb_cs_runs_uploadonset').style.display = 'inline'; 
+	document.getElementById('div_nb_cs_runs_manualonset').style.display = 'none'; 
+	
+	";  > Use Onset Files
+	<br>
+	<input type="radio" value="2"    name="nb_cs_runs_input_type[]" id="nb_cs_runs_input_type"
+	onclick="
+	document.getElementById('div_nb_cs_runs_uploadonset').style.display = 'none'; 
+	document.getElementById('div_nb_cs_runs_manualonset').style.display = 'inline'; 
+	
+	"; > Manually Input Onset Information
+	
+
+</div>
+
+<!-- ##############
+###### EDIT RUNS and  UNPLOAD ONSET SECTION NPAIRS Block
+##################### -->
+<div id="div_nb_cs_runs_uploadonset"  style="display:none">
+<br><br>
+<li><b>Select DATA FILES:</b>
+	<br>
+		<% nb_cs_num_files = params[:interface_userfile_ids].size %>
+		<% i=0 %>	   
+		<% params[:interface_userfile_ids].each do |id| %>
+			<% file = Userfile.find(id) %>
+			<% filename=h(Userfile.find(id).name) %>
+			<input type="checkbox" value="<%= id %>"
+			name="nb_cs_uploadrun<%= i %>"  
+			id="nb_cs_uploadrun<%= i %>"  
+			onclick =" nb_cs_update_DATA_FILES('<%= nb_cs_num_files %>','nb_cs_uploadrun','cbrain_task_params_nb_cs_DATA_FILES',' ' );"
+			; ><%= filename %>  
+  <BR>
+<% i=i+1 %>
+<% end %>
+
+<li><b>Select ONSET FILES:</b>
+	<br>
+		<% nb_cs_num_files = params[:interface_userfile_ids].size %>
+		<% i=0 %>	   
+		<% params[:interface_userfile_ids].each do |id| %>
+			<% file = Userfile.find(id) %>
+			<% filename=h(Userfile.find(id).name) %>
+			<input type="checkbox" value="<%= id %>"
+			name="nb_cs_uploadonset<%= i %>"  
+			id="nb_cs_uploadonset<%= i %>"  
+			onclick =" nb_cs_update_DATA_FILES('<%= nb_cs_num_files %>','nb_cs_uploadonset','cbrain_task_params_nb_cs_ONSET_FILES',' ' );"
+			; ><%= filename %>  
+  <BR>
+<% i=i+1 %>
+<% end %>
+
+</div>
+
+
+
+<!-- ##############
+######EDIT RUNS and MANUALLY ONSET SECTION NPAIRS Block
+##################### -->
+<div id="div_nb_cs_runs_manualonset"  style="display:none">
+<br><br>
+<li><b>Select DATA FILES:</b>
+	<br>
+		<% nb_cs_num_files = params[:interface_userfile_ids].size %>
+		<% i=0 %>	   
+		<% params[:interface_userfile_ids].each do |id| %>
+			<% file = Userfile.find(id) %>
+			<% filename=h(Userfile.find(id).name) %>
+			<input type="checkbox" value="<%= id %>"
+			name="nb_cs_run<%= i %>"  
+			id="nb_cs_run<%= i %>"  
+			onclick =" 
+			nb_cs_update_DATA_FILES('<%= nb_cs_num_files %>','nb_cs_run','cbrain_task_params_nb_cs_DATA_FILES',' ' );
+			nb_cs_run_selected_status('nb_cs_run<%= i %>' , '<%= i %>');
+			"
+			; ><%= filename %>  
+			
+			<div id='div_nb_cs_run<%= i%>_cond_onset' style="display:none">
+			<TABLE ><tr>
+		<td ><input type=text size=20 disabled value="Condition Name" /></td>
+		<td ><input type=text size=40 disabled value="Onsets" /></td>
+		<td ><input type=text size=40 disabled value="Length" /></td>
+	</tr></TABLE>
+			<table id='nb_cs_run<%= i %>_cond_onset_table' name='nb_cs_run<%= i %>_cond_onset_table'></table>
+			
+			
+		</div>
+  <BR>
+<% i=i+1 %>
+<% end %>
+
+</div>
+
+
+<!-- ##############
+######DEFINE BRAIN REGION SECTION NPAIRS Block
+##################### -->
+
+<div id="div_nb_cs_brainregion"  style="display:inline">
+	<br><br>
+	
+	<b><font color="red">BRAIN REGION</font></b><br>
+	
+	<li><b>Define brain region automatically: </b>
+       False<input type="radio" value="true" checked id="nb_cs_brainregion" name="nb_cs_brainregion[]" 
+       onclick="
+       document.getElementById('div_nb_cs_brainregion_maskfile').style.display = 'inline'; 
+       document.getElementById('div_nb_cs_brainregion_threshold').style.display = 'none';"
+       ; >    
+	
+	True<input type="radio" value="false"   disabled id="nb_cs_brainregion" name="nb_cs_brainregion[]" 
+	onclick="
+	document.getElementById('div_nb_cs_brainregion_maskfile').style.display = 'none';  
+	document.getElementById('div_nb_cs_brainregion_threshold').style.display = 'inline'; 
+	"; >            
+	
+</div>
+
+<div id="div_nb_cs_brainregion_maskfile"  style="display:inline">
+		<li><b>Use predefined brain region (mask file):</b>
+		<br>
+		<% params[:interface_userfile_ids].each do |id| %>
+			<% file = Userfile.find(id) %>
+			<% filename=h(Userfile.find(id).name) %>
+			<%= form.params_radio_button :nb_cs_BRAIN_MASK_FILE, "#{id}" %> <%= "#{filename}" %><br>
+			<% end %>
+	</div>
+		
+<br>
+<!--
+###### NPAIRS Block command line
+##################### -->
+<input type=hidden name='nb_cs_BLOCK' id='nb_cs_BLOCK' value='true' size="25">
+<input type=hidden name='nb_cs_CONDITION_INFO' id='nb_cs_CONDITION_INFO' size="25">
+<input type=hidden name='nb_cs_ONSETS' id='nb_cs_ONSETS' size="25">
+<input type=hidden name='nb_cs_BLOCK_LENGTHS' id='nb_cs_BLOCK_LENGTHS' size="25">
+<%= form.params_hidden_field :nb_cs_DATA_FILES   %>
+<%= form.params_hidden_field :nb_cs_ONSET_FILES  %>  
+<input type=button value="Save Block NPairs Setup Session Info" name="nb_cs_save_setupsessioninfo" id="nb_cs_save_setupsessioninfo" onclick="nb_cs_generate_command(this.form, 'cbrain_task_params_nb_cs_commandline_chunk');">
+
+
+<%= form.params_hidden_field :nb_cs_commandline_chunk %>
+<%= form.params_hidden_field :nb_cs_FILE_BASENAME %>
+
+</div></DIV>
+
+<!-- ######################################
+##########################################
+########################################## -->
+<div class="virtualpage5 hidepiece" >
+<div style="width: 97%; border: 1px dashed gray; padding: 10px ;  background-color:#FFFFCC">
+<!-- *************************** -->
+<h3>PLS BLOCK and NPAIRS & PLS EVENT: Create Session Profile:</h3>
+<!-- *********************** -->
+<!-- ##############
+###### SESSION FILE SECTION NPAIRS EVENT
+##################### -->
+
+<b><font color=red>ANALYSIS TYPE</font></b>	    
+<br><%= form.params_radio_button :ne_cs_ANALYSIS_TYPE , "enpairs" %>Event-Related NPAIRS
+<br><%= form.params_radio_button :ne_cs_ANALYSIS_TYPE , "bpls" %>Block PLS
+<br><%= form.params_radio_button :ne_cs_ANALYSIS_TYPE , "epls" %>Event-RelatedPLS
+<br>
+<div id="div_ne_cs_sessionfile"  style="display:inline">
+	<br>
+	<b><font color=red>SESSION FILE</font></b>
+	<li><b>SESSION DESCRIPTION: </b><br>
+	<textarea name=ne_cs_DESCRIPTION id=ne_cs_DESCRIPTION  cols = 50 rows=2 %></textarea>    
+        <li><b>SESSION FILE PREFIX: </b><br>
+	<input type=text name=ne_cs_SESSION_FILE_PREFIX id=ne_cs_SESSION_FILE_PREFIX size=50   %>
+	<li><b>DATAMAT PREFIX: </b><br>
+	<input type=text name=ne_cs_DATAMAT_PREFIX id=ne_cs_DATAMAT_PREFIX size=50   %>
+	
+	<li><b>MERGE_DATA: </b>
+	Across All Runs <input type="radio" value="true"  id="ne_cs_MERGE_DATA" name="ne_cs_MERGE_DATA"  checked>
+	Within Each Run<input type="radio" value="false"  id="ne_cs_MERGE_DATA" name="ne_cs_MERGE_DATA"  >
+	
+</div>
+<!-- ##############
+######CONDITIONS SECTION NPAIRS Event
+##################### -->
+<div id="div_ne_cs_conditions"  style="display:inline">
+	<br><br>
+	<b><font color="red">EDIT CONDITIONS</font></b><br>
+	<table id="div_ne_cs_conditions_table" >
+	<tr><td>&nbsp;&nbsp;</td><td>&nbsp;Condition Name&nbsp;</td><td>Reference Scan Onset</td><td>No of Reference Scan</td></tr>
+	<tr><td><input type='checkbox' id='ne_cs_conditions_cond_checkbox' name='ne_cs_conditions_cond_checkbox'></td><td><input type=text size=20 name='div_ne_cs_conditions_name[]' id='div_ne_cs_conditions_name[]' onchange='ne_cs_update_CONDITION_INFO();'></td><td><input type=text size=20 name='div_ne_cs_conditions_rso[]' id='div_ne_cs_conditions_rso[]' onchange='ne_cs_update_CONDITION_INFO();'> </td><td><input type=text size=20 name='div_ne_cs_conditions_nrs[]' id='div_ne_cs_conditions_nrs[]' value=1 disabled onchange='ne_cs_update_CONDITION_INFO();'></td></tr>
+	</table>
+	<input type=button value="Add Condition" onclick = "ne_cs_add_row_conditions();"  >
+	<input type=button value="Remove Condition" onclick = "ne_cs_remove_row_conditions();" >
+	
+</div>
+
+<!-- ##############
+######EDIT RUNS & ONSET NPAIRS Event
+##################### -->
+<div id="div_ne_cs_runs_input_type"  style="display:inline">
+<br><br>
+<b><font color="red">EDIT RUNS </font></b><br>
+	<li><b>Events Onset Input</b><br>
+	<input type="radio" value="1"   name="ne_cs_runs_input_type[]" id="ne_cs_runs_input_type"
+	onclick="
+	document.getElementById('div_ne_cs_runs_uploadonset').style.display = 'inline'; 
+	document.getElementById('div_ne_cs_runs_manualonset').style.display = 'none'; 
+	document.getElementById('div_ne_cs_runs_blockplsmanualonset').style.display = 'none'; 
+	
+	";  > Use Onset Files
+	<br>
+	<input type="radio" value="2"    name="ne_cs_runs_input_type[]" id="ne_cs_runs_input_type"
+	onclick="
+	document.getElementById('div_ne_cs_runs_uploadonset').style.display = 'none'; 
+	document.getElementById('div_ne_cs_runs_manualonset').style.display = 'inline'; 
+	document.getElementById('div_ne_cs_runs_blockplsmanualonset').style.display = 'none'; 
+	
+	"; >  Manually Input Onset Information for NPAIRS & PLS Event
+	<br>
+	<input type="radio" value="2"    name="ne_cs_runs_input_type[]" id="ne_cs_runs_input_type"
+	onclick="
+	document.getElementById('div_ne_cs_runs_uploadonset').style.display = 'none'; 
+	document.getElementById('div_ne_cs_runs_manualonset').style.display = 'none'; 
+	document.getElementById('div_ne_cs_runs_blockplsmanualonset').style.display = 'inline'; 
+	
+	"; > Manually Input Onset Information for PLS Block
+	
+
+</div>
+
+
+<!-- ##############
+###### EDIT RUNS and  UPLOAD ONSET SECTION NPAIRS EVENT
+##################### -->
+<div id="div_ne_cs_runs_uploadonset"  style="display:none">
+<br><br>
+<li><b>Select DATA FILES:</b>
+	<br>
+		<% ne_cs_num_files = params[:interface_userfile_ids].size %>
+		<% i=0 %>	   
+		<% params[:interface_userfile_ids].each do |id| %>
+			<% file = Userfile.find(id) %>
+			<% filename=h(Userfile.find(id).name) %>
+			<input type="checkbox" value="<%= id %>"
+			name="ne_cs_uploadrun<%= i %>"  
+			id="ne_cs_uploadrun<%= i %>"  
+			onclick =" nb_cs_update_DATA_FILES('<%= ne_cs_num_files %>','ne_cs_uploadrun','cbrain_task_params_ne_cs_DATA_FILES',' ' );"
+			; ><%= filename %> 
+  
+<% i=i+1 %>
+<br>
+<% end %>
+
+<li><b>Select ONSET FILES:</b>
+	<br>
+		<% ne_cs_num_files = params[:interface_userfile_ids].size %>
+		<% i=0 %>	   
+		<% params[:interface_userfile_ids].each do |id| %>
+			<% file = Userfile.find(id) %>
+			<% filename=h(Userfile.find(id).name) %>
+			<input type="checkbox" value="<%= id %>"
+			name="ne_cs_uploadonset<%= i %>"  
+			id="ne_cs_uploadonset<%= i %>"  
+			onclick =" nb_cs_update_DATA_FILES('<%= ne_cs_num_files %>','ne_cs_uploadonset','cbrain_task_params_ne_cs_ONSET_FILES',' ' );"
+			; ><%= filename %>  
+  <BR>
+<% i=i+1 %>
+<% end %>
+
+</div>
+
+
+<!-- ##############
+######EDIT RUNS and MANUALLY ONSET SECTION NPAIRS & PLS EVENT
+##################### -->
+<div id="div_ne_cs_runs_manualonset"  style="display:none">
+<br><br>
+<li><b>Select DATA FILES:</b>
+
+
+	<br>
+		<% ne_cs_num_files = params[:interface_userfile_ids].size %>
+		<% i=0 %>	   
+		<% params[:interface_userfile_ids].each do |id| %>
+			<% file = Userfile.find(id) %>
+			<% filename=h(Userfile.find(id).name) %>
+			<input type="checkbox" value="<%= id %>"
+			name="ne_cs_run<%= i %>"  
+			id="ne_cs_run<%= i %>"  
+			onclick =" 
+			nb_cs_update_DATA_FILES('<%= ne_cs_num_files %>','ne_cs_run','cbrain_task_params_ne_cs_DATA_FILES',' ' );
+			ne_cs_run_selected_status('ne_cs_run<%= i %>' , '<%= i %>');
+			"
+			; ><%= filename %>  
+		
+			<div id='div_ne_cs_run<%= i%>_cond_onset' style="display:none">
+			<TABLE   ><tr>
+		<td ><input type=text size=20 disabled value="Condition Name" /></td>
+		<td ><input type=text size=40 disabled value="Onsets" /></td>
+	</tr></TABLE>
+			<table id='ne_cs_run<%= i %>_cond_onset_table' name='ne_cs_run<%= i %>_cond_onset_table'></table>
+	</div>
+	<br>	
+<% i=i+1 %>
+<% end %>
+</div>
+
+
+
+
+<!-- ##############
+######EDIT RUNS and MANUALLY ONSET SECTION PLS Block
+##################### -->
+<div id="div_ne_cs_runs_blockplsmanualonset"  style="display:none">
+<br><br>
+<li><b>Select DATA FILES:</b>
+
+
+	<br>
+		<% ne_cs_num_files = params[:interface_userfile_ids].size %>
+		<% i=0 %>	   
+		<% params[:interface_userfile_ids].each do |id| %>
+			<% file = Userfile.find(id) %>
+			<% filename=h(Userfile.find(id).name) %>
+			<input type="checkbox" value="<%= id %>"
+			name="ne_cs_blockplsrun<%= i %>"  
+			id="ne_cs_blockplsrun<%= i %>"  
+			onclick =" 
+			nb_cs_update_DATA_FILES('<%= ne_cs_num_files %>','ne_cs_blockplsrun','cbrain_task_params_ne_cs_DATA_FILES',' ' );
+			ne_cs_blockplsrun_selected_status('ne_cs_blockplsrun<%= i %>' , '<%= i %>');
+			"
+			; ><%= filename %>  
+		
+			<div id='div_ne_cs_blockplsrun<%= i%>_cond_onset' style="display:none">
+			<TABLE><tr>
+		<td ><input type=text size=20 disabled value="Condition Name" /></td>
+		<td ><input type=text size=40 disabled value="Onsets" /></td>
+		<td ><input type=text size=40 disabled value="Length" /></td>
+	</tr></TABLE>
+			<table width=100% id='ne_cs_blockplsrun<%= i %>_cond_onset_table' name='ne_cs_blockplsrun<%= i %>_cond_onset_table'></table>
+	</div>
+	<br>	
+<% i=i+1 %>
+<% end %>
+</div>
+
+
+
+<!-- ##############
+######BRAIN REGION NPAIRS Event
+##################### -->
+
+<div id="div_ne_cs_brainregion"    style="display:inline">
+	<br><br>
+	
+	<b><font color="red">BRAIN REGION</font></b><br>
+	
+	<li><b>Define brain region automatically: </b>
+       False<input type="radio" value="true"  id="ne_cs_brainregion" name="ne_cs_brainregion[]" 
+       onclick="
+       document.getElementById('div_ne_cs_brainregion_maskfile').style.display = 'inline'; 
+       document.getElementById('div_ne_cs_brainregion_threshold').style.display = 'none';"
+       ; >    
+	
+	True<input type="radio" value="false"   id="ne_cs_brainregion" name="ne_cs_brainregion[]" 
+	onclick="
+	document.getElementById('div_ne_cs_brainregion_maskfile').style.display = 'none';  
+	document.getElementById('div_ne_cs_brainregion_threshold').style.display = 'inline'; 
+	"; >            
+	
+</div>
+
+<div id="div_ne_cs_brainregion_maskfile"  style="display:none">
+		<li><b>Use predefined brain region:</b>
+		<br>
+		<% params[:interface_userfile_ids].each do |id| %>
+			<% file = Userfile.find(id) %>
+			<% filename=h(Userfile.find(id).name) %>
+			<%= form.params_radio_button :ne_cs_BRAIN_MASK_FILE, "#{id}" %> <%= "#{filename}" %><br>
+			<% end %>
+	</div>
+		
+<div id="div_ne_cs_brainregion_threshold" style="display:none">
+	<li><b>COORD_THRESH: </b>
+	<input type=text name=ne_cd_coord_thresh id=ne_cd_coord_thresh size=10 value=0.15 >
+	
+</div>
+
+<!-- ##############
+######DATAMAT NPAIRS Event
+##################### -->
+
+<div id="div_ne_cd" style="display:inline">
+<br><br>
+	
+	<b><font color="red">SPATIAL-TEMPORAL DATAMAT</font></b><br>	
+         
+	<li><b>Amount of memory to allocate:</b><br>
+	<input type=radio name='ne_cd_memory' id='ne_cd_memory' value='128M' >128MB 
+	<input type=radio name='ne_cd_memory' id='ne_cd_memory' value='256MB' >256MB 
+	<input type=radio name='ne_cd_memory' id='ne_cd_memory' value='512MB' >512MB 
+	<input type=radio name='ne_cd_memory' id='ne_cd_memory' value='1024M' >1G
+	<input type=radio name='ne_cd_memory' id='ne_cd_memory' value='1536M' checked>1.5G
+	<input type=radio name='ne_cd_memory' id='ne_cd_memory' value='2048M' >2G 
+	
+	
+	<li><b>Number of scans to be skipped: </b>
+	<input type=text size=10 disabled>
+
+	<li><b>Number of runs to be ignored: </b>
+	<input type=text size=10 disabled>
+	
+	<li><b>Slices to be ignored: </b>
+	<input type=text size=10 disabled>
+	
+	<li><b>Temporal window size (in scans): </b>
+	<input type=text name='ne_cd_window_size' id='ne_cd_window_size' value='8' >
+	
+	
+	<li><b>Normalize data with volume mean:</b>             
+	False<input type="radio" value="false" checked id="ne_cd_norm_mean_vol" name="ne_cd_norm_mean_vol" />    
+	True<input type="radio" value="true"  id="ne_cd_norm_mean_vol" name="ne_cd_norm_mean_vol" />    	
+ 
+	
+	<li><b>Normalize data with reference scans:</b> 
+	False<input type="radio" value="false"  id="ne_cd_norm_ref_scans" name="ne_cd_norm_ref_scans" />    
+	True<input type="radio" value="true" checked id="ne_cd_norm_ref_scans" name="ne_cd_norm_ref_scans" />   
+	  
+	
+	<li><b>Single Subject Analysis:</b> 
+	False<input type="radio" value="false" checked id="ne_cd_single_subject" name="ne_cd_single_subject" />    
+	True<input type="radio" value="true"  id="ne_cd_single_subject" name="ne_cd_single_subject" />  
+	
+</div>
+
+
+       
+	
+
+<br>
+
+<!-- <li>DEBUG FIELDS<br> -->
+ <input type=HIDDEN name='ne_cs_BLOCK' id='ne_cs_BLOCK' value='false' >
+<input type=hidden name='ne_cs_CONDITION_INFO' id='ne_cs_CONDITION_INFO' >
+<input type=hidden name='ne_cs_ONSETS' id='ne_cs_ONSETS' >
+<input type=hidden name='ne_cs_BLOCK_LENGTHS' id='ne_cs_BLOCK_LENGTHS' >
+<%= form.params_hidden_field :ne_cs_DATA_FILES  %>
+<%= form.params_hidden_field :ne_cs_ONSET_FILES   %>  
+
+<!-- ##############
+###### NPAIRS EVENTommand line
+##################### -->
+<input type=button value="Save Setup Session Info" name="ne_cs_save_setupsessioninfo" id="ne_cs_save_setupsessioninfo" onclick="ne_cs_generate_command(this.form, 'cbrain_task_params_ne_cs_commandline_chunk'); ">
+
+<%= form.params_hidden_field :ne_cs_commandline_chunk %>
+<%= form.params_hidden_field :ne_cs_FILE_BASENAME %>
+<%= form.params_hidden_field :ne_cd_commandline_chunk %>
+<%= form.params_hidden_field :ne_cd_DATAMAT_BASENAME %>	
+</div></div>
+
+
+<!-- ######################################
+##########################################
+########################################## -->
+<div class="virtualpage5 hidepiece" >
+<div style="width: 97%; border: 1px dashed gray; padding: 10px ;  background-color:#FFFFCC">
+<!-- *************************** -->
+<h3>NPAIRS: Setup Analysis:</h3>
+<!-- *********************** -->
+
+
+<b><font color="red">BLOCK DESIGN </font></b>&nbsp;&nbsp;&nbsp;
+False<input type="radio" value="false"  id="n_sa_BLOCK" name="n_sa_BLOCK"  > 
+True<input type="radio" value="true"   id="n_sa_BLOCK" name="n_sa_BLOCK"  checked > 
+<br><br>
+<b><font color="red">SESSION PROFILES</font></b><br>	
+	<li><b>GROUP 1 SESSION_FILES</b>
+	<BR>   
+	<% num_files = params[:interface_userfile_ids].size %>
+	<% fullpath_conditionsfile = ''%>
+	<% fileflag = "false" %>
+	<% i=0 %>	
+	<% params[:interface_userfile_ids].each do |id| %>
+		<% file = Userfile.find(id) %>
+		<% filename=h(Userfile.find(id).name) %>
+		 <% fullpath_file = file.cache_full_path.to_s  %> 
+		 <% if  fileflag == "false" && File.file?("conditions.txt") %>
+		 <% fullpath_conditionsfile = file.cache_full_path.to_s"/conditions.txt" %>
+		 <% fileflag = "true" %>
+		 <% end %>
+		<input type="checkbox" value="<%= id %>" name="n_sa_SESSION_FILES_col1<%= i %>"  id="n_sa_SESSION_FILES_col1<%= i %>"  
+		onclick ="n_sa_update_onsetfiles_selection('<%= num_files %>', 'n_sa_SESSION_FILES_col1', 'cbrain_task_params_n_sa_SESSION_FILES1',' '); "  >
+		<%= filename %> 
+		<BR>
+		<% i=i+1 %>
+	<% end %>
+ 
+<!-- <br> 
+SESSION FILES selected: for GROUP 1:
+<br> -->
+<%= form.params_hidden_field :n_sa_SESSION_FILES1 %>
+
+	    
+<li><b>GROUP 2 SESSION_FILES</b>
+   <br>
+	<% num_files = params[:interface_userfile_ids].size %>
+	<% i=0 %>	
+	<% params[:interface_userfile_ids].each do |id| %>
+		<% file = Userfile.find(id) %>
+		<% filename=h(Userfile.find(id).name) %>
+		<!-- <% fullpath_file = file.cache_full_path.to_s  %> -->	 
+		<input type="checkbox" value="<%= id %>" name="n_sa_SESSION_FILES_col2<%= i %>"  id="n_sa_SESSION_FILES_col2<%= i %>"  
+		onclick ="n_sa_update_onsetfiles_selection('<%= num_files %>', 'n_sa_SESSION_FILES_col2', 'cbrain_task_params_n_sa_SESSION_FILES2',' ')"  >
+		<%= filename %> 
+		<BR>
+		<% i=i+1 %>
+	<% end %>
+<!--	<br>
+SESSION FILES selected: for GROUP 2:
+<br> -->
+<%= form.params_hidden_field :n_sa_SESSION_FILES2 %>
+
+<br>
+<b><font color="red">DATA REDUCTION OPTIONS</font></b><br>	   
+<b>Do Initial Feature Selection</b> 
+Yes <input type=radio id="n_sa_DO_INIT_EVD_UI"  name="n_sa_DO_INIT_EVD_UI"  value="true" onClick="document.getElementById('div_n_sa_DO_INIT_EVD').style.display='inline'"; checked> 
+No <input type=radio  name="n_sa_DO_INIT_EVD_UI" id="n_sa_DO_INIT_EVD_UI" value="false" onClick="document.getElementById('div_n_sa_DO_INIT_EVD').style.display='none'";  disabled>
+
+<br>
+<div id="div_n_sa_DO_INIT_EVD" style="display:inline">    
+<li>Eigenvalue Decomposition(EVD) <input type=radio value=true id="n_sa_DO_INIT_EVD" name="n_sa_DO_INIT_EVD" checked> 
+<br>
+<li>Load EVD FILES (.evals & .evects)
+Yes<input type=radio name="n_sa_LOAD_EVD_UI" value="true" onClick="document.getElementById('div_n_sa_LOAD_EVD').style.display='inline'";>
+No<input type=radio name="n_sa_LOAD_EVD_UI" value="false" onClick=" document.getElementById('div_n_sa_LOAD_EVD').style.display='none'"; checked>
+ <br>
+<div id="div_n_sa_LOAD_EVD" style="display:none">    
+<% num_files = params[:interface_userfile_ids].size %>
+<% i=0 %>	
+ <% params[:interface_userfile_ids].each do |id| %>
+	 <% file = Userfile.find(id) %>
+	<% filename=h(Userfile.find(id).name) %>
+<!-- <% fullpath_file = file.cache_full_path.to_s  %> -->	 
+   <input type="checkbox" value="<%= id %>" name="n_sa_EVD_FILES<%= i %>"  id="n_sa_EVD_FILES<%= i %>"  onclick ="n_sa_update_onsetfiles_selection('<%= num_files %>', 'n_sa_EVD_FILES', 'cbrain_task_params_n_sa_EVD_FILE_PREFIX',' ');"  ><%= filename %> 
+  <BR>
+<% i=i+1 %>
+<% end %>
+<%= form.params_hidden_field :n_sa_EVD_FILE_PREFIX %>
+
+</div>
+<li>Data Reduction Factor - Init. Feat. Selection
+<input type=text size=5 name="n_sa_DRF" id="n_sa_DRF"  value="0.3" > 
+
+<br>
+
+<b>Run PCA followed by CVA</b> 
+Yes <input type=radio id="n_sa_PCA_CVA_UI"  name="n_sa_PCA_CVA_UI"  value="true" onClick="document.getElementById('div_n_sa_RunPCACVA').style.display='inline';document.getElementById('div_n_sa_PC_single').style.display='none';"; > 
+
+No <input type=radio  name="n_sa_PCA_CVA_UI" id="n_sa_PCA_CVA_UI" value="false" onClick="document.getElementById('div_n_sa_RunPCACVA').style.display='none'; document.getElementById('div_n_sa_PC_single').style.display='none';" checked> 
+
+<div name= "div_n_sa_RunPCACVA" id="div_n_sa_RunPCACVA" style="display:none">
+<br>Set PC for: Single analyses <input type=radio id = "div_n_sa_SingleMultipleAnalysis" name ="div_n_sa_SingleMultipleAnalysis"   onClick="document.getElementById('div_n_sa_PC_single').style.display='inline'; document.getElementById('div_n_sa_PC_multiple').style.display='none';"> 
+Multiple analyses: <input type=radio  id = "div_n_sa_SingleMultipleAnalysis" name ="div_n_sa_SingleMultipleAnalysis"    onClick="document.getElementById('div_n_sa_PC_single').style.display='none'; document.getElementById('div_n_sa_PC_multiple').style.display='inline';"> 
+</div>
+
+<div id='div_n_sa_PC_single' name= "div_n_sa_PC_single"  style="display:none">
+<br>Set of PCs to use in: Split CVA <input type=text size=10 name="n_sa_PCS_SPLIT" id="n_sa_PCS_SPLIT"  >  Full-data CVA <input type=text size=10 name="n_sa_PCS_ALL_DATA" id="n_sa_PCS_ALL_DATA"  >
+</div>
+
+<div id='div_n_sa_PC_multiple' name= "div_n_sa_PC_multiple" style="display:none">
+<br>Range <input type=text name='n_sa_PC_multiple_range' id='n_sa_PC_multiple_range' onChange="n_sa_update_pcrange('n_sa_PC_multiple_range', 'n_sa_PC_multiple_step', 'n_sa_PC_multiple_proportion','n_sa_SET_PC_RANGE');">&nbsp; 
+<br>Step <input type=text name='n_sa_PC_multiple_step' id='n_sa_PC_multiple_step' onChange="n_sa_update_pcrange('n_sa_PC_multiple_range', 'n_sa_PC_multiple_step', 'n_sa_PC_multiple_proportion','n_sa_SET_PC_RANGE');"> <br>
+<br>Proportion of PC range to use in full-data CVA <input type=text name='n_sa_PC_multiple_proportion' id='n_sa_PC_multiple_proportion' onChange="n_sa_update_pcrange('n_sa_PC_multiple_range', 'n_sa_PC_multiple_step', 'n_sa_PC_multiple_proportion','n_sa_SET_PC_RANGE');"> 
+<input type=hidden size=10 name="n_sa_SET_PC_RANGE" id="n_sa_SET_PC_RANGE"  > 
+</div>
+<br><br>
+<b><font color="red">RESAMPLING OPTIONS</font></b><br>	
+
+<b>Resample Data</b> Yes <input type=radio id="n_sa_Resample_UI"  name="n_sa_Resample_UI"  value="true" onClick="document.getElementById('div_id_n_sa_RESAMPLING_UI').style.display='inline' 
+
+;document.getElementById('div_n_sa_SPLIT_PARTITION_splittext').style.display='none'; document.getElementById('div_n_sa_SPLIT_PARTITION_splitfromfile').style.display='none'";> No <input type=radio  name="n_sa_Resample_UI" id="n_sa_Resample_UI" value="false" onClick="document.getElementById('div_id_n_sa_RESAMPLING_UI').style.display='none'; document.getElementById('div_n_sa_SPLIT_PARTITION_splittext').style.display='none'; document.getElementById('div_n_sa_SPLIT_PARTITION_splitfromfile').style.display='none';";>
+
+<div id="div_id_n_sa_RESAMPLING_UI" style="display:none">
+
+            <li><b>Split By</b>
+       
+	   SESSION<input type="radio" value="SESSION"  id="n_sa_SPLIT_TYPE" name="n_sa_SPLIT_TYPE" checked  > 
+RUN<input type="radio" value="RUN"  id="n_sa_SPLIT_TYPE" name="n_sa_SPLIT_TYPE"  disabled> 
+
+
+            <li><b>No. of splits</b>
+<input type=text size=5 name="n_sa_NUM_SPLITS" id="n_sa_NUM_SPLITS"  > 
+<li><b>Split partition</b>
+<input type=text size=8 name="n_sa_SPLIT_PARTITION" id="n_sa_SPLIT_PARTITION"  > 
+<li> <b>Load splits from file:</b>
+Yes<input type=radio name="div_n_sa_Resampling_splitsource" value="true" onClick="document.getElementById('div_n_sa_SPLIT_PARTITION_splittext').style.display='none'; document.getElementById('div_n_sa_SPLIT_PARTITION_splitfromfile').style.display='inline'";>
+No<input type=radio name="div_n_sa_Resampling_splitsource" value="false" onClick="document.getElementById('div_n_sa_SPLIT_PARTITION_splittext').style.display='inline'; document.getElementById('div_n_sa_SPLIT_PARTITION_splitfromfile').style.display='none'";>
+<br>
+<div id="div_n_sa_SPLIT_PARTITION_splittext" style="display:none">
+</div>
+
+<div id="div_n_sa_SPLIT_PARTITION_splitfromfile" style="display:none">
+
+<% num_files = params[:interface_userfile_ids].size %>
+<% i=0 %>	
+ <% params[:interface_userfile_ids].each do |id| %>
+	 <% file = Userfile.find(id) %>
+	<% filename=h(Userfile.find(id).name) %> 
+   <input type="checkbox" value="<%= id %>" name="n_sa_SPLITS_FILE<%= i %>"  id="n_sa_SPLITS_FILE<%= i %>"  onclick ="n_sa_update_onsetfiles_selection('<%= num_files %>', 'n_sa_SPLITS_FILE', 'cbrain_task_params_n_sa_SPLITS_INFO_FILENAME',' ')"  ><%= filename %> 
+  <BR>
+<% i=i+1 %>
+<% end %>
+<%= form.params_hidden_field :n_sa_SPLITS_INFO_FILENAME %>
+
+
+ <br>	   	    
+ <b><font color="red">NPAIRS ANALYSIS MODELLING OPTIONS</font></b>
+ <br>
+          <b>Preprocessing:</b>
+	  <li>Mean Scan Removal:
+False<input type="radio" value="false"  id="n_sa_DO_MSR" name="n_sa_DO_MSR"  > 
+True<input type="radio" value="true"  id="n_sa_DO_MSR" name="n_sa_DO_MSR"  checked > 
+<br><br>
+ <b>Analysis CVA Options:</b>
+ <li> Class Selection: <input type=text id="n_sa_CLASS_SELECTION" name="n_sa_CLASS_SELECTION" >
+ <li>Normalize PCs to have variance 1 before doing CVA
+	    
+	    False<input type="radio" value="false"  id="n_sa_NORM_PCS" name="n_sa_NORM_PCS" checked  > 
+	True<input type="radio" value="true"  id="n_sa_NORM_PCS" name="n_sa_NORM_PCS"  > 
+	
+   
+ <br><br>
+ <b><font color="red">SAVE RESULTS</font></b><br>	      
+ 
+            <li><b>SAVE_LOTS</b>
+	    
+	       
+	    False<input type="radio" value="false"  id="n_sa_SAVE_LOTS" name="n_sa_SAVE_LOTS" checked  > 
+True<input type="radio" value="true"  id="n_sa_SAVE_LOTS" name="n_sa_SAVE_LOTS"  > 
+            
+	
+            <li><b>SAVE_SPLITS</b>
+	    
+	    False<input type="radio" value="false"  id="n_sa_SAVE_SPLITS" name="n_sa_SAVE_SPLITS" checked  > 
+True<input type="radio" value="true"  id="n_sa_SAVE_SPLITS" name="n_sa_SAVE_SPLITS"  > 
+ 
+            <li><b>RESULTS_FILE_PREFIX (no path included)</b>
+	
+<input type=text size=60 name="n_sa_RESULTS_FILE_PREFIX" id="n_sa_RESULTS_FILE_PREFIX">
+	
+        <li><b>SETUP_FILE_PREFIX (no path included)</b>
+<input type=text size=60 name="n_sa_SETUP_FILE_PREFIX" id="n_sa_SETUP_FILE_PREFIX">
+<br>
+
+<input type=button value="Save Npairs Setup Analysis Info" name="n_sa_save_setupanalysisinfo" id="n_sa_save_setupanalysisinfo" onclick="n_sa_generate_command(this.form, 'cbrain_task_params_n_sa_commandline_chunk');">
+<%= form.params_hidden_field :n_sa_commandline_chunk %>
+<%= form.params_hidden_field :n_sa_FILE_BASENAME %>	
+
+
+</div></DIV>
+
+
+<!-- ######################################
+##########################################
+########################################## -->
+<div class="virtualpage5 hidepiece" >
+<div style="width: 97%; border: 1px dashed gray; padding: 10px ;  background-color:#FFFFCC">
+<!-- ********************** -->
+<h3>NPAIRS RUN ANALYSIS </h3>
+<!-- *********************** -->
+
+	
+         <div style="width: 97%; border: 1px dashed gray; padding: 10px ;  background-color:#FFFFCC">
+            <li><b>AMOUNT OF MEMORY TO ALLOCATE:</b><br>
+	    
+128MB<%= form.params_radio_button :n_ra_xxxxM , "128M" %>
+256MB<%= form.params_radio_button :n_ra_xxxxM , "256M" %>  
+512MB<%= form.params_radio_button :n_ra_xxxxM , "512M" %>  
+1G<%= form.params_radio_button :n_ra_xxxxM , "1024M" %>   
+1.5G<%= form.params_radio_button :n_ra_xxxxM , "1536M" %>  
+2G<%= form.params_radio_button :n_ra_xxxxM , "2048M" %>  
+	     
+	 <br><br><li><b>Select INPUT FILES:</b><br>
+<br>
+<% num_files = params[:interface_userfile_ids].size %>
+<% i=0 %>	
+ <% params[:interface_userfile_ids].each do |id| %>
+	 <% file = Userfile.find(id) %>
+	<% filename=h(Userfile.find(id).name) %> 
+   <input type="checkbox" value="<%= id %>" name="n_ra_RUN_FILES<%= i %>"  id="n_ra_RUN_FILES<%= i %>"  onclick ="n_sa_update_onsetfiles_selection('<%= num_files %>', 'n_ra_RUN_FILES', 'cbrain_task_params_n_ra_DATA_FILES',' ')"  ><%= filename %> 
+  <BR>
+<% i=i+1 %>
+<% end %>
+  <%= form.params_hidden_field :n_ra_DATA_FILES %>
+</div>
+</div>
+</div>
+
+
+<!-- ######################################
+##########################################
+########################################## -->
+<div class="virtualpage5 hidepiece" >
+<div style="width: 97%; border: 1px dashed gray; padding: 10px ;  background-color:#FFFFCC">
+<!-- *************************** -->
+<h3>PLS: Setup Analysis:</h3>
+<!-- *********************** -->
+
+<b><font color="red">BLOCK DESIGN </font></b>&nbsp;&nbsp;&nbsp;
+False<input type="radio" value="false"  id="p_sa_BLOCK" name="p_sa_BLOCK"  > 
+True<input type="radio" value="true"   id="p_sa_BLOCK" name="p_sa_BLOCK"  checked > 
+<br><br>
+<b><font color="red">SESSION PROFILES</font></b><br>
+ <li><b>GROUP 1 SESSION_FILES</b><br>
+ <% num_files = params[:interface_userfile_ids].size %>
+<% i=0 %>	
+ <% params[:interface_userfile_ids].each do |id| %>
+	 <% file = Userfile.find(id) %>
+	<% filename=h(Userfile.find(id).name) %> 
+   <input type="checkbox" value="<%= id %>" name="p_sa_SESSION_FILES_col1<%= i %>"  id="p_sa_SESSION_FILES_col1<%= i %>"  onclick ="n_sa_update_onsetfiles_selection('<%= num_files %>', 'p_sa_SESSION_FILES_col1', 'cbrain_task_params_p_sa_SESSION_FILES1',' ')"  ><%= filename %> 
+  <BR>
+<% i=i+1 %>
+<% end %>
+
+<!--  <br> 
+
+SESSION FILES selected: for GROUP 1:
+<br> -->
+
+<%= form.params_hidden_field :p_sa_SESSION_FILES1 %>
+
+	    
+<li><b>GROUP 2 SESSION_FILES</b>
+            
+   <br>
+
+
+<% num_files = params[:interface_userfile_ids].size %>
+<% i=0 %>	
+ <% params[:interface_userfile_ids].each do |id| %>
+	 <% file = Userfile.find(id) %>
+	<% filename=h(Userfile.find(id).name) %>	 
+   <input type="checkbox" value="<%= id %>" name="p_sa_SESSION_FILES_col2<%= i %>"  id="p_sa_SESSION_FILES_col2<%= i %>"  onclick ="n_sa_update_onsetfiles_selection('<%= num_files %>', 'p_sa_SESSION_FILES_col2', 'cbrain_task_params_p_sa_SESSION_FILES2',' ')"  ><%= filename %> 
+  <BR>
+<% i=i+1 %>
+<% end %>
+<!-- <br>
+
+
+SESSION FILES selected: for GROUP 2:
+<br> -->
+
+
+<%= form.params_hidden_field :p_sa_SESSION_FILES2 %>
+<br>
+<br><b><font color="red">PLS OPTIONS:</font></b><br>
+
+<li><input type="radio" value="mean-centering_pls"  id="p_sa_PLSTYPE" name="p_sa_PLSTYPE" checked onclick="document.getElementById('div_p_sa_contrastdata').style.display='none';document.getElementById('div_p_sa_behaviordata').style.display='none';" > Mean-Centering PLS     
+<li><input type="radio" value="behavior_pls"  id="p_sa_PLSTYPE" name="p_sa_PLSTYPE" onclick="document.getElementById('div_p_sa_contrastdata').style.display='none';document.getElementById('div_p_sa_behaviordata').style.display='inline';"> Behavior PLS  
+<li><input type="radio" value="non-rotated_task_pls"  id="p_sa_PLSTYPE" name="p_sa_PLSTYPE" onclick="document.getElementById('div_p_sa_contrastdata').style.display='inline'; document.getElementById('div_p_sa_behaviordata').style.display='none';"> Non-Rotated Task PLS 
+<li><input type="radio" value="non-rotated_behavior_pls"  id="p_sa_PLSTYPE" name="p_sa_PLSTYPE" onclick="
+document.getElementById('div_p_sa_contrastdata').style.display='none';
+document.getElementById('div_p_sa_behaviordata').style.display='none';
+document.getElementById('div_p_sa_contrastdata').focus();
+document.getElementById('div_p_sa_contrastdata').style.display='inline';
+document.getElementById('div_p_sa_behaviordata').style.display='inline';"> Non-Rotated Behavior PLS
+<li><input type="radio" value="mean-centering_pls"  id="p_sa_PLSTYPE" name="p_sa_PLSTYPE" disabled> Multiblock PLS
+	    	
+<br>	
+
+<span>
+<div id='div_p_sa_contrastdata'  style="display:none">
+<b>Load Contrast Data</b> <br>
+<% num_files = params[:interface_userfile_ids].size %>
+<% i=0 %>	
+ <% params[:interface_userfile_ids].each do |id| %>
+	 <% file = Userfile.find(id) %>
+	<% filename=h(Userfile.find(id).name) %>
+<%= form.params_radio_button :p_sa_contrastdata , id %><%= filename %> 
+  <BR>
+<% i=i+1 %>
+<% end %>
+</div>
+
+
+<div id='div_p_sa_behaviordata'  style="display:none">
+<b>Load Behavior Data</b> <br>
+<% num_files = params[:interface_userfile_ids].size %>
+<% q=0 %>	
+ <% params[:interface_userfile_ids].each do |id| %>
+	 <% file = Userfile.find(id) %>
+	<% filename=h(Userfile.find(id).name) %>
+<%= form.params_radio_button :p_sa_behaviordata , id %><%= filename %> 
+  <BR>
+<% q=q+1 %>
+<% end %>
+</div>
+</spans>
+ 
+
+<br>
+<br><b><font color="red">PERMUTATIONS/BOOTSTRAPS:</font></b><br> 
+ 
+<li>Condition Selection:
+<input type=text name="p_sa_CONDITION_SELECTION" id="p_sa_CONDITION_SELECTION" size=20>
+      
+<li>No. Permutations:&nbsp;&nbsp;&nbsp;
+<input type=text name="p_sa_NUM_PERMUTATIONS" id="p_sa_NUM_PERMUTATIONS" size=3>
+      
+<li>No. Bootstraps:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type=text name="p_sa_NUM_BOOTSTRAPS" id="p_sa_NUM_BOOTSTRAPS" size=3>           
+         
+<li>Confidence Level:&nbsp;&nbsp;&nbsp;&nbsp;
+<input type=text name="p_sa_CONFIDENCE_LEVEL" id="p_sa_CONFIDENCE_LEVEL" size=3>                
+
+<br><br><font color="red"><b>RESULTS:</b></font><br>
+	
+<li>Setup File Prefix
+<input type=text name="p_sa_SETUP_FILE_PREFIX" id="p_sa_SETUP_FILE_PREFIX" size=60>              
+            
+<li>Results File&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ <input type=text name="p_sa_RESULTS_FILE" id="p_sa_RESULTS_FILE" size=60>           
+ 
+ <br><br>
+ <input type='button' value="Save PLS Setup Analysis Info" name="p_sa_save_setupanalysisinfo" id="p_sa_save_setupanalysisinfo" onclick="p_sa_generate_command(this.form, 'cbrain_task_params_p_sa_commandline_chunk');">
+<!-- <br>
+SETUP ANALYSIS PLS
+<br> -->
+<%= form.params_hidden_field :p_sa_commandline_chunk %>
+ <%= form.params_hidden_field :p_sa_FILE_BASENAME %>	
+</div>	
+</div>
+</div>
+
+<!-- ######################################
+##########################################
+########################################## -->
+<div class="virtualpage5 hidepiece" >
+<div style="width: 97%; border: 1px dashed gray; padding: 10px ;  background-color:#FFFFCC">
+
+
+<!-- ********************** -->
+<h3> PLS RUN ANALYSIS </h3>
+<!-- *********************** -->
+
+<li><b>AMOUNT OF MEMORY TO ALLOCATE:</b><br>
+	    
+128MB<%= form.params_radio_button :p_ra_xxxxM , "128M" %>
+256MB<%= form.params_radio_button :p_ra_xxxxM , "256M" %>  
+512MB<%= form.params_radio_button :p_ra_xxxxM , "512M" %>  
+1G<%= form.params_radio_button :p_ra_xxxxM , "1024M" %>   
+1.5G<%= form.params_radio_button :p_ra_xxxxM , "1536M" %>  
+2G<%= form.params_radio_button :p_ra_xxxxM , "2048M" %>  
+	     
+	 <br><li><b>Select INPUT FILES:</b><br>
+<br>
+<% num_files = params[:interface_userfile_ids].size %>
+<% i=0 %>	
+ <% params[:interface_userfile_ids].each do |id| %>
+	 <% file = Userfile.find(id) %>
+	<% filename=h(Userfile.find(id).name) %>	 
+   <input type="checkbox" value="<%= id %>" name="p_ra_RUN_FILES<%= i %>"  id="p_ra_RUN_FILES<%= i %>"  onclick ="n_sa_update_onsetfiles_selection('<%= num_files %>', 'p_ra_RUN_FILES', 'cbrain_task_params_p_ra_DATA_FILES',' ')"  ><%= filename %> 
+  <BR>
+<% i=i+1 %>
+<% end %>
+
+<%= form.params_hidden_field :p_ra_DATA_FILES, :size => 50 %>
+
+</div></DIV>
+	
+<script type="text/javascript">
+
+var taskstep=new virtualpaginate({
+	piececlass: "virtualpage5",
+	piececontainer: 'div',
+	pieces_per_page: 1,
+	wraparound:false, 
+	defaultpage: 2 ,
+	persist:true
+})
+taskstep.buildpagination(["taskselect"],["Create New Session Profile: Npairs Block", "Create New Session Profile: PLS Block and Npairs & PLS Event", "Setup Analysis: Npairs", "Run Analysis: Npairs",  "Setup Analysis: PLS", "Run Analysis: PLS"])
+
+</script>
+<!--
+
+Final report name: <%= text_field_tag :report.to_la, params[:report] %>
+<BR>
+Send report to user: <%= check_box_tag :to_user.to_la, 1, params[:to_user] %>
+-->
+
+
