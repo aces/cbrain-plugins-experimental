@@ -1,0 +1,80 @@
+
+<STRONG>Input:</STRONG>
+<P>
+<UL>
+<% params[:interface_userfile_ids].each do |id| %>
+  <LI>Userfile: <%= link_to_userfile_if_accessible id %></LI>
+<% end %>
+</UL>
+
+
+np_csp_DESCRIPTION <%= h(params[:np_csp_DESCRIPTION]) %>
+np_csp_DATAMAT_PREFIX <%= h(params[:np_csp_DATAMAT_PREFIX]) %>
+np_csp_BLOCK <%= h(params[:np_csp_BLOCK]) %>
+np_csp_BRAIN_MASK_FILE <%= h(params[:np_csp_BRAIN_MASK_FILE]) %>
+np_csp_USE_MASK_FILE <%= h(params[:np_csp_USE_MASK_FILE]) %>
+np_csp_MERGE_ACROSS_RUNS <%= h(params[:np_csp_MERGE_ACROSS_RUNS]) %>
+np_csp_CONDITION_INFO <%= h(params[:np_csp_CONDITION_INFO]) %>
+np_csp_DATA_FILES <%= h(params[:np_csp_DATA_FILES]) %>
+np_csp_ONSETS <%= h(params[:np_csp_ONSETS]) %>
+np_csp_BLOCK_LENGTHS <%= h(params[:np_csp_BLOCK_LENGTHS]) %>
+np_csp_ONSET_FILES <%= h(params[:np_csp_ONSET_FILES]) %>
+np_csp_CHANGE_DATA_PATH <%= h(params[:np_csp_CHANGE_DATA_PATH]) %>
+np_csp_ORIG_FILE_PREFIX <%= h(params[:np_csp_ORIG_FILE_PREFIX]) %>
+
+
+
+np_cd_xxxxM <%= h(params[:np_cd_xxxxM]) %>
+np_cd_SESSION_FILE <%= h(params[:np_cd_SESSION_FILE]) %>
+np_cd_COORD_THRESH <%= h(params[:np_cd_COORD_THRESH]) %>
+np_cd_NORM_MEAN_VOL <%= h(params[:np_cd_NORM_MEAN_VOL]) %>
+np_cd_WINDOW_SIZE <%= h(params[:np_cd_WINDOW_SIZE]) %>
+np_cd_NORM_REF_SCANS <%= h(params[:np_cd_NORM_REF_SCANS]) %>
+np_cd_SINGLE_SUBJECT <%= h(params[:np_cd_SINGLE_SUBJECT]) %>
+np_cd_CD <%= h(params[:np_cd_CD]) %>
+
+n_sa_SESSION_FILES <%= h(params[:n_sa_SESSION_FILES]) %>
+n_sa_SESSION_FILES1 <%= h(params[:n_sa_SESSION_FILES1]) %>
+n_sa_SESSION_FILES2 <%= h(params[:n_sa_SESSION_FILES2]) %>
+n_sa_CLASS_SELECTION <%= h(params[:n_sa_CLASS_SELECTION]) %>
+n_sa_BLOCK <%= h(params[:n_sa_BLOCK]) %>
+n_sa_DO_MSR <%= h(params[:n_sa_DO_MSR]) %>
+n_sa_CVA_CLASSFILE <%= h(params[:n_sa_CVA_CLASSFILE]) %>
+n_sa_NORM_PCS <%= h(params[:n_sa_NORM_PCS]) %>
+n_sa_NUM_SPLITS <%= h(params[:n_sa_NUM_SPLITS]) %>
+n_sa_SPLIT_TYPE <%= h(params[:n_sa_SPLIT_TYPE]) %>
+n_sa_SPLITS_INFO_FILENAME <%= h(params[:n_sa_SPLITS_INFO_FILENAME]) %>
+n_sa_SPLIT_PARTITION <%= h(params[:n_sa_SPLIT_PARTITION]) %>
+n_sa_DO_INIT_EVD <%= h(params[:n_sa_DO_INIT_EVD]) %>
+n_sa_EVD_FILE_PREFIX <%= h(params[:n_sa_EVD_FILE_PREFIX]) %>
+n_sa_DRF <%= h(params[:n_sa_DRF]) %>
+n_sa_SET_PC_RANGE <%= h(params[:n_sa_SET_PC_RANGE]) %>
+n_sa_PCS_SPLIT <%= h(params[:n_sa_PCS_SPLIT]) %>
+n_sa_PCS_ALL_DATA <%= h(params[:n_sa_PCS_ALL_DATA]) %>
+n_sa_SAVE_LOTS <%= h(params[:n_sa_SAVE_LOTS]) %>
+n_sa_SAVE_SPLITS <%= h(params[:n_sa_SAVE_SPLITS]) %>
+n_sa_RESULTS_FILE_PREFIX <%= h(params[:n_sa_RESULTS_FILE_PREFIX]) %>
+n_sa_SETUP_FILE_PREFIX <%= h(params[:n_sa_SETUP_FILE_PREFIX]) %>
+
+n_ra_xxxxM <%= h(params[:n_ra_xxxxM]) %>
+
+p_sa_PLSTYPE <%= h(params[:p_sa_PLSTYPE]) %>
+p_sa_BLOCK <%= h(params[:p_sa_BLOCK]) %>
+p_sa_SETUP_FILE_PREFIX <%= h(params[:p_sa_SETUP_FILE_PREFIX]) %>
+p_sa_SESSION_FILES <%= h(params[:p_sa_SESSION_FILES]) %>
+p_sa_SESSION_FILES1 <%= h(params[:p_sa_SESSION_FILES1]) %>
+p_sa_SESSION_FILES2 <%= h(params[:p_sa_SESSION_FILES2]) %>
+p_sa_RESULTS_FILE_PREFIX <%= h(params[:p_sa_RESULTS_FILE]) %>
+p_sa_CONDITION_SELECTION <%= h(params[:p_sa_CONDITION_SELECTION]) %>
+p_sa_NUM_PERMUTATIONS <%= h(params[:p_sa_NUM_PERMUTATIONS]) %>
+p_sa_NUM_BOOTSTRAPS <%= h(params[:p_sa_NUM_BOOTSTRAPS]) %>
+p_sa_CONFIDENCE_LEVEL <%= h(params[:p_sa_CONFIDENCE_LEVEL]) %>
+
+p_ra_xxxxM <%= h(params[:p_ra_xxxxM]) %>
+
+
+<BR>
+<STRONG>Output:</STRONG>
+<P>
+Final file: <%= link_to_userfile_if_accessible params[:outfile_id] %>
+
