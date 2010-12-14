@@ -396,8 +396,9 @@ function nb_cs_update_DATA_FILES(col_size, field_col, out_field, separator)
   var gn, elem; 
   
 	
-for(j=0; j < col_size; j++)
-	{ gn= field_col + j;
+for(w=0; w<col_size; w++)
+	{ 
+		gn= field_col + w;
 	  elem = document.getElementById(gn);
 	  if(elem.checked == true)
 	  {
@@ -408,6 +409,9 @@ for(j=0; j < col_size; j++)
 	}
 
 	document.getElementById(out_field).value = val_out_field.toString();
+	
+	
+	
 	
 }
 
@@ -427,10 +431,11 @@ function nb_cs_run_selected_status(run_selected, i)
 {
 	
 	status=document.getElementById(run_selected).checked;
-	//alert(status);
+	alert(status);
 	
-	if(status=='true')
-	{	nb_cs_generate_onset_table(
+	if(status.toString()=='true')
+	{	
+		nb_cs_generate_onset_table(
 			'div_nb_cs_run'+i+'_cond_onset',
 			'nb_cs_run'+i+'_cond_onset_table',
 			'nb_cs_run'+i+'_cond_name',
