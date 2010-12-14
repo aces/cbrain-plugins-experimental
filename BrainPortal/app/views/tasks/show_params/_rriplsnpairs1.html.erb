@@ -1,5 +1,5 @@
 
-<STRONG>Input:</STRONG>
+<STRONG>Input files:</STRONG>
 <P>
 <UL>
 <% params[:interface_userfile_ids].each do |id| %>
@@ -7,70 +7,65 @@
 <% end %>
 </UL>
 
-
-np_csp_DESCRIPTION <%= h(params[:np_csp_DESCRIPTION]) %>
-np_csp_DATAMAT_PREFIX <%= h(params[:np_csp_DATAMAT_PREFIX]) %>
-np_csp_BLOCK <%= h(params[:np_csp_BLOCK]) %>
-np_csp_BRAIN_MASK_FILE <%= h(params[:np_csp_BRAIN_MASK_FILE]) %>
-np_csp_USE_MASK_FILE <%= h(params[:np_csp_USE_MASK_FILE]) %>
-np_csp_MERGE_ACROSS_RUNS <%= h(params[:np_csp_MERGE_ACROSS_RUNS]) %>
-np_csp_CONDITION_INFO <%= h(params[:np_csp_CONDITION_INFO]) %>
-np_csp_DATA_FILES <%= h(params[:np_csp_DATA_FILES]) %>
-np_csp_ONSETS <%= h(params[:np_csp_ONSETS]) %>
-np_csp_BLOCK_LENGTHS <%= h(params[:np_csp_BLOCK_LENGTHS]) %>
-np_csp_ONSET_FILES <%= h(params[:np_csp_ONSET_FILES]) %>
-np_csp_CHANGE_DATA_PATH <%= h(params[:np_csp_CHANGE_DATA_PATH]) %>
-np_csp_ORIG_FILE_PREFIX <%= h(params[:np_csp_ORIG_FILE_PREFIX]) %>
+<STRONG>DATA PROVIDER ID:</STRONG>
+<P>
+<UL>
+<%=  h(params[:data_provider_id] ) %><br>
+</UL>
 
 
+<% if !params[:nb_cs_commandline_chunk].blank? %>
+<b>Create Session Profile for Npairs Block Analysis:</b><br>
+params: <%=  h(params[:nb_cs_commandline_chunk] ) %><br>
+mask file id: <%=  h(params[:nb_cs_BRAIN_MASK_FILE] ) %><br>
+onset files id: <%=  h(params[:nb_cs_ONSET_FILES] ) %><br>
+data files id: <%=  h(params[:nb_cs_DATA_FILES] ) %><br>
+session profile output filename: <%=  h(params[:nb_cs_FILE_BASENAME] ) %><br>
+<% end %>
 
-np_cd_xxxxM <%= h(params[:np_cd_xxxxM]) %>
-np_cd_SESSION_FILE <%= h(params[:np_cd_SESSION_FILE]) %>
-np_cd_COORD_THRESH <%= h(params[:np_cd_COORD_THRESH]) %>
-np_cd_NORM_MEAN_VOL <%= h(params[:np_cd_NORM_MEAN_VOL]) %>
-np_cd_WINDOW_SIZE <%= h(params[:np_cd_WINDOW_SIZE]) %>
-np_cd_NORM_REF_SCANS <%= h(params[:np_cd_NORM_REF_SCANS]) %>
-np_cd_SINGLE_SUBJECT <%= h(params[:np_cd_SINGLE_SUBJECT]) %>
-np_cd_CD <%= h(params[:np_cd_CD]) %>
+<% if !params[:ne_cs_commandline_chunk].blank? %>
+Create Session Profile for Npairs/PLS Event Related Analysis and PLS Block Analysis:<br>
+params: <%=  h(params[:ne_cs_commandline_chunk] ) %><br>
+onset files id: <%=  h(params[:ne_cs_ONSET_FILES] ) %><br>
+data files id: <%=  h(params[:ne_cs_DATA_FILES] ) %><br>
+session profile output filename: <%=  h(params[:ne_cs_FILE_BASENAME] ) %><br>
+<% end %>
 
-n_sa_SESSION_FILES <%= h(params[:n_sa_SESSION_FILES]) %>
-n_sa_SESSION_FILES1 <%= h(params[:n_sa_SESSION_FILES1]) %>
-n_sa_SESSION_FILES2 <%= h(params[:n_sa_SESSION_FILES2]) %>
-n_sa_CLASS_SELECTION <%= h(params[:n_sa_CLASS_SELECTION]) %>
-n_sa_BLOCK <%= h(params[:n_sa_BLOCK]) %>
-n_sa_DO_MSR <%= h(params[:n_sa_DO_MSR]) %>
-n_sa_CVA_CLASSFILE <%= h(params[:n_sa_CVA_CLASSFILE]) %>
-n_sa_NORM_PCS <%= h(params[:n_sa_NORM_PCS]) %>
-n_sa_NUM_SPLITS <%= h(params[:n_sa_NUM_SPLITS]) %>
-n_sa_SPLIT_TYPE <%= h(params[:n_sa_SPLIT_TYPE]) %>
-n_sa_SPLITS_INFO_FILENAME <%= h(params[:n_sa_SPLITS_INFO_FILENAME]) %>
-n_sa_SPLIT_PARTITION <%= h(params[:n_sa_SPLIT_PARTITION]) %>
-n_sa_DO_INIT_EVD <%= h(params[:n_sa_DO_INIT_EVD]) %>
-n_sa_EVD_FILE_PREFIX <%= h(params[:n_sa_EVD_FILE_PREFIX]) %>
-n_sa_DRF <%= h(params[:n_sa_DRF]) %>
-n_sa_SET_PC_RANGE <%= h(params[:n_sa_SET_PC_RANGE]) %>
-n_sa_PCS_SPLIT <%= h(params[:n_sa_PCS_SPLIT]) %>
-n_sa_PCS_ALL_DATA <%= h(params[:n_sa_PCS_ALL_DATA]) %>
-n_sa_SAVE_LOTS <%= h(params[:n_sa_SAVE_LOTS]) %>
-n_sa_SAVE_SPLITS <%= h(params[:n_sa_SAVE_SPLITS]) %>
-n_sa_RESULTS_FILE_PREFIX <%= h(params[:n_sa_RESULTS_FILE_PREFIX]) %>
-n_sa_SETUP_FILE_PREFIX <%= h(params[:n_sa_SETUP_FILE_PREFIX]) %>
+<% if !params[:ne_cd_commandline_chunk].blank? %>
+Create Datamat:<br>
+params: <%=  h(params[:ne_cd_commandline_chunk] ) %><br>
+datamat output filename: <%=  h(params[:ne_cd_DATAMAT_BASENAME] ) %><br>
+<% end %>
 
-n_ra_xxxxM <%= h(params[:n_ra_xxxxM]) %>
+<% if !params[:n_sa_commandline_chunk].blank? %>
+Setup Npairs Analysis:<br>
+params: <%=  h(params[:n_sa_commandline_chunk] ) %><br>
+splits_info_filename: <%=  h(params[:n_sa_SPLITS_INFO_FILENAME] ) %><br>
+evd file id: <%=  h(params[:n_sa_EVD_FILE_PREFIX] ) %><br>
+sessiong files id group 1: <%=  h(params[:n_sa_SESSION_FILES1] ) %><br>
+sessiong files id group 2: <%=  h(params[:n_sa_SESSION_FILES2] ) %><br>
+npairs setup analysis output filename: <%=  h(params[:n_sa_FILE_BASENAME] ) %><br>
+<% end %>
 
-p_sa_PLSTYPE <%= h(params[:p_sa_PLSTYPE]) %>
-p_sa_BLOCK <%= h(params[:p_sa_BLOCK]) %>
-p_sa_SETUP_FILE_PREFIX <%= h(params[:p_sa_SETUP_FILE_PREFIX]) %>
-p_sa_SESSION_FILES <%= h(params[:p_sa_SESSION_FILES]) %>
-p_sa_SESSION_FILES1 <%= h(params[:p_sa_SESSION_FILES1]) %>
-p_sa_SESSION_FILES2 <%= h(params[:p_sa_SESSION_FILES2]) %>
-p_sa_RESULTS_FILE_PREFIX <%= h(params[:p_sa_RESULTS_FILE]) %>
-p_sa_CONDITION_SELECTION <%= h(params[:p_sa_CONDITION_SELECTION]) %>
-p_sa_NUM_PERMUTATIONS <%= h(params[:p_sa_NUM_PERMUTATIONS]) %>
-p_sa_NUM_BOOTSTRAPS <%= h(params[:p_sa_NUM_BOOTSTRAPS]) %>
-p_sa_CONFIDENCE_LEVEL <%= h(params[:p_sa_CONFIDENCE_LEVEL]) %>
+<% if !params[:n_ra_DATA_FILES].blank? %>
+Run Npairs Analysis:
+data files ids: <%=  h(params[:n_ra_DATA_FILES] ) %><br>
+memory: <%= h(params[:n_ra_xxxxM]) %>
+<% end %>
 
-p_ra_xxxxM <%= h(params[:p_ra_xxxxM]) %>
+<% if !params[:p_sa_commandline_chunk].blank? %>
+Setup PLS Analysis:<br>
+params: <%=  h(params[:p_sa_commandline_chunk] ) %><br>
+session files ids group1: <%=  h(params[:p_sa_SESSION_FILES1] ) %><br>
+session files ids group2: <%=  h(params[:p_sa_SESSION_FILES2] ) %><br>
+pls setup analysis output filename: <%=  h(params[:p_sa_FILE_BASENAME] ) %><br>
+<% end %>
+
+<% if !params[:p_ra_DATA_FILES].blank? %>
+Run PLS Analysis:<br>
+data files ids: <%=  h(params[:p_ra_DATA_FILES] ) %><br>
+memory: <%=  h(params[:p_ra_xxxxM]) %>
+<% end %>
 
 
 <BR>
