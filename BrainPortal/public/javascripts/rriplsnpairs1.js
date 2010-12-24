@@ -399,7 +399,7 @@ function n_sa_generate_command(form, outfield)
 		EVD_FILE = form.cbrain_task_params_n_sa_EVD_FILE_PREFIX.value;
 		if(EVD_FILE != '')
 		{
-		n_sa_cbrain_params_commandline = n_sa_cbrain_params_commandline + " -EVD_FILE_PREFIX " + EVD_FILE; 	
+		n_sa_cbrain_params_commandline = n_sa_cbrain_params_commandline + " -EVD_FILE_PREFIX_IDs " + EVD_FILE; 	
 		}
 	
 	//DRF
