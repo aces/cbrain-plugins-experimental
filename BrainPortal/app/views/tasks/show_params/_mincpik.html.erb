@@ -7,5 +7,5 @@ MINC inputfile: <%= link_to_userfile_if_accessible params[:mincfile_id] %>
 <P>
 MINC outputfile: <%= link_to_userfile_if_accessible params[:outfile_id] %>
 <P>
-See this task's <%= link_to "edit page", "/tasks/edit/#{task.id}" %> for more information.
+See this task's <%= link_to "edit page", edit_task_path(task) %> for more information.
 
