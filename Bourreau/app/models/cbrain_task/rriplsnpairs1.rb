@@ -65,7 +65,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 			
 				args += ' -USE_MASK_FILE "true" '
 				args += " -BRAIN_MASK_FILE  #{brain_mask_file_new}  "
-				#self.addlog("Line 63 brainmask #{args}" )
+				self.addlog("Line 63 brainmask #{args}" )
 			else
 				args += ' -USE_MASK_FILE "false" '
 			end
@@ -235,7 +235,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 				end
 				args += "-DATA_FILES #{data_files_new} "  
 				args += "-DATA_PATHS #{data_paths_new} " 
-				#self.addlog("Line 236 data files  and paths #{args}" )	
+				self.addlog("Line 236 data files  and paths #{args}" )	
 			end
 			if !params[:ne_cs_commandline_chunk].blank?
 			
@@ -245,7 +245,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 				args += '" '
 				args += params[:ne_cs_commandline_chunk]
 			
-				#self.addlog("Line  239:  session file dir: #{args}")
+				self.addlog("Line  239:  session file dir: #{args}")
 			
 			end
 		
@@ -289,8 +289,8 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 			#######################################
 			n_sa_SESSION_FILES1_parameter_new = ""
 			n_sa_SESSION_FILES2_parameter_new = ""
-			n_sa_SESSION_FILES1_files = params[:n_sa_SESSION_FILES1].to_s.squeeze(" ").rstrip.split
-			n_sa_SESSION_FILES2_files = params[:n_sa_SESSION_FILES2].to_s.squeeze(" ").rstrip.split
+			n_sa_SESSION_FILES1_files = params[:n_sa_SESSION_FILES1].to_s.squeeze(" ").rstrip.split(',')
+			n_sa_SESSION_FILES2_files = params[:n_sa_SESSION_FILES2].to_s.squeeze(" ").rstrip.split(',')
 			n_sa_SESSION_FILES1_size = n_sa_SESSION_FILES1_files.size
 			n_sa_SESSION_FILES2_size = n_sa_SESSION_FILES2_files.size
 
@@ -302,7 +302,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 				n_sa_SESSION_FILES1.sync_to_cache
 				n_sa_SESSION_FILES1_cachefullpath = n_sa_SESSION_FILES1.cache_full_path.to_s
 				n_sa_SESSION_FILES1_name=n_sa_SESSION_FILES1.name
-				#self.addlog(onsetfile_name)
+				self.addlog(n_sa_SESSION_FILES1_name)
 				safe_symlink(n_sa_SESSION_FILES1_cachefullpath,n_sa_SESSION_FILES1_name)	
 				n_sa_SESSION_FILES1_parameter_new =  n_sa_SESSION_FILES1_parameter_new + '"' + n_sa_SESSION_FILES1_cachefullpath + '",'
 				x = x+1
@@ -413,8 +413,8 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 			#######################################
 			p_sa_SESSION_FILES1_parameter_new = ""
 			p_sa_SESSION_FILES2_parameter_new = ""
-			p_sa_SESSION_FILES1_files = params[:p_sa_SESSION_FILES1].to_s.squeeze(" ").rstrip.split
-			p_sa_SESSION_FILES2_files = params[:p_sa_SESSION_FILES2].to_s.squeeze(" ").rstrip.split
+			p_sa_SESSION_FILES1_files = params[:p_sa_SESSION_FILES1].to_s.squeeze(" ").rstrip.split(',')
+			p_sa_SESSION_FILES2_files = params[:p_sa_SESSION_FILES2].to_s.squeeze(" ").rstrip.split(',')
 			p_sa_SESSION_FILES1_size = p_sa_SESSION_FILES1_files.size
 			p_sa_SESSION_FILES2_size = p_sa_SESSION_FILES2_files.size
 	
