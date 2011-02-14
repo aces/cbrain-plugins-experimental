@@ -16,22 +16,23 @@
 <% datafiles_filter = 0 %>
 <% txtfiles_filter = 0 %>
 <% evdfiles_filter = 0 %>
-<% matfiles_filter= 0 %>
+<% matfiles_filter = 0 %>
 <% j=0 %>	   
 <% params[:interface_userfile_ids].each do |id| %>
 	<% file = Userfile.find(id) %>
 	<% filename=h(Userfile.find(id).name) %>
-	<% if File.extname(filename)!=".txt" && File.extname(filename) != ".evals" && File.extname(filename) != ".evects" && !File.fnmatch("*mask*", filename) && File.extname(filename) != ".vols"%>
+	<% File.extname(filename) %>
+	<% if File.extname(filename)!=".txt" && File.extname(filename) != ".evals" && File.extname(filename) != ".evects" && !File.fnmatch("*mask*", filename) && File.extname(filename) != ".vols" %>
 		<% datafiles_filter = datafiles_filter + 1 %>
+		<% matfiles_filter = datafiles_filter  %>
 	<% elsif (File.extname(filename)==".txt" ) %>
 		<% txtfiles_filter = txtfiles_filter + 1 %>
-	<% elsif File.extname(filename) == ".evals" || File.extname(filename) == ".evects" || File.extname(filename) == ".vols"%>
+	<% elsif File.extname(filename)==".evals" || File.extname(filename)==".evects" || File.extname(filename)==".vols" %>
 		<% evdfiles_filter = evdfiles_filter + 1 %>
-	<% elsif (File.extname(filename)==".mat" ) %>
-		<% matfiles_filter = matfiles_filter + 1 %>
 	<% end %>
 	<% j = j + 1 %>
 <% end %>
+
 
 <% nb_cs_num_datafiles_filter = datafiles_filter %>
 <% nb_cs_num_onsetfiles_filter = txtfiles_filter %>
@@ -47,7 +48,7 @@
 
 <% p_sa_num_datafiles_filter = datafiles_filter %>
 
-<% p_ra_num_matfiles= matfiles_filter%>
+<% p_ra_num_matfiles= datafiles_filter%>
 
 
 
@@ -235,8 +236,7 @@
 				<% file = Userfile.find(id) %>
 				<% filename=h(Userfile.find(id).name) %>
 				<% if File.fnmatch("*mask*", filename) %>
-					
-					<input type="radio" name="cbrain_task_params_nb_cs_BRAIN_MASK_FILE" id="cbrain_task_params_nb_cs_BRAIN_MASK_FILE" value="<%= id %>">
+					<%= form.params_radio_button :nb_cs_BRAIN_MASK_FILE, "#{id}" %>
 					<%= filename %><br>
 				<% end %>
 			<% end %>
@@ -253,11 +253,12 @@
 		<input type=hidden name='nb_cs_mRUN_RANK' id='nb_cs_mRUN_RANK' size="75" >
 	
 		
-		<input type=hidden name="cbrain_task_params_nb_cs_DATA_FILES" id="cbrain_task_params_nb_cs_DATA_FILES">
-		<input type=hidden name="cbrain_task_params_nb_cs_ONSET_FILES" id="cbrain_task_params_nb_cs_ONSET_FILES">
-		<input type=hidden name="cbrain_task_params_nb_cs_commandline_chunk" id="cbrain_task_params_nb_cs_commandline_chunk">
-		<input type=hidden name="cbrain_task_params_nb_cs_FILE_BASENAME" id="cbrain_task_params_nb_cs_FILE_BASENAME">
 		
+		
+		<%= form.params_hidden_field :nb_cs_DATA_FILES   %>
+		<%= form.params_hidden_field :nb_cs_ONSET_FILES  %>  
+		<%= form.params_hidden_field :nb_cs_commandline_chunk %>
+		<%= form.params_hidden_field :nb_cs_FILE_BASENAME %>
 		
 		<input type=button value="Confirm Block Npairs Setup Session Info" name="nb_cs_save_setupsessioninfo" 
 		id="nb_cs_save_setupsessioninfo"
@@ -277,41 +278,48 @@
 		<!-- *********************** -->
 		
 		<!-- SESSION FILE SECTION NPAIRS EVENT -->
-		<b><font color="#003366">ANALYSIS TYPE</font></b>	    
-		<br><input type=radio name="cbrain_task_params_ne_cs_ANALYSIS_TYPE[0]" id="cbrain_task_params_ne_cs_ANALYSIS_TYPE" value="enpairs"
+		<b><font color="#003366">ANALYSIS TYPE</font></b>	
+
+
+		<br><input type=radio name="ne_cs_ATYPE[0]" id="ne_cs_ATYPE" value="enpairs"
 		onclick="
-		cbrain_task_params_ne_cs_ANALYSIS_TYPE[0].checked='checked';
-		cbrain_task_params_ne_cs_ANALYSIS_TYPE[1].disabled=true;
-		cbrain_task_params_ne_cs_ANALYSIS_TYPE[2].disabled=true;
+		ne_cs_ATYPE[0].checked='checked';
+		ne_cs_ATYPE[1].disabled='disabled';
+		ne_cs_ATYPE[2].disabled='disabled';
 		ne_cs_save_setupsessioninfo.disabled=false;
+		document.getElementById('cbrain_task_params_ne_cs_ANALYSIS_TYPE').value='enpairs';
 		document.getElementById('div_ne_cs_runs_input_type_files').style.display = 'inline';  
 		document.getElementById('div_ne_cs_runs_input_type_eventmanual').style.display = 'inline'; 
 		document.getElementById('div_ne_cs_runs_input_type_blockmanual').style.display='none';
 		document.getElementById('ne_cs_BLOCK').value='false';
 		" > Event-Related NPAIRS
 		
-		<br><input type=radio name="cbrain_task_params_ne_cs_ANALYSIS_TYPE[1]" id="cbrain_task_params_ne_cs_ANALYSIS_TYPE" value="epls"
+		<br><input type=radio name="ne_cs_ATYPE[1]" id="ne_cs_ATYPE" value="epls"
 		onclick="
-		cbrain_task_params_ne_cs_ANALYSIS_TYPE[1].checked='checked';
-		cbrain_task_params_ne_cs_ANALYSIS_TYPE[0].disabled=true;
-		cbrain_task_params_ne_cs_ANALYSIS_TYPE[2].disabled=true;
+		ne_cs_ATYPE[1].checked='checked';
+		ne_cs_ATYPE[0].disabled='disabled';
+		ne_cs_ATYPE[2].disabled='disabled';
 		ne_cs_save_setupsessioninfo.disabled=false;
+		document.getElementById('cbrain_task_params_ne_cs_ANALYSIS_TYPE').value='epls';
 		document.getElementById('div_ne_cs_runs_input_type_files').style.display = 'inline';  
 		document.getElementById('div_ne_cs_runs_input_type_eventmanual').style.display = 'inline';
 		document.getElementById('div_ne_cs_runs_input_type_blockmanual').style.display='none';
 		document.getElementById('ne_cs_BLOCK').value='false';
 		" > Event-Related PLS
-		<br><input type=radio name="cbrain_task_params_ne_cs_ANALYSIS_TYPE[2]" id="cbrain_task_params_ne_cs_ANALYSIS_TYPE" value="bpls"  
+		<br><input type=radio name="ne_cs_ATYPE[2]" id="ne_cs_ATYPE" value="bpls"  
 		onclick="
-		cbrain_task_params_ne_cs_ANALYSIS_TYPE[2].checked='checked';
-		cbrain_task_params_ne_cs_ANALYSIS_TYPE[1].disabled=true;
-		cbrain_task_params_ne_cs_ANALYSIS_TYPE[0].disabled=true;
+		ne_cs_ATYPE[2].checked='checked';
+		ne_cs_ATYPE[1].disabled='disabled';
+		ne_cs_ATYPE[0].disabled='disabled';
 		ne_cs_save_setupsessioninfo.disabled=false;
+		document.getElementById('cbrain_task_params_ne_cs_ANALYSIS_TYPE').value='bpls';
 		document.getElementById('div_ne_cs_runs_input_type_files').style.display = 'inline';  
 		document.getElementById('div_ne_cs_runs_input_type_eventmanual').style.display = 'none'; 
 		document.getElementById('div_ne_cs_runs_input_type_blockmanual').style.display = 'inline';
 		document.getElementById('ne_cs_BLOCK').value='true';		
 		"> Block PLS
+		<%= form.params_hidden_field :ne_cs_ANALYSIS_TYPE %>
+
 		
 		<br>
 		
@@ -557,8 +565,10 @@
 				<% file = Userfile.find(id) %>
 				<% filename=h(Userfile.find(id).name) %>
 				<% if File.fnmatch("*mask*", filename) %>
-					<input type="radio" name="cbrain_task_params_ne_cs_BRAIN_MASK_FILE" id="cbrain_task_params_ne_cs_BRAIN_MASK_FILE" value="<%= id %>">
-					<%= filename %>
+					
+					<%= form.params_radio_button :ne_cs_BRAIN_MASK_FILE, "#{id}" %> <%= filename %>
+					
+					
 				<% end %>
 			<% end %>
 		</div>
@@ -634,14 +644,14 @@
 		<input type=hidden name='ne_cs_ONSETS' id='ne_cs_ONSETS' >
 		<input type=hidden name='ne_cs_BLOCK_LENGTHS' id='ne_cs_BLOCK_LENGTHS' >
 		<input type=hidden name='ne_cs_mRUN_RANK' id='ne_cs_mRUN_RANK' size="75" >
-	
-	
-		<input type=hidden name="cbrain_task_params_ne_cs_DATA_FILES" id="cbrain_task_params_ne_cs_DATA_FILES">
-		<input type=hidden name="cbrain_task_params_ne_cs_ONSET_FILES" id="cbrain_task_params_ne_cs_ONSET_FILES">
-		<input type=hidden name="cbrain_task_params_ne_cs_commandline_chunk" id="cbrain_task_params_ne_cs_commandline_chunk">
-		<input type=hidden name="cbrain_task_params_ne_cs_FILE_BASENAME" id="cbrain_task_params_ne_cs_FILE_BASENAME">
-		<input type=hidden name="cbrain_task_params_ne_cd_commandline_chunk" id="cbrain_task_params_ne_cd_commandline_chunk">
-		<input type=hidden name="cbrain_task_params_ne_cd_DATAMAT_BASENAME" id="cbrain_task_params_ne_cd_DATAMAT_BASENAME">
+
+		
+		<%= form.params_hidden_field :ne_cs_DATA_FILES  %>
+		<%= form.params_hidden_field :ne_cs_ONSET_FILES   %>  
+		<%= form.params_hidden_field :ne_cs_commandline_chunk %>
+		<%= form.params_hidden_field :ne_cs_FILE_BASENAME %>
+		<%= form.params_hidden_field :ne_cd_commandline_chunk %>
+		<%= form.params_hidden_field :ne_cd_DATAMAT_BASENAME %>	
 
 		<!-- NPAIRS EVENTommand line -->
 		<input type=button value="Confirm Setup Session Info" name="ne_cs_save_setupsessioninfo" id="ne_cs_save_setupsessioninfo" 
@@ -683,7 +693,8 @@
 			<% end %>
 		<% end %>
  
-		<input type=hidden name="cbrain_task_params_n_sa_SESSION_FILES1" id="cbrain_task_params_n_sa_SESSION_FILES1">
+		
+			<%= form.params_text_field :n_sa_SESSION_FILES1 %>
 	
 
 		<br><br><b>Order input session files for GROUP 2:</b>
@@ -701,7 +712,7 @@
 				<% i=i+1 %>
 			<% end %>
 		<% end %>
-		<input type=hidden name="cbrain_task_params_n_sa_SESSION_FILES2" id="cbrain_task_params_n_sa_SESSION_FILES2">
+		<%= form.params_hidden_field :n_sa_SESSION_FILES2 %>
 	
 
 		<br>
@@ -738,7 +749,10 @@
 						No evd file available.
 				<% end %>
 			<% end %>
-			<input type=hidden name="cbrain_task_params_n_sa_EVD_FILE_PREFIX" id="cbrain_task_params_n_sa_EVD_FILE_PREFIX">
+			
+			
+			<%= form.params_hidden_field :n_sa_EVD_FILE_PREFIX %>
+		
 		</div>
 		
 		<br>Data Reduction Factor - Init. Feat. Selection
@@ -855,7 +869,9 @@
 					<% end %>
 					
 				<% end %>
-				<input type=hidden name="cbrain_task_params_n_sa_SPLITS_INFO_FILENAME" id="cbrain_task_params_n_sa_SPLITS_INFO_FILENAME">
+			
+				
+					<%= form.params_hidden_field :n_sa_SPLITS_INFO_FILENAME %>
 			</div>
 		</div>
 			
@@ -884,9 +900,10 @@
 		<br><br><b>SETUP_FILE_PREFIX</b>
 		<br><input type=text size=30 name="n_sa_SETUP_FILE_PREFIX" id="n_sa_SETUP_FILE_PREFIX">
 		<br><br>
-	
-		<input type=hidden name="cbrain_task_params_n_sa_commandline_chunk" id="cbrain_task_params_n_sa_commandline_chunk">
-		<input type=hidden name="cbrain_task_params_n_sa_FILE_BASENAME" id="cbrain_task_params_n_sa_FILE_BASENAME">
+
+		
+		<%= form.params_hidden_field :n_sa_commandline_chunk %>
+		<%= form.params_hidden_field :n_sa_FILE_BASENAME %>
 			
 		<input type=button value="Confirm Npairs Setup Analysis Info" name="n_sa_save_setupanalysisinfo" id="n_sa_save_setupanalysisinfo" 
 		onclick=" 
@@ -910,39 +927,39 @@
 
 		<b><font color="#003366">AMOUNT OF MEMORY TO ALLOCATE:</font></b><br>
 	    
-		<input type=radio name="cbrain_task_params_n_ra_xxxxM" id="cbrain_task_params_n_ra_xxxxM" value="128M">
-		128MB<input type=radio name="cbrain_task_params_n_ra_xxxxM" id="cbrain_task_params_n_ra_xxxxM" value="128M">
-		256MB<input type=radio name="cbrain_task_params_n_ra_xxxxM" id="cbrain_task_params_n_ra_xxxxM" value="256M">  
-		512MB <input type=radio name="cbrain_task_params_n_ra_xxxxM" id="cbrain_task_params_n_ra_xxxxM" value="512M"> 
-		1G<input type=radio name="cbrain_task_params_n_ra_xxxxM" id="cbrain_task_params_n_ra_xxxxM" value="1024M">  
-		1.5G<input type=radio name="cbrain_task_params_n_ra_xxxxM" id="cbrain_task_params_n_ra_xxxxM" value="1536M" checked> 
-		2G<input type=radio name="cbrain_task_params_n_ra_xxxxM" id="cbrain_task_params_n_ra_xxxxM" value="2048M">  
+		
+		128MB<%= form.params_radio_button :n_ra_xxxxM , "128M" %>
+		256MB<%= form.params_radio_button :n_ra_xxxxM , "256M" %>  
+		512MB<%= form.params_radio_button :n_ra_xxxxM , "512M" %>  
+		1G<%= form.params_radio_button :n_ra_xxxxM , "1024M" %>   
+		1.5G<%= form.params_radio_button :n_ra_xxxxM , "1536M" %>  
+		2G<%= form.params_radio_button :n_ra_xxxxM , "2048M" %>  
 	     
 		<br><br><b><font color="#003366">Select INPUT FILES:</font></b><br>
 			
 		
-		<% if n_ra_num_matfiles > 0 %>
 			<% num_files = params[:interface_userfile_ids].size %>
 			<% i=0 %>	
  
 			<% params[:interface_userfile_ids].each do |id| %>
 				<% file = Userfile.find(id) %>
 				<% filename=h(Userfile.find(id).name) %> 
-				<% if File.extname(filename)==".mat"  %>
-					<input type="checkbox" value="<%= id %>" name="n_ra_RUN_FILES<%= i %>"  id="n_ra_RUN_FILES<%= i %>"  
-					onclick ="n_sa_update_groupfiles_selection('<%= n_ra_num_matfiles %>', 'n_ra_RUN_FILES', 'cbrain_task_params_n_ra_DATA_FILES',' ')"  >
+				
+					<input type="checkbox" value="<%= id %>" name="n_ra_RUN_FILES<%= i %>"  id="n_ra_RUN_FILES<%= i %>" >
 					<%= filename %> 
 					<BR>
-				<% end %>
+			
 				<% i=i+1 %>
 			<% end %>
-		<%else%>
-			No Npairs SetupFiles are available.
-			
-		<% end %>
-		<input type=hidden name="cbrain_task_params_n_ra_DATA_FILES" id="cbrain_task_params_n_ra_DATA_FILES" >
 		
-		<br><input type="button" name="reset_subform4" value="Reset Fields to Default" onClick="clearForms();">
+		<%= form.params_hidden_field :n_ra_DATA_FILES %>
+		
+		<br><br>
+		<input type='button' value="Confirm NPAIRS Run Analysis Info" name="p_ra_save_info" id="p_ra_save_info" 
+		onclick="
+		n_ra_update_groupfiles_selection(<%=i %>,'n_ra_RUN_FILES','cbrain_task_params_n_ra_DATA_FILES',this.form);"> 
+		
+		&nbsp;&nbsp;<input type="button" name="reset_subform4" value="Reset Fields to Default" onClick="clearForms();"> 
 	</div>
 </div>
 
@@ -979,7 +996,7 @@
 		<% end %>
  
 		
-		<input type=hidden name="cbrain_task_params_p_sa_SESSION_FILES1" id="cbrain_task_params_p_sa_SESSION_FILES1" >
+		<%= form.params_hidden_field :p_sa_SESSION_FILES1 %>
 		
 		<b>Order input session files for GROUP 2:</b>
 		<BR>   
@@ -999,7 +1016,7 @@
 			
 		<% end %>
  
-		<input type=hidden name="cbrain_task_params_p_sa_SESSION_FILES2" id="cbrain_task_params_p_sa_SESSION_FILES2" >
+		<%= form.params_hidden_field :p_sa_SESSION_FILES2 %>
 		
 	
 		<br>
@@ -1039,7 +1056,8 @@
 					<% file = Userfile.find(id) %>
 					<% filename=h(Userfile.find(id).name) %>
 					<% if File.extname(filename)==".txt"  %>
-						<input type="radio" name="cbrain_task_params_p_sa_contrastdata" id="cbrain_task_params_p_sa_contrastdata" value="<%= id %>">
+	
+						<%= form.params_radio_button :p_sa_contrastdata , id %>
 						<%= filename %> 
 						<BR>
 					<%end%>
@@ -1056,7 +1074,7 @@
 					<% file = Userfile.find(id) %>
 					<% filename=h(Userfile.find(id).name) %>
 					<% if File.extname(filename)==".txt"  %>
-					<input type="radio" name="cbrain_task_params_p_sa_behaviordata" id="cbrain_task_params_p_sa_behaviordata" value="<%= id %>">
+					<%= form.params_radio_button :p_sa_behaviordata , id %>
 						<%= filename %> 
 						<BR>
 					<%end %>
@@ -1088,8 +1106,8 @@
 		<br><br>Results File Prefix
 		<input type=text name="p_sa_RESULTS_FILE" id="p_sa_RESULTS_FILE" size=30>  
 		
-		<input type=hidden name="cbrain_task_params_p_sa_commandline_chunk" id="cbrain_task_params_p_sa_commandline_chunk" >
-		<input type=hidden name="cbrain_task_params_p_sa_FILE_BASENAME" id="cbrain_task_params_p_sa_FILE_BASENAME" >
+		<%= form.params_hidden_field :p_sa_commandline_chunk %>
+		<%= form.params_hidden_field :p_sa_FILE_BASENAME %>
  
 		<br><br>
 		<input type='button' value="Confirm PLS Setup Analysis Info" name="p_sa_save_setupanalysisinfo" id="p_sa_save_setupanalysisinfo" 
@@ -1113,36 +1131,39 @@
 
 		<b><font color="#003366">AMOUNT OF MEMORY TO ALLOCATE:</font></b><br>
 		
-		<input type=radio name="cbrain_task_params_p_ra_xxxxM" id="cbrain_task_params_p_ra_xxxxM" value="128M">
-		128MB<input type=radio name="cbrain_task_params_p_ra_xxxxM" id="cbrain_task_params_p_ra_xxxxM" value="128M">
-		256MB<input type=radio name="cbrain_task_params_p_ra_xxxxM" id="cbrain_task_params_p_ra_xxxxM" value="256M">  
-		512MB <input type=radio name="cbrain_task_params_p_ra_xxxxM" id="cbrain_task_params_p_ra_xxxxM" value="512M"> 
-		1G<input type=radio name="cbrain_task_params_p_ra_xxxxM" id="cbrain_task_params_p_ra_xxxxM" value="1024M">  
-		1.5G<input type=radio name="cbrain_task_params_p_ra_xxxxM" id="cbrain_task_params_p_ra_xxxxM" value="1536M" checked> 
-		2G<input type=radio name="cbrain_task_params_p_ra_xxxxM" id="cbrain_task_params_p_ra_xxxxM" value="2048M">  
+		128MB<%= form.params_radio_button :p_ra_xxxxM , "128M" %>
+		256MB<%= form.params_radio_button :p_ra_xxxxM , "256M" %>  
+		512MB<%= form.params_radio_button :p_ra_xxxxM , "512M" %>  
+		1G<%= form.params_radio_button :p_ra_xxxxM , "1024M" %>   
+		1.5G<%= form.params_radio_button :p_ra_xxxxM , "1536M" %>  
+		2G<%= form.params_radio_button :p_ra_xxxxM , "2048M" %>  
 		
 	     
 		<br><br><b><font color="#003366">Select INPUT FILES:</font></b><br>
-		<% if p_ra_num_matfiles > 0 %>
+		
+		
 			<% num_files = params[:interface_userfile_ids].size %>
 			<% i=0 %>	
+ 
 			<% params[:interface_userfile_ids].each do |id| %>
 				<% file = Userfile.find(id) %>
-				<% filename=h(Userfile.find(id).name) %>
-				<% if File.extname(filename)==".mat"  %>			
-					<input type="checkbox" value="<%= id %>" name="p_ra_RUN_FILES<%= i %>"  id="p_ra_RUN_FILES<%= i %>" 
-					onclick ="n_sa_update_groupfiles_selection('<%= p_ra_num_matfiles %>', 'p_ra_RUN_FILES', 'cbrain_task_params_p_ra_DATA_FILES',' ')"  >
+				<% filename=h(Userfile.find(id).name) %> 
+				
+					<input type="checkbox" value="<%= id %>" name="p_ra_RUN_FILES<%= i %>"  id="p_ra_RUN_FILES<%= i %>" >
 					<%= filename %> 
 					<BR>
-				<% end %>
+			
 				<% i=i+1 %>
 			<% end %>
-		<%else%>
-			No plsSetup Files are available.
-		<% end %>
-		<input type=hidden name="cbrain_task_params_p_ra_DATA_FILES" id="cbrain_task_params_p_ra_DATA_FILES" > 
-		<br>
-		<input type="button" name="reset_subform5" value="Reset Fields to Default" onClick="clearForms();">
+		
+		<%= form.params_hidden_field :p_ra_DATA_FILES %>
+		
+		<br><br>
+		<input type='button' value="Confirm PLS Run Analysis Info" name="p_ra_save_info" id="p_ra_save_info" 
+		onclick="
+		n_ra_update_groupfiles_selection(<%=i %>,'p_ra_RUN_FILES','cbrain_task_params_p_ra_DATA_FILES',this.form);"> 
+		
+		&nbsp;&nbsp;<input type="button" name="reset_subform4" value="Reset Fields to Default" onClick="clearForms();"> 
 	</div>
 </DIV>
 
