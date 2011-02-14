@@ -172,15 +172,29 @@ function nb_cs_generate_command(form, outfield)
 	BRAIN_MASK_FILE=form.cbrain_task_params_nb_cs_BRAIN_MASK_FILE.value;
 	
 	
+	BRAIN_MASK_FILE='';
+	rbtn_nb_cs_BRAIN_MASK=form.cbrain_task_params_nb_cs_BRAIN_MASK_FILE;
+	var cnt = -1;
+	for(var i=cnt.length-1; i>-1; i--)
+	{
+		if (rbtn_nb_cs_BRAIN_MASK[i].checked) 
+		{	cnt =i; i=-1;
+		} 
+	}
+	if(cnt>-1)  
+	{
+		BRAIN_MASK_FILE=form.cbrain_task_params_nb_cs_BRAIN_MASK_FILE.value;
+		nb_cs_cbrain_params_commandline = nb_cs_cbrain_params_commandline + "  -BRAIN_MASK_FILE_IDs  " + BRAIN_MASK_FILE;
+		
+	}			
+
+	
 	if(!ONSET_FILES==' ')
 	{
 		nb_cs_cbrain_params_commandline = nb_cs_cbrain_params_commandline + " -ONSET_FILES_IDs " + ONSET_FILES;	
 	}
 	
-	if(!BRAIN_MASK_FILE==' ')
-	{
-		nb_cs_cbrain_params_commandline = nb_cs_cbrain_params_commandline + " -BRAIN_MASK_FILE_IDs  " + BRAIN_MASK_FILE;	
-	}
+	
 	
 
 
@@ -273,6 +287,7 @@ function ne_cs_generate_command(form, outfield)
 	// cbrain params
 	var ANALYSIS_TYPE;
 	ANALYSIS_TYPE_field=form.cbrain_task_params_ne_cs_ANALYSIS_TYPE.value;
+	
 	if(ANALYSIS_TYPE='enpairs')
 	{
 		ANALYSIS_TYPE="Event Related NPairs_Analysis : npairs_createSessionProfile  ";
@@ -287,21 +302,37 @@ function ne_cs_generate_command(form, outfield)
 	}
 	
 	var ne_cs_cbrain_params_commandline = ANALYSIS_TYPE;
+	
 	DATA_FILES=form.cbrain_task_params_ne_cs_DATA_FILES.value;
 	ne_cs_cbrain_params_commandline = "  -DATA_FILES_IDs  " + DATA_FILES
-	ONSET_FILES=form.cbrain_task_params_ne_cs_ONSET_FILES.value;
-	BRAIN_MASK_FILE=form.cbrain_task_params_ne_cs_BRAIN_MASK_FILE.value;
 	
+	ONSET_FILES=form.cbrain_task_params_ne_cs_ONSET_FILES.value;
+	
+	
+	
+	BRAIN_MASK_FILE='';
+	rbtn_ne_cs_BRAIN_MASK=form.cbrain_task_params_ne_cs_BRAIN_MASK_FILE;
+	var cnt = -1;
+	for(var i=cnt.length-1; i>-1; i--)
+	{
+		if (rbtn_ne_cs_BRAIN_MASK[i].checked) 
+		{	cnt =i; i=-1;
+		} 
+	}
+	if(cnt>-1)  
+	{
+		BRAIN_MASK_FILE=form.cbrain_task_params_ne_cs_BRAIN_MASK_FILE.value;
+		ne_cs_cbrain_params_commandline = ne_cs_cbrain_params_commandline + "  -BRAIN_MASK_FILE_IDs  " + BRAIN_MASK_FILE;
+		
+	}			
+
 	
 	if(!ONSET_FILES==' ')
 	{
 		ne_cs_cbrain_params_commandline = ne_cs_cbrain_params_commandline + "  -ONSET_FILES_IDs " + ONSET_FILES;	
 	}
 	
-	if(!BRAIN_MASK_FILE==' ')
-	{
-		ne_cs_cbrain_params_commandline = ne_cs_cbrain_params_commandline + "  -BRAIN_MASK_FILE_IDs  " + BRAIN_MASK_FILE;	
-	}
+
 	
 	
 	
@@ -372,11 +403,15 @@ function n_sa_generate_command(form, outfield)
 	//*****************
 	//****************
 	//**** DESIGN
+		n_sa_block='true';
 		btn_block_sa=form.n_sa_BLOCK;
 		var cnt = -1;
 		for(var i=btn_block_sa.length-1; i>-1; i--)
 		{if (btn_block_sa[i].checked) {cnt =i; i=-1;} }
-		if(cnt>-1)  n_sa_commandline=n_sa_commandline + ' -BLOCK ' +  btn_block_sa[cnt].value;	
+		if(cnt>-1)  
+		{n_sa_commandline=n_sa_commandline + ' -BLOCK ' +  btn_block_sa[cnt].value;
+			n_sa_block=btn_block_sa[cnt].value;
+		}			
 	
 	
 	//*****************
@@ -493,7 +528,8 @@ function n_sa_generate_command(form, outfield)
 		SETUP_FILE_PREFIX = form.n_sa_SETUP_FILE_PREFIX.value;
 		if(!SETUP_FILE_PREFIX =='')
 		{	n_sa_commandline=n_sa_commandline + ' -SETUP_FILE_PREFIX  ' + SETUP_FILE_PREFIX;
-			if(btn_block_sa[cnt].value=='false')
+			alert(n_sa_block);
+			if(n_sa_block=='true')
 				{n_sa_file_basename = SETUP_FILE_PREFIX + '_NPAIRSAnalysisSetup.mat';}
 			else
 				{n_sa_file_basename = SETUP_FILE_PREFIX + '_NPAIRSAnalysisSetupER.mat';}
@@ -1468,41 +1504,40 @@ function remove_table(tableID,  outfield_name1, outfield_name2,div_enable)
 
 
 //######################
-function n_sa_update_groupfiles_selection(col_size, field_col, out_field, separator) 
-{
-
-	var val_out_field = '';
-	
-	var gn,   elem; 
-	
-	for(m=0; m<col_size; m++)
-	{ 
-	 gn= field_col + m;
-	 elem = document.getElementById(gn);
-		
-	  if(elem.checked == true)
-	  {
-		val_out_field =  val_out_field  + elem.value + separator ;
-	 
-	  }
-
-	}
-
-
-	document.getElementById(out_field).value = val_out_field.toString();
-	
+function n_ra_update_groupfiles_selection(field_col_length, field_col, field_out, formname) 
+{	
+	no_of_analysis=0;
+	field_col_value='';	
+	for (j=0; j<field_col_length ; j++)
+		{
+			checkboxname=field_col + j;
+			if(document.getElementById(checkboxname).checked==true)
+			{
+				field_col_value=field_col_value + " " + document.getElementById(checkboxname).value;
+				no_of_analysis=no_of_analysis+1;
+			}
+		}
+	document.getElementById(field_out).value = field_col_value.toString();
+		if(no_of_analysis > 1)
+		{
+			alert("There is " + no_of_analysis + " analysis set to run");
+		}
+		else
+		{
+			alert("There are " + no_of_analysis + " analysis set to run");
+		}
 }
 //######################
 function n_sa_update_rankgroupfiles_selection(col_size, rankfield_col, field_col, out_field, separator) 
 {
 
-	var val_out_field = '';
+	document.getElementById(out_field).value='';
 	
 	var gn,   elem; 
 	rank_array = new Array();
 	field_array = new Array();
 	sorted_field_array = new Array();
-	
+		q=0;
 	for(m=0; m<col_size; m++)
 	{ 
 
@@ -1511,15 +1546,15 @@ function n_sa_update_rankgroupfiles_selection(col_size, rankfield_col, field_col
 		rankelem = document.getElementById(rankgn);
 		elem = document.getElementById(gn);
 		
-	
-		if(rankelem.value > 0 )
+
+		if(rankelem.value )
 		{
-			rank_array[m] = rankelem.value ;
-			field_array[m] = elem.value;
-			
+			rank_array[q] = rankelem.value ;
+			field_array[q] = elem.value;
+			q++;
 			
 		}
-
+		
 	}
 	
 	// sort the field array based on the rank array
@@ -1531,6 +1566,7 @@ function n_sa_update_rankgroupfiles_selection(col_size, rankfield_col, field_col
 
 
 	document.getElementById(out_field).value = sorted_field_array.join(",");	
+	return;
 }
 
 //**********************************
