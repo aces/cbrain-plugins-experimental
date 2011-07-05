@@ -12,7 +12,7 @@
 #A subclass of PortalTask to launch minc2jiv.
 class CbrainTask::Minc2jiv < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   def self.properties #:nodoc:
     { :no_presets => true, :use_parallelizer => true }

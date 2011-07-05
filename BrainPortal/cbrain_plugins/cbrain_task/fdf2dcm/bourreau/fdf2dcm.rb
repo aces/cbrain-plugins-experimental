@@ -12,7 +12,7 @@
 # A subclass of CbrainTask::ClusterTask to run Fdf2dcm.
 class CbrainTask::Fdf2dcm < ClusterTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   def setup #:nodoc:
     params       = self.params

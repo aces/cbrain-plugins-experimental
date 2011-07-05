@@ -12,7 +12,7 @@
 #A subclass of PortalTask to launch mincaverage.
 class CbrainTask::Mincaverage < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   def before_form #:nodoc:
     params   = self.params

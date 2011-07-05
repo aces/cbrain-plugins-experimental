@@ -13,7 +13,7 @@
 #A subclass of ClusterTask to run mincmath.
 class CbrainTask::Mincmath < ClusterTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   include RestartableTask # This task is naturally restartable
   include RecoverableTask # This task is naturally recoverable

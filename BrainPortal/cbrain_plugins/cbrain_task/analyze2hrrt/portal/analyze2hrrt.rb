@@ -12,7 +12,7 @@
 #A subclass of PortalTask to launch analyze2hrrt.
 class CbrainTask::Analyze2hrrt < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   def self.default_launch_args #:nodoc:
     {
