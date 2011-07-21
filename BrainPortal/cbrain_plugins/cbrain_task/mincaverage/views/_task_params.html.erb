@@ -2,8 +2,7 @@
          <strong>Input files:</strong>
          <ol>
          <% params[:interface_userfile_ids].each do |fileid| %>
-         <% file = Userfile.find(fileid) %>
-         <li><strong><%= file.name %></strong> - weight: <%= text_field_tag "weights[#{file.id}]".to_la, params[:weights][file.id.to_s] %></li><br>
+         <li><strong><%= link_to_userfile_if_accessible(fileid) %></strong> - weight: <%= text_field_tag "weights[#{fileid}]".to_la, params[:weights][fileid.to_s] %></li><br>
          <% end %>
          </ol>
          <span title="Normalize volumes to their global average before averaging them (based on the mean of voxels with value greater than 2 percent of full range above the minimum).">
