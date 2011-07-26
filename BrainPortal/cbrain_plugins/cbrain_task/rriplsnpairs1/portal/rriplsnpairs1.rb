@@ -11,7 +11,7 @@
 # A subclass of CbrainTask to launch Rriplsnpairs1.
 class CbrainTask::Rriplsnpairs1 < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   def self.default_launch_args #:nodoc:
     {

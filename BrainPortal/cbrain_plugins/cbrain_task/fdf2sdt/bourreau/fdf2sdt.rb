@@ -13,7 +13,7 @@
 # This tool will convert a Fdf FileCollection to one sdt file and spr file
 class CbrainTask::Fdf2sdt < ClusterTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   # Todo implement restartable and recoverable
   # include RestartableTask # This task is naturally restartable

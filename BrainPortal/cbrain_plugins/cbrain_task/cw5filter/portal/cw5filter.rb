@@ -14,7 +14,7 @@
 #A subclass of PortalTask to launch cw5filter.
 class CbrainTask::Cw5filter < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   def before_form #:nodoc:
 

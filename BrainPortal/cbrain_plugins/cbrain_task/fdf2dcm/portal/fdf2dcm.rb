@@ -12,7 +12,7 @@
 # A subclass of CbrainTask to launch Fdf2dcm.
 class CbrainTask::Fdf2dcm < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   def self.porperties #:nodoc:
     { :no_presets => true }
