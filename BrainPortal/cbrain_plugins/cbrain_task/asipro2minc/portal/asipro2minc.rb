@@ -12,7 +12,7 @@
 #A subclass of PortalTask to launch asipro2minc.
 class CbrainTask::Asipro2minc < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   def self.properties #:nodoc:
     { :no_presets => true }

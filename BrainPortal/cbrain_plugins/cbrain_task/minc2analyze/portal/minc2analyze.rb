@@ -12,7 +12,7 @@
 #A subclass of PortalTask to launch minc2analyze.
 class CbrainTask::Minc2analyze < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
   
   def self.default_launch_args #:nodoc:
     {

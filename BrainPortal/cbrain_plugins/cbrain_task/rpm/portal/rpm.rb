@@ -12,7 +12,7 @@
 #A subclass of PortalTask to launch rpm.
 class CbrainTask::Rpm < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   # Advanced features
   def self.properties #:nodoc:

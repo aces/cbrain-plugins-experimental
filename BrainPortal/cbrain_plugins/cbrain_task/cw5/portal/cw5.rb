@@ -11,7 +11,7 @@
 #A subclass of PortalTask to launch cw5.
 class CbrainTask::Cw5 < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   def self.properties #:nodoc:
     { :no_presets => true }
