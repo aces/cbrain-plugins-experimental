@@ -26,7 +26,7 @@ class CbrainTask::Analyze2hrrt < ClusterTask
       collection = Userfile.find(collection_id)      # RecordNotFound will be raised if nothing found?
       collection.sync_to_cache
 
-      params[:data_provider_id] = collection.data_provider_id if params[:data_provider_id].blank?
+      self.results_data_provider_id ||= collection.data_provider_id
 
       safe_symlink(collection.cache_full_path.to_s, "input")
   
@@ -85,7 +85,7 @@ class CbrainTask::Analyze2hrrt < ClusterTask
 
       file_collection = safe_userfile_find_or_new(FileCollection,
         :name             => params[:output_collection_name],
-        :data_provider_id => params[:data_provider_id],
+        :data_provider_id => self.results_data_provider_id,
         :task             => "AnalyzeToHRRT"
       )
       file_collection.cache_copy_from_local_file("output")

@@ -31,7 +31,7 @@ class CbrainTask::Minc2jiv < ClusterTask
     unless mincfile.name =~ /\.mnc(\.gz|\.Z)?$/i
       raise "Error: unknown extension for file '#{mincfile.name}' (expected .mnc, .mnc.gz or .mnc.Z)"
     end
-    params[:data_provider_id] = mincfile.data_provider_id if params[:data_provider_id].blank?
+    self.results_data_provider_id ||= mincfile.data_provider_id
     mincfile.sync_to_cache
     cachename    = mincfile.cache_full_path.to_s
     if cachename =~ /\.mnc$/i
@@ -73,7 +73,7 @@ class CbrainTask::Minc2jiv < ClusterTask
 
     jiv_file = safe_userfile_find_or_new(JivFile,
       :name             => orig_plainbasename + ".jiv",
-      :data_provider_id => params[:data_provider_id],
+      :data_provider_id => self.results_data_provider_id,
       :task             => "Minc2jiv"
     )
 

@@ -32,7 +32,7 @@ class CbrainTask::Cw5filter < ClusterTask
     input_file.sync_to_cache
     cachename    = input_file.cache_full_path.to_s
 
-    params[:data_provider_id] = input_file.data_provider_id if params[:data_provider_id].blank?
+    self.results_data_provider_id ||= input_file.data_provider_id
     
     safe_symlink(cachename, input_file.name)
     
@@ -95,7 +95,7 @@ class CbrainTask::Cw5filter < ClusterTask
 
     outfile = safe_userfile_find_or_new(SingleFile,
       :name             => out_name,
-      :data_provider_id => params[:data_provider_id],
+      :data_provider_id => self.results_data_provider_id,
       :task             => 'CW5filter'
     )
     outfile.cache_copy_from_local_file(out_name)

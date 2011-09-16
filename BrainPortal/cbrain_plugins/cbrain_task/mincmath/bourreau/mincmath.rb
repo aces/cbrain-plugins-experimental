@@ -30,7 +30,8 @@ class CbrainTask::Mincmath < ClusterTask
       mincfile.sync_to_cache
       cachename    = mincfile.cache_full_path.to_s
       safe_symlink(cachename, mincfile.name)
-      params[:data_provider_id] = mincfile.data_provider_id if params[:data_provider_id].blank? # first mincfile decides destination?
+      # first mincfile decides destination?
+      self.results_data_provider_id ||= mincfile.data_provider_id
     end 
 
     params[:out_name] ||= "mincmath_#{Time.now.to_i}.mnc"
@@ -75,7 +76,7 @@ class CbrainTask::Mincmath < ClusterTask
 
     outfile = safe_userfile_find_or_new(MincFile,
       :name             => out_name,
-      :data_provider_id => params[:data_provider_id],
+      :data_provider_id => self.results_data_provider_id,
       :task             => "Mincmath"
     )
     outfile.cache_copy_from_local_file(out_name)

@@ -69,7 +69,7 @@ class CbrainTask::Minc2analyze < ClusterTask
 
       file_collection = safe_userfile_find_or_new(FileCollection,
         :name             => params[:output_collection_name],
-        :data_provider_id => params[:data_provider_id],
+        :data_provider_id => self.results_data_provider_id,
         :task             => "MincToAnalyze"
       )
       file_collection.cache_copy_from_local_file("output")

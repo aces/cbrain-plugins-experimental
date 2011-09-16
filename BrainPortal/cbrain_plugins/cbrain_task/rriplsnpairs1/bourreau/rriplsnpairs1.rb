@@ -27,7 +27,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 		file_id = files[0]
 		file = Userfile.find(file_id)   
     
-		params[:data_provider_id] = file.data_provider_id if params[:data_provider_id].blank?
+                self.results_data_provider_id ||= file.data_provider_id
 		true
   
 	end
@@ -546,7 +546,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 		file_id = files[0]
 		file  = Userfile.find(file_id)
 		user_id     = self.user_id 
-		data_provider_id = params[:data_provider_id]  
+		data_provider_id = self.results_data_provider_id
 		rootDir=Dir.getwd
 	
 		if !params[:n_ra_DATA_FILES].blank? || !params[:p_ra_DATA_FILES].blank?

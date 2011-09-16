@@ -37,7 +37,7 @@ class CbrainTask::Cw5 < ClusterTask
     cachename = optic_col.cache_full_path.to_s
     safe_symlink(cachename,"optic_col")
 
-    params[:data_provider_id] = optic_col.data_provider_id if params[:data_provider_id].blank?
+    self.results_data_provider_id ||= optic_col.data_provider_id
 
     config_colid = params[:configuration_col_id]  # the ID of a FileCollection
     config_col   = Userfile.find(config_colid)
@@ -129,7 +129,7 @@ class CbrainTask::Cw5 < ClusterTask
 
     opticresult = safe_userfile_find_or_new(SingleFile,
       :name             => optic_tarresult,
-      :data_provider_id => params[:data_provider_id],
+      :data_provider_id => self.results_data_provider_id,
       :task             => 'CW5'
     )
     opticresult.cache_copy_from_local_file(optic_tarresult)

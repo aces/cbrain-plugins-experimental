@@ -27,7 +27,7 @@ class CbrainTask::Asipro2minc < ClusterTask
         return false
       end
 
-      params[:data_provider_id] = collection.data_provider_id if params[:data_provider_id].blank?
+      self.results_data_provider_id ||= collection.data_provider_id
 
       collection.sync_to_cache
       safe_symlink(collection.cache_full_path.to_s, "input")
@@ -72,7 +72,7 @@ class CbrainTask::Asipro2minc < ClusterTask
 
       minc_collection = safe_userfile_find_or_new(FileCollection,
           :name             => "#{asipro_collection.name}_#{Time.now.to_i}_MINC",
-          :data_provider_id => self.params[:data_provider_id],
+          :data_provider_id => self.results_data_provider_id,
           :task             => "AsiproToMinc"
         )
       minc_collection.cache_copy_from_local_file("output")

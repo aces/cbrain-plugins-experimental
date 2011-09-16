@@ -35,7 +35,7 @@ class CbrainTask::Fdf2sdt < ClusterTask
       return false
     end
 
-    params[:data_provider_id] = fdf_col.data_provider_id if params[:data_provider_id].blank?
+    self.results_data_provider_id ||= fdf_col.data_provider_id
 
     fdf_col.sync_to_cache
     fdfcache = fdf_col.cache_full_path.to_s
@@ -79,7 +79,7 @@ class CbrainTask::Fdf2sdt < ClusterTask
         
         sdtfile  = safe_userfile_find_or_new(SingleFile,
           :name             => basename,
-          :data_provider_id => params[:data_provider_id],
+          :data_provider_id => self.results_data_provider_id,
           :task             => "Fdf2sdt"
         )
 

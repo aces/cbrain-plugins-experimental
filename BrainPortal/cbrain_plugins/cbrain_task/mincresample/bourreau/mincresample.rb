@@ -29,7 +29,7 @@ class CbrainTask::Mincresample < ClusterTask
     mincfile.sync_to_cache
     safe_symlink(mincfile.cache_full_path.to_s, mincfile.name)
 
-    params[:data_provider_id] = mincfile.data_provider_id if params[:data_provider_id].blank?
+    self.results_data_provider_id ||= mincfile.data_provider_id
 
     unless (params[:transformation_id].blank?)
       process_input_files(params[:transformation_id])
@@ -105,7 +105,7 @@ class CbrainTask::Mincresample < ClusterTask
 
     outfile = safe_userfile_find_or_new(SingleFile,
       :name             => out_name,
-      :data_provider_id => params[:data_provider_id],
+      :data_provider_id => self.results_data_provider_id,
       :task             => "Mincresample"
     )
     outfile.cache_copy_from_local_file(out_name)
