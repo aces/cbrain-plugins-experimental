@@ -38,7 +38,7 @@ class CbrainTask::Rpm < ClusterTask
          safe_mkdir("output", 0700)
       end
 
-      params[:data_provider_id] = cpt_ref_file.data_provider_id if params[:data_provider_id].blank?
+      self.results_data_provider_id ||= cpt_ref_file.data_provider_id
 
       true
    end
@@ -85,8 +85,6 @@ class CbrainTask::Rpm < ClusterTask
      task_type = self.params[:rpm_task_type]
      return true if task_type != 'combiner'
 
-     data_provider_id = self.params[:data_provider_id]
-
      cpt_ref_file_id   = self.params[:cpt_ref_file_id]
      img_collection_id = self.params[:img_collection_id]
      cpt_ref_file    = Userfile.find(cpt_ref_file_id)
@@ -102,7 +100,7 @@ class CbrainTask::Rpm < ClusterTask
 
      results_collection = safe_userfile_find_or_new(FileCollection,
         :name             => self.params[:output_filename],
-        :data_provider_id => self.params[:data_provider_id],
+        :data_provider_id => self.results_data_provider_id,
         :task             => "RPM"
      )
 
