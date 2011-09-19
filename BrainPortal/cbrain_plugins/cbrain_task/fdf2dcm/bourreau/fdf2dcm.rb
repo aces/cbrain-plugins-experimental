@@ -71,8 +71,7 @@ class CbrainTask::Fdf2dcm < ClusterTask
         
         dcmfile  = safe_userfile_find_or_new(DicomFile,
           :name             => basename,
-          :data_provider_id => self.results_data_provider_id,
-          :task             => "Fdf2dcm"
+          :data_provider_id => self.results_data_provider_id
         )
 
         dcmfile.cache_copy_from_local_file(file)                

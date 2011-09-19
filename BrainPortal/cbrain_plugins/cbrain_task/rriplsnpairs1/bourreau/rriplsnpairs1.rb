@@ -554,8 +554,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 			:name             => file_basename,
 			:user_id          => user_id,
 			:group_id         => group_id,
-			:data_provider_id => data_provider_id,
-			:task             => "Rriplsnpairs1"
+			:data_provider_id => data_provider_id
 			)
 			unless plsnpairsresult.save
 				cb_error "Could not save back collection file '#{plsnpairsresult.name}'."
@@ -576,8 +575,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 				:name             => file_basename,
 				:user_id          => user_id,
 				:group_id         => file.group_id,
-				:data_provider_id => data_provider_id,
-				:task             => "Rriplsnpairs1"
+				:data_provider_id => data_provider_id
 			)
 			
 			if npairspls_result.save
@@ -600,8 +598,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 				:name             => datamat_basename,
 				:user_id          => user_id,
 				:group_id         => file.group_id,
-				:data_provider_id => data_provider_id,
-				:task             => "Rriplsnpairs1"
+				:data_provider_id => data_provider_id
 			)
 			self.addlog("line 523 datamat_basename= #{datamat_basename}")      		
 			if npairspls_result1.save

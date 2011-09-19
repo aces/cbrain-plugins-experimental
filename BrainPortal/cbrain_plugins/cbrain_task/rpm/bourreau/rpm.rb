@@ -100,8 +100,7 @@ class CbrainTask::Rpm < ClusterTask
 
      results_collection = safe_userfile_find_or_new(FileCollection,
         :name             => self.params[:output_filename],
-        :data_provider_id => self.results_data_provider_id,
-        :task             => "RPM"
+        :data_provider_id => self.results_data_provider_id
      )
 
      unless results_collection.save

@@ -76,8 +76,7 @@ class CbrainTask::Mincmath < ClusterTask
 
     outfile = safe_userfile_find_or_new(MincFile,
       :name             => out_name,
-      :data_provider_id => self.results_data_provider_id,
-      :task             => "Mincmath"
+      :data_provider_id => self.results_data_provider_id
     )
     outfile.cache_copy_from_local_file(out_name)
     if outfile.save
