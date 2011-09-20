@@ -105,8 +105,7 @@ class CbrainTask::Mincresample < ClusterTask
 
     outfile = safe_userfile_find_or_new(SingleFile,
       :name             => out_name,
-      :data_provider_id => self.results_data_provider_id,
-      :task             => "Mincresample"
+      :data_provider_id => self.results_data_provider_id
     )
     outfile.cache_copy_from_local_file(out_name)
 

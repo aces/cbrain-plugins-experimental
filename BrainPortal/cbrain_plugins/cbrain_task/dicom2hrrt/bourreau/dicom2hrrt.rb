@@ -53,8 +53,7 @@ class CbrainTask::Dicom2hrrt < ClusterTask
 
       hrrt_collection = safe_userfile_find_or_new(FileCollection,
           :name             => "#{dicom_collection.name}_#{Time.now.to_i}_HRRT",
-          :data_provider_id => self.results_data_provider_id,
-          :task             => "DicomToHRRT"
+          :data_provider_id => self.results_data_provider_id
       )
       hrrt_collection.cache_copy_from_local_file("output")
       hrrt_collection.save!

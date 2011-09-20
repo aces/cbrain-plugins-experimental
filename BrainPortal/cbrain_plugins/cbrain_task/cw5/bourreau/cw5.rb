@@ -129,8 +129,7 @@ class CbrainTask::Cw5 < ClusterTask
 
     opticresult = safe_userfile_find_or_new(SingleFile,
       :name             => optic_tarresult,
-      :data_provider_id => self.results_data_provider_id,
-      :task             => 'CW5'
+      :data_provider_id => self.results_data_provider_id
     )
     opticresult.cache_copy_from_local_file(optic_tarresult)
 

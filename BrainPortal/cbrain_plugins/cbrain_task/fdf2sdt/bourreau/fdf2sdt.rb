@@ -79,8 +79,7 @@ class CbrainTask::Fdf2sdt < ClusterTask
         
         sdtfile  = safe_userfile_find_or_new(SingleFile,
           :name             => basename,
-          :data_provider_id => self.results_data_provider_id,
-          :task             => "Fdf2sdt"
+          :data_provider_id => self.results_data_provider_id
         )
 
         sdtfile.cache_copy_from_local_file(file)                

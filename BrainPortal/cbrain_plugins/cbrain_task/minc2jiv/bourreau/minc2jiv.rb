@@ -73,8 +73,7 @@ class CbrainTask::Minc2jiv < ClusterTask
 
     jiv_file = safe_userfile_find_or_new(JivFile,
       :name             => orig_plainbasename + ".jiv",
-      :data_provider_id => self.results_data_provider_id,
-      :task             => "Minc2jiv"
+      :data_provider_id => self.results_data_provider_id
     )
 
     jiv_file.cache_copy_from_local_file("output.jiv")

@@ -72,8 +72,7 @@ class CbrainTask::Mincaverage < ClusterTask
 
     outfile = safe_userfile_find_or_new(MincFile,
       :name             => out_name,
-      :data_provider_id => self.results_data_provider_id,
-      :task             => "Mincaverage"
+      :data_provider_id => self.results_data_provider_id
     )
     outfile.cache_copy_from_local_file(out_name)
     outfile_success = outfile.save
@@ -90,8 +89,7 @@ class CbrainTask::Mincaverage < ClusterTask
     if params[:sdfile]
       sdfile = safe_userfile_find_or_new(SingleFile,
         :name             => "sd_#{out_name}",
-        :data_provider_id => self.results_data_provider_id,
-        :task             => "Mincaverage"
+        :data_provider_id => self.results_data_provider_id
       )
       sdfile.cache_copy_from_local_file("sd_#{out_name}")
       sdfile_success = sdfile.save

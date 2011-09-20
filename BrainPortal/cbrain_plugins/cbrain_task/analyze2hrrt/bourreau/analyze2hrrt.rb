@@ -85,8 +85,7 @@ class CbrainTask::Analyze2hrrt < ClusterTask
 
       file_collection = safe_userfile_find_or_new(FileCollection,
         :name             => params[:output_collection_name],
-        :data_provider_id => self.results_data_provider_id,
-        :task             => "AnalyzeToHRRT"
+        :data_provider_id => self.results_data_provider_id
       )
       file_collection.cache_copy_from_local_file("output")
       file_collection.save!
