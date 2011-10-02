@@ -14,7 +14,10 @@ class CbrainTask::Cw5 < PortalTask
   Revision_info=CbrainFileRevision[__FILE__]
 
   def self.properties #:nodoc:
-    { :no_presets => true }
+    {
+      :no_presets       => true,
+      :cannot_be_edited => true
+    }
   end
 
   def before_form #:nodoc:
