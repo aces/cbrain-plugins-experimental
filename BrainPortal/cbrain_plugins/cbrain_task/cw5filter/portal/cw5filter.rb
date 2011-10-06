@@ -16,6 +16,10 @@ class CbrainTask::Cw5filter < PortalTask
 
   Revision_info=CbrainFileRevision[__FILE__]
 
+  def self.properties
+    { :cannot_be_edited => true }
+  end
+
   def before_form #:nodoc:
 
     unless filters = Userfile.find_all_accessible_by_user(user, :conditions =>  ["(userfiles.name LIKE ?)", "%.flt"])
