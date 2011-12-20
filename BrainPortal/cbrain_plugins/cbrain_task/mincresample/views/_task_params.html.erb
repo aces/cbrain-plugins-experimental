@@ -28,7 +28,7 @@ Note: The files specified for the -like operation and any transformation file wi
         <tr title="Specify a model file that gives the output world to voxel transformation and number of elements (ie. transform this file so that it looks like that one)">
           <td>Select the file to be used for the "like" option:</td>
           <td>
-            <%= select_tag (:like_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:like_id] )) %>
+            <%= select_tag(:like_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:like_id] )) %>
           </td>
         </tr>
       </table>
