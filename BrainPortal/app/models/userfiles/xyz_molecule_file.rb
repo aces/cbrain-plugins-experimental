@@ -30,7 +30,7 @@ class XyzMoleculeFile < MoleculeFile
     "XYZ Molecule"
   end
 
-  def self.pretty_type
+  def self.pretty_type #:nodoc:
     "XYZ Molecule"
   end
   
