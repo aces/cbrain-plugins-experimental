@@ -44,11 +44,11 @@ class CbrainTask::Minc2jiv < ClusterTask
     end
     self.results_data_provider_id ||= mincfile.data_provider_id
     mincfile.sync_to_cache
-    cachename    = mincfile.cache_full_path.to_s
+    cachename = mincfile.cache_full_path.to_s
     if cachename =~ /\.mnc$/i
       safe_symlink(cachename,"in.mnc")
     else
-      system("gunzip -c <'#{cachename}' >in.mnc")
+      system("gunzip -c <#{cachename.bash_escape} >in.mnc")
     end
     true
   end
