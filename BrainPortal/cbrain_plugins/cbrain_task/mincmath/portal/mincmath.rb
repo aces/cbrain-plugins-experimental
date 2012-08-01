@@ -20,7 +20,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
-#A subclass of PortalTask to launch mincmath.
+# A subclass of PortalTask to launch mincmath.
 class CbrainTask::Mincmath < PortalTask
 
   Revision_info=CbrainFileRevision[__FILE__]

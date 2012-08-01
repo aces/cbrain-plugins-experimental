@@ -20,7 +20,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
-#A subclass of ClusterTask to run mincaverage.
+# A subclass of ClusterTask to run mincaverage.
 class CbrainTask::Mincaverage < ClusterTask
 
   Revision_info=CbrainFileRevision[__FILE__]

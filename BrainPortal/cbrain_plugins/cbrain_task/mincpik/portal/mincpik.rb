@@ -20,7 +20,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
-#A subclass of PortalTask to launch mincpik.
+# A subclass of PortalTask to launch mincpik.
 class CbrainTask::Mincpik < PortalTask
 
   Revision_info=CbrainFileRevision[__FILE__]

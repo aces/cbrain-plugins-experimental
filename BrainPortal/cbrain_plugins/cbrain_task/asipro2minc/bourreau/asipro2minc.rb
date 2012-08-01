@@ -23,9 +23,6 @@
 # Asipro2minc subclass for running asipro2minc
 #
 # Original author: Anton Zoubarev
-#
-#
-# A subclass of ClusterTask to run asipro2minc.
 class CbrainTask::Asipro2minc < ClusterTask
 
   Revision_info=CbrainFileRevision[__FILE__]

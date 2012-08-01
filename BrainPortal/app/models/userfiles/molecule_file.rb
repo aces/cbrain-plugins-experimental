@@ -20,6 +20,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
+# Abstract model for files containing molecule definitions.
 class MoleculeFile < SingleFile
 
   Revision_info=CbrainFileRevision[__FILE__]
