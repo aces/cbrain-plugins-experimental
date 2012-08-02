@@ -20,6 +20,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
+# Model for file containing molecule data in XYZ format.
 class XyzMoleculeFile < MoleculeFile
 
   Revision_info=CbrainFileRevision[__FILE__]

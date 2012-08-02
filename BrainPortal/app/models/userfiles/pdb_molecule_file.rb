@@ -20,6 +20,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
+# Model for molecule files in PDB format.
 class PdbMoleculeFile < MoleculeFile
 
   Revision_info=CbrainFileRevision[__FILE__]

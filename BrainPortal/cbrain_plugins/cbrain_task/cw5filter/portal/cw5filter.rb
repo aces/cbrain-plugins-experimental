@@ -27,7 +27,7 @@ class CbrainTask::Cw5filter < PortalTask
 
   Revision_info=CbrainFileRevision[__FILE__]
 
-  def self.properties
+  def self.properties #:nodoc:
     { :cannot_be_edited => true }
   end
 
