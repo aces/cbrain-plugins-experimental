@@ -25,7 +25,7 @@
 # Original author: Anton Zoubarev
 class CbrainTask::Minc2analyze < PortalTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
   
   def self.default_launch_args #:nodoc:
     {

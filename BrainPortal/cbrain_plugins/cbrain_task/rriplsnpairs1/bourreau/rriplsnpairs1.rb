@@ -26,7 +26,7 @@ class CbrainTask::Rriplsnpairs1 < ClusterTask
 	include RestartableTask # This task is naturally restartable
 	include RecoverableTask # This task is naturally recoverable
 
-	Revision_info=CbrainFileRevision[__FILE__]
+	Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
 	###########################
 	# See CbrainTask.txt

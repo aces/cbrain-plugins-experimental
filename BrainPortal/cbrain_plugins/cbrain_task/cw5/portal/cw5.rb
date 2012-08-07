@@ -26,7 +26,7 @@
 # Original author: mathieu desrosiers
 class CbrainTask::Cw5 < PortalTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def self.properties #:nodoc:
     {

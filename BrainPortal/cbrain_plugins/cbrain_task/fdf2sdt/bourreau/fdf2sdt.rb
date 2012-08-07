@@ -26,7 +26,7 @@
 # Original author:Ronghai Tu
 class CbrainTask::Fdf2sdt < ClusterTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   # Todo implement restartable and recoverable
   # include RestartableTask # This task is naturally restartable
