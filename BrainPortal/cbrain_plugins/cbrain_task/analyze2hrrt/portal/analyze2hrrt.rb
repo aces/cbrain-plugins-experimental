@@ -27,7 +27,7 @@
 # A subclass of PortalTask to launch analyze2hrrt.
 class CbrainTask::Analyze2hrrt < PortalTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def self.default_launch_args #:nodoc:
     {

@@ -25,7 +25,7 @@
 # Original author:Ronghai Tu
 class CbrainTask::Fdf2dcm < ClusterTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def setup #:nodoc:
     params       = self.params

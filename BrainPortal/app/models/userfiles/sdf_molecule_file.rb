@@ -23,7 +23,7 @@
 # Model for molecule files in SDF format.
 class SdfMoleculeFile < MoleculeFile
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   has_viewer :partial => "text_file",   :if  => :is_locally_synced?
   

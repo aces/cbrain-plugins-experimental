@@ -23,7 +23,7 @@
 # A subclass of PortalTask to launch rpm.
 class CbrainTask::Rpm < PortalTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   # Advanced features
   def self.properties #:nodoc:

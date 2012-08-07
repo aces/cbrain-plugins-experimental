@@ -25,7 +25,7 @@
 # Original author: Ronghai Tu
 class CbrainTask::Fdf2sdt < PortalTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def self.porperties #:nodoc:
     { :no_presets => true }

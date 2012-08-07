@@ -25,7 +25,7 @@
 # Original author: mathieu desrosiers
 class CbrainTask::Cw5filter < PortalTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def self.properties #:nodoc:
     { :cannot_be_edited => true }
