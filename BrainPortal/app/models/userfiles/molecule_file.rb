@@ -23,7 +23,7 @@
 # Abstract model for files containing molecule definitions.
 class MoleculeFile < SingleFile
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
   
   has_viewer :partial => "jmol_viewer", :if  => Proc.new { |u| u.class.has_jmol? && u.is_locally_synced? }
   

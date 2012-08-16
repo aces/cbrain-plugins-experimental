@@ -23,7 +23,7 @@
 # A subclass of PortalTask to launch mincmath.
 class CbrainTask::Mincmath < PortalTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def self.default_launch_args #:nodoc:
     {

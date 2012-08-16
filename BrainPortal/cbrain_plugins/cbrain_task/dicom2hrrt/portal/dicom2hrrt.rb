@@ -25,7 +25,7 @@
 # Original author: Anton Zoubarev 
 class CbrainTask::Dicom2hrrt < PortalTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def self.properties #:nodoc:
     { :no_presets => true }
