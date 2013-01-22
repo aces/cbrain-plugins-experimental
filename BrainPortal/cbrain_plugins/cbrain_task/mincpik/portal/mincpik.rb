@@ -49,7 +49,7 @@ class CbrainTask::Mincpik < PortalTask
           userfile = Userfile.find(file)
           if((userfile.name=~/(\.mnc)/))
             count = count +1
-            task = self.clone
+            task = self.dup # not .clone, as of Rails 3.1.10
             task.params[:mincfile_id]            = file
             task.params[:interface_userfile_ids] = [ file ]
             task.params[:out_name]               = "mincpik_#{count}_#{Time.now.to_i}.#{params[:image_format]}"
