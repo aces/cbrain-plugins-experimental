@@ -55,7 +55,7 @@ class CbrainTask::Rpm < PortalTask
     params = self.params
     number_of_subtasks = params[:number_of_subtasks].to_i 
     
-    rpm_combiner = self.clone #CbrainTask::Rpm.new
+    rpm_combiner = self.dup # not .clone, as of Rails 3.1.10 #CbrainTask::Rpm.new
     rpm_combiner.status='New'
     rpm_combiner.params = params.merge({
       :rpm_task_type      => 'combiner',
@@ -72,7 +72,7 @@ class CbrainTask::Rpm < PortalTask
 
     task_list = []
     number_of_subtasks.times do |i| 
-      rpm_subtask = self.clone #CbrainTask::Rpm.new
+      rpm_subtask = self.dup # not .clone, as of Rails 3.1.10 #CbrainTask::Rpm.new
       rpm_subtask.status = 'New'
       rpm_subtask.params = params.merge({
         :rpm_task_type     => 'subtask',

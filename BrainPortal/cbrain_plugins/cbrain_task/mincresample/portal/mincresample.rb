@@ -54,7 +54,7 @@ class CbrainTask::Mincresample < PortalTask
       userfile = Userfile.find(file)
       next if userfile.name !~ /\.mnc/ || userfile.name == likefile # ignore this one
       count = count +1
-      task = self.clone
+      task = self.dup # not .clone, as of Rails 3.1.10
       task.params[:mincfile_id]            = file
       task.params[:interface_userfile_ids] = [ file ]
       task.params[:out_name]               = "mincresample_#{count}_#{Time.now.to_i}.mnc"
