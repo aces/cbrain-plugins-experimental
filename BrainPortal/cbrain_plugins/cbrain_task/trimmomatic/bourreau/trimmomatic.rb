@@ -78,7 +78,7 @@ class CbrainTask::Trimmomatic < ClusterTask
         "  -phred33 -threads 3 \\",
         "  #{infile.cache_full_path.to_s.bash_escape} \\",
         "  out-#{self.id}/out-#{infile.id}.fastaq.gz \\",
-        "  ILLUMINAPCLIP:$ILLUMINACLIP_HARDCODED_PATH \\",
+        "  ILLUMINACLIP:$ILLUMINACLIP_HARDCODED_PATH \\",
         "  TRAILING:#{params[:trailing].to_s.bash_escape} MINLEN:#{params[:minlen].to_s.bash_escape}",
         ""
       ]
