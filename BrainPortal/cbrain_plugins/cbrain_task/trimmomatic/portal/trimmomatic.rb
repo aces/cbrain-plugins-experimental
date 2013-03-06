@@ -43,7 +43,7 @@ class CbrainTask::Trimmomatic < PortalTask
     [ :minlen, :trailing, :grouping ].each { |p| params[p] &&= params[p].to_i } # canonify
     params_errors.add(:minlen,   " is not a number between 5 and 100") unless (5..100).include? params[:minlen]
     params_errors.add(:trailing, " is not a number between 5 and 100") unless (5..100).include? params[:trailing]
-    params_errors.add(:grouping, " is not a positive number")          if self.new_record? && params[:grouping] < 1
+    params_errors.add(:grouping, " is not a positive number")          if self.new_record? && params[:grouping].present? && params[:grouping] < 1
     ""
   end
 
@@ -67,7 +67,7 @@ class CbrainTask::Trimmomatic < PortalTask
     grouping = params.delete(:grouping).presence || 1
     task_list = []
     while file_ids.present? do
-      subset_ids = file_ids.shift(grouping)
+      subset_ids = file_ids.shift(grouping.to_i)
       task = self.dup # not .clone, as of Rails 3.1.10
       task.params[:interface_userfile_ids] = subset_ids
 
