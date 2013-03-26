@@ -1,0 +1,83 @@
+
+<%-
+#
+# CBRAIN Project
+#
+# Copyright (C) 2008-2012
+# The Royal Institution for the Advancement of Learning
+# McGill University
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+#
+-%>
+
+List of Userfiles selected:<BR>
+<UL>
+  <% params[:interface_userfile_ids].each_with_index do |id,i| %>
+    <LI><%= link_to_userfile_if_accessible(id) %></LI>
+    <% if i == 4 && params[:interface_userfile_ids].size >= 7 %>
+      <LI>(<%= params[:interface_userfile_ids].size - 5 %> more files)</LI>
+      <% break %>
+    <% end %>
+  <% end %>
+</UL>
+
+<P>
+
+<fieldset>
+  <legend>Filtering parameters</legend>
+  Minimum length:  <%= form.params_text_field :minlen,   :size => 4 %><br>
+  Trailing length: <%= form.params_text_field :trailing, :size => 4 %><br>
+</fieldset>
+
+<% if @task.new_record? && params[:interface_userfile_ids].size > 1 %>
+
+<P>
+
+<fieldset>
+  <legend>Optional serial regrouping of files</legend>
+  Group
+  <%= form.params_select :grouping, [ "1", "2", "3", "4", "5", "10", "15", "20", "30", "40", "50", "100", [ "All", "9999" ] ] %>
+  files in each task about to be launched. The files in a task will be processed sequentially.<br>
+  The tasks themselves might get parallellized on the cluster, depending on how
+  the administrator configured the tool version, above.
+</fieldset>
+
+<% end %>
+
+<P>
+
+<%= output_renaming_fieldset(form, :output_renaming_pattern,
+      [
+        [ "{in-1}, {in-2}, {in-3} etc",
+          (<<-EXPLANATION).html_safe
+             These are string components are extracted from the original input
+             file names; the components are extracted from blocks of
+             consecutive letters and digits. For instance, if your FastaQ file
+             is named "ab23-2tesla=John_Wu.fastaq.gz", then the values
+             for these <em>{keywords}</em> would be:
+             <ul>
+               <li>{in-1} = "ab23"</li>
+               <li>{in-2} = "2tesla"</li>
+               <li>{in-3} = "John"</li>
+               <li>{in-4} = "Wu"</li>
+               <li>{in-5} = "fastaq"</li>
+               <li>{in-6} = "gz"</li>
+             </ul>
+          EXPLANATION
+        ],
+      ]
+    )
+%>
+

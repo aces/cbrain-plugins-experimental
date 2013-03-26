@@ -1,0 +1,53 @@
+
+<%-
+#
+# CBRAIN Project
+#
+# Copyright (C) 2008-2012
+# The Royal Institution for the Advancement of Learning
+# McGill University
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+#
+-%>
+
+<STRONG>Input:</STRONG>
+<P>
+<UL>
+<% params[:interface_userfile_ids].each_with_index do |id,i| %>
+  <LI>FastQ file: <%= link_to_userfile_if_accessible id %></LI>
+  <% if i == 4 && params[:interface_userfile_ids].size >= 7 %>
+    <LI>(<%= params[:interface_userfile_ids].size - 5 %> more files)</LI>
+    <% break %>
+  <% end %>
+<% end %>
+</UL>
+
+<p>
+Minimum length: <%= params[:minlen] %><br>
+Trailing length: <%= params[:trailing] %><br>
+Output renaming pattern: <%= params[:output_renaming_pattern].presence || "(None specified; program will decide)" %><br>
+<P>
+
+<STRONG>Outputs:</STRONG>
+<P>
+<UL>
+<% (params[:outfile_ids] || []).each do |id| %>
+  <LI><%= link_to_userfile_if_accessible id %></LI>
+<% end %>
+<% if params[:outfile_ids].blank? %>
+  <LI>(None yet)</LI>
+<% end %>
+</UL>
+
