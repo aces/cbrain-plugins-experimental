@@ -1,0 +1,86 @@
+
+<!--
+# CBRAIN Project
+#
+# Copyright (C) 2008-2012
+# The Royal Institution for the Advancement of Learning
+# McGill University
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+-->
+
+<h1>ANTS Registration Options</h1>
+<b><center>Not all options listed are provided on CBRAIN</center></b>
+<center>To request additional options, leave feedback.</center>
+<br>
+<br>
+
+<b>Dimensionality</b>
+<ul>
+  <li><b>Dimensionality:</b> This option forces the image to be treated as a specified-dimensional image.
+  If not specified, we try to infer the dimensionality from the input image.</li>
+</ul>
+
+<b>Initial moving transform</b>
+<ul>
+  <li><b>Initial transform:</b><br>
+    [fixedImage,movingImage,initializationFeature]<br>
+    Choose the fixed image the other one will be the moving image.<br>
+    These features include using the geometric center of the images (=0), the image intensities (=1), or the origin of the images (=2).
+  </li>
+</ul>
+
+<b>First and Second transformation</b>
+<ul>
+  <li><b>Metric:</b><br>
+    MI[fixedImage,movingImage,metricWeight,numberOfBins]<br>
+    Mattes[fixedImage,movingImage,metricWeight,numberOfBins]<br>
+    The "metricWeight" variable is used to modulate the per stage weighting of the metrics. The metrics can also employ a sampling strategy defined by a sampling percentage.
+  </li>
+  <li><b>Transform:</b><br>
+    Rigid[gradientStep]<br>
+    Affine[gradientStep]<br>
+    CompositeAffine[gradientStep]<br>
+    Similarity[gradientStep]<br>
+    Translation[gradientStep]<br>
+    SyN[gradientStep]<br>
+    The gradientStep or learningRate characterizes the gradient descent optimization and is scaled appropriately for each transform using the shift scales estimator.
+  </li>
+  <li><b>Convergence:</b><br>
+    [MxNxO]<br>
+    Convergence is determined from the number of iterations per level and is
+    determined by fitting a line to the normalized energy profile of the last N
+    iterations (where N is specified by the window size) and determining the slope
+    which is then compared with the convergence threshold.
+  </li>
+  <li><b>Smoothing sigmas:</b><br>
+    [MxNxO]<br>
+    Specify the sigma of gaussian smoothing at each level. Units are given in terms of voxels ('vox') or physical spacing ('mm'). Example usage is '4x2x1mm' and '4x2x1vox' where no units implies voxel spacing.
+  </li>
+  <li><b>Shrink factors:</b><br>
+    [MxNxO]<br>
+    Specify the shrink factor for the virtual domain (typically the fixed image) at each level.
+  </li>
+  <li><b>Estimate learning rate:</b><br>
+    Turn on the option that lets you estimate the learning rate step size only at the beginning of each level. *  useful as a second stage of fine-scale registration.
+  </li>
+</ul>
+
+<b>Output</b>
+<ul>
+  <li><b>Prefix:</b>Prefix used by ANTS registration</li>
+  <li><b>Output:</b>The ouput name into CBRAIN</li>
+</ul>
+
