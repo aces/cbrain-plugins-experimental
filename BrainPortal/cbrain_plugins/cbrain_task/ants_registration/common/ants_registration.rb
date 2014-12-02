@@ -80,15 +80,14 @@ class CbrainTask::AntsRegistration
 
 
     # Validation of 'Prefix' and 'Output'
-    errors[:prefix]      = "contains some unacceptable characters."      unless params[:prefix].blank?      || is_legal_output_name?(params[:output_name])
-    errors[:output_name] = "contains some unacceptable characters."      unless params[:output_name].blank? || is_legal_output_name?(params[:output_name])
+    errors[:prefix]      = "contains some unacceptable characters." unless params[:prefix].blank?      || is_legal_output_name?(params[:prefix])
+    errors[:output_name] = "contains some unacceptable characters." if params[:output_name].presence && !is_legal_output_name?(params[:output_name])
 
     errors
   end
 
-  def is_legal_output_name?(output_name) #:nodoc:
-    output_name ||= params[:output_name]
-    return Userfile.is_legal_filename?(output_name)
+  def is_legal_output_name?(name) #:nodoc:
+    return Userfile.is_legal_filename?(name)
   end
 
   def pretty_name #:nodoc:
@@ -137,7 +136,7 @@ class CbrainTask::AntsRegistration
       :use_estimate_rate2     => "Use estimate rate for second transform",
 
       :prefix                 => "Prefix name",
-      :output_name            => "Output directory name",
+      :output_name            => "Output name",
 
     }
   end

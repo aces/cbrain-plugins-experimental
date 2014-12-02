@@ -24,6 +24,7 @@
 class CbrainTask::AntsRegistration < PortalTask
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
+
   def self.default_launch_args #:nodoc:
     { :dimensionality         => "3",
 
@@ -40,7 +41,7 @@ class CbrainTask::AntsRegistration < PortalTask
       :use_estimate_rate2     => "1",
 
       :prefix                 => "antsRegistration",
-      :output_name            => "output",
+      :output_name            => "",
     }
   end
 
@@ -52,7 +53,7 @@ class CbrainTask::AntsRegistration < PortalTask
 
     file_ids.each do |id|
       u = Userfile.find(id)
-      cb_error "Error: '#{u.name}' does not seem to be a file."             unless u.is_a?(SingleFile)
+      cb_error "Error: '#{u.name}' does not seem to be a single file."             unless u.is_a?(SingleFile)
     end
 
     ""
@@ -67,14 +68,19 @@ class CbrainTask::AntsRegistration < PortalTask
 
     # Define ids of moving image
     file_ids                  = params[:interface_userfile_ids]
-    params[:moving_image_ids] = file_ids.select {|x| x != params[:fixed_image_id]}
+    params[:moving_image_ids] = file_ids.reject {|x| x == params[:fixed_image_id]}
 
     ""
   end
 
   def untouchable_params_attributes #:nodoc:
     {
-      :antsregistration_output_id => true
+      :fixed_image_name           => true,
+      :fixed_image_id             => true,
+      :moving_image_name          => true,
+      :moving_image_ids           => true,
+      :output_name_with_id        => true,
+      :antsregistration_output_id => true,
     }
   end
 
