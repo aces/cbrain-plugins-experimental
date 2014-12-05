@@ -17,31 +17,31 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-# Model for molecule files in SDF format.
-class SdfMoleculeFile < MoleculeFile
+# Model for file containing molecule data in XYZ format.
+class XyzMoleculeFile < MoleculeFile
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
-  has_viewer :partial => "text_file",   :if  => :is_locally_synced?
-  
+  has_viewer TextFile.find_viewer(:text_file)
+
   def format_name #:nodoc:
-    "SDF Molecule"
+    "XYZ Molecule"
   end
 
   def self.pretty_type #:nodoc:
-    "SDF Molecule"
+    "XYZ Molecule"
   end
-  
+
   def self.file_name_pattern #:nodoc:
-    /\.sdf$/i
+    /\.xyz$/i
   end
 
   def self.jmol_format_identifier #:nodoc:
-    "SDF"
+    "xyz"
   end
 
 end
- 
+

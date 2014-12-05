@@ -17,36 +17,29 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-# Abstract model for files containing molecule definitions.
-class MoleculeFile < SingleFile
+# Model for molecule files in PDB format.
+class PdbMoleculeFile < MoleculeFile
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
-  
-  has_viewer :partial => "jmol_viewer", :if  => Proc.new { |u| u.class.has_jmol? && u.is_locally_synced? }
-  
-  #has_content :method => :get_headers_to_json, :type => :text
-  #has_content :method => :get_raw_data,        :type => :text
-  
+
   def format_name #:nodoc:
-    "Molecule"
+    "PDB Molecule"
   end
-  
+
+  def self.pretty_type #:nodoc:
+    "PDB Molecule"
+  end
+
   def self.file_name_pattern #:nodoc:
-    /\.molecule$/i # dummy; the value in subclasses makes more sense.
+    /\.pdb$/i
   end
 
   def self.jmol_format_identifier #:nodoc:
-    ""
-  end
-
-  # Returns true only if the current RAILS environment
-  # can invoke the jmol tools
-  def self.has_jmol?()
-    File.exists?("#{Rails.root}/public/javascripts/jmol/JmolApplet.jar")
+    "PDB"
   end
 
 end
- 
+

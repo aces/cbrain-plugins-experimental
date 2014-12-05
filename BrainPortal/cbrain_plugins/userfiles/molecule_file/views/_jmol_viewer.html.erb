@@ -1,0 +1,86 @@
+
+<%-
+#
+# CBRAIN Project
+#
+# Copyright (C) 2008-2012
+# The Royal Institution for the Advancement of Learning
+# McGill University
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+-%>
+
+<%= javascript_include_tag "jmol/Jmol" %>
+<%= stylesheet_link_tag    "cbrain_plugins/userfiles/molecule_file" %>
+
+<%
+  format_identifier = @userfile.class.jmol_format_identifier
+  format_prefix     = format_identifier.blank? ? "" : "#{format_identifier}::"
+%>
+
+<form>
+
+  <div id="cbrain_jmol_viewer">
+  </div>
+
+  <br/>
+
+  <div id="jmol_controls">
+  <br/>
+    Note: More controls are available by menu-clicking the applet.
+  </div>
+
+  <script type="text/javascript">
+
+    function CbrainJmolAppletLoaded() {
+      var molecule_data;
+      jQuery.ajax({
+        type: 'GET',
+        url: '<%= content_userfile_path(@userfile) %>',
+        success: function(data) { jmolLoadInline(data, "Cbrain"); }
+      });
+    }
+
+    function CbrainResizeApplet(btn, args, target) {
+      jmolResizeApplet(args[1], "Cbrain");
+    }
+
+    jQuery(function() {
+      jmolInitialize("/javascripts/jmol");
+      jmolSetDocument(0);
+      jmolSetTarget("Cbrain");
+
+      var appcode = jmolApplet( [ 640, 400 ], "javascript CbrainJmolAppletLoaded();", "Cbrain" );
+      jQuery("#cbrain_jmol_viewer").html(appcode);
+
+      jQuery("#jmol_controls").prepend( jmolButton([ CbrainResizeApplet, [ 2048, 1600]], "2048 x 1600") );
+      jQuery("#jmol_controls").prepend( jmolButton([ CbrainResizeApplet, [ 1440,  960]], "1440 x 960") );
+      jQuery("#jmol_controls").prepend( jmolButton([ CbrainResizeApplet, [ 1024,  800]], "1024 x 800") );
+      jQuery("#jmol_controls").prepend( jmolButton([ CbrainResizeApplet, [ 800,   600]], "800 x 600") );
+      jQuery("#jmol_controls").prepend( jmolButton([ CbrainResizeApplet, [ 640,   400]], "640 x 400") );
+      jQuery("#jmol_controls").prepend( jmolButton([ CbrainResizeApplet, [ 320,   200]], "320 x 200") );
+
+      jQuery("#jmol_controls").prepend( "Resize viewer applet: " );
+    });
+  </script>
+
+</form>
+
+<br/>
+
+<cite>
+Jmol: an open-source Java viewer for chemical structures in 3D. <A HREF="http://www.jmol.org/">www.jmol.org</A>
+</cite>
+

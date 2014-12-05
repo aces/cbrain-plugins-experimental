@@ -17,31 +17,31 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-# Model for molecule files in PDB format.
-class PdbMoleculeFile < MoleculeFile
+# Model for molecule files in SDF format.
+class SdfMoleculeFile < MoleculeFile
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
-  has_viewer :partial => "text_file",   :if  => :is_locally_synced?
-  
+  has_viewer TextFile.find_viewer(:text_file)
+
   def format_name #:nodoc:
-    "PDB Molecule"
+    "SDF Molecule"
   end
 
   def self.pretty_type #:nodoc:
-    "PDB Molecule"
+    "SDF Molecule"
   end
-  
+
   def self.file_name_pattern #:nodoc:
-    /\.pdb$/i
+    /\.sdf$/i
   end
 
   def self.jmol_format_identifier #:nodoc:
-    "PDB"
+    "SDF"
   end
 
 end
- 
+
