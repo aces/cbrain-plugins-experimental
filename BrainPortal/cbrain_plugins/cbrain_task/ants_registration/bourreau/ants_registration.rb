@@ -27,7 +27,6 @@ class CbrainTask::AntsRegistration < ClusterTask
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
-
   include RestartableTask # This task is naturally restartable
   include RecoverableTask # This task is naturally recoverable
 
@@ -110,7 +109,7 @@ class CbrainTask::AntsRegistration < ClusterTask
 
     command_line = <<-COMMAND
 
-       antsRegistration \
+      antsRegistration \
           -d #{params[:dimensionality].bash_escape} \
           -r [#{fixed_image.bash_escape},#{moving_image.bash_escape},#{params[:initialization_feature].bash_escape}] \
           \
@@ -130,7 +129,7 @@ class CbrainTask::AntsRegistration < ClusterTask
           \
           -o [#{output.bash_escape}]
 
-COMMAND
+      COMMAND
 
     [ command_line ]
   end
