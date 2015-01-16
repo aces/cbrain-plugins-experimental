@@ -22,8 +22,12 @@
 #
 -%>
 
+<!-- This javascript library comes with Jmol (http://jmol.sourceforge.net/) which should be
+     installed on the main Rails server's tree as public/javascripts/jmol
+-->
 <%= javascript_include_tag "jmol/Jmol" %>
-<%= stylesheet_link_tag    "cbrain_plugins/userfiles/molecule_file" %>
+
+<%= stylesheet_link_tag MoleculeFile.public_path("stylesheets/molecule_file.css").to_s, :media => "all" %>
 
 <%
   format_identifier = @userfile.class.jmol_format_identifier
