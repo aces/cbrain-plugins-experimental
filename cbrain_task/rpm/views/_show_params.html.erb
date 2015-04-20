@@ -18,15 +18,14 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 -%>
 
 <STRONG>Inputs:</STRONG>
 <ul>
   <li>CPT reference file: <%= link_to_userfile_if_accessible params[:cpt_ref_file_id] %> </li>
-  <% collection = Userfile.find(params[:img_collection_id]) %>
-  <li>Image collection: <%= link_to_userfile_if_accessible collection %>
+  <li>Image collection: <%= link_to_userfile_if_accessible params[:img_collection_id] %>
 </ul>
 
 <% if params[:rpm_task_type] == 'subtask' %>

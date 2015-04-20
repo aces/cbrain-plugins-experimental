@@ -18,7 +18,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 -%>
 
@@ -45,13 +45,18 @@ Note: The files specified for the -like operation and any transformation file wi
         <tr title="Specify a file giving the world coordinate transformation  (default is the identity transformation).">
           <td>Enter the transformation file transform.xfm if you would like to make a transformation:</td>
           <td>
-            <%= select_tag(:transformation_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:transformation_id])) %>
+            <% file_pairs = Userfile.where(:id => params[:interface_userfile_ids]).order(:name).all.map { |f| [f.name,f.id.to_s] } %>
+            <%= select_tag( :transformation_id.to_la,
+                            options_for_select( [["",""]] + file_pairs, :selected => params[:transformation_id])
+                ) %>
           </td>
         </tr>
         <tr title="Specify a model file that gives the output world to voxel transformation and number of elements (ie. transform this file so that it looks like that one)">
           <td>Select the file to be used for the "like" option:</td>
           <td>
-            <%= select_tag(:like_id.to_la, options_for_select([["",""]] + params[:interface_userfile_ids].map{|u| [Userfile.find(u).name, u]}, :selected => params[:like_id] )) %>
+            <%= select_tag( :like_id.to_la,
+                            options_for_select( [["",""]] + file_pairs, :selected => params[:like_id])
+                ) %>
           </td>
         </tr>
       </table>

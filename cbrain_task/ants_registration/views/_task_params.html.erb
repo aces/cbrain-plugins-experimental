@@ -26,21 +26,22 @@
 
 <fieldset>
   <legend>Dimensionality</legend>
-  <%= form.params_select :dimensionality, [ "2", "3" ]  %>
-  <% input_files = Userfile.find(params[:interface_userfile_ids]).map{|u| [u.name,u.id.to_s]}%>
+  <%= form.params_select :dimensionality, [ "2", "3" ] %>
 </fieldset>
 
 <fieldset>
   <legend>Initial moving transform</legend>
   Choose the fix image, the other one will be the moving image:<br>
   <% params[:interface_userfile_ids].each do |id| %>
-    <% file = Userfile.find(id) %>
-    <% filename=h(Userfile.find(id).name) %>
-    <%= form.params_radio_button :fixed_image_id, "#{id}" %> <%= filename %><br>
+    <% file = Userfile.find_by_id(id) %>
+    <% if file %>
+      <%= form.params_radio_button :fixed_image_id, "#{id}" %> <%= file.name %><br>
+    <% else %>
+      (File #<%= id %> no longer exists)<br>
+    <% end %>
   <% end %>
-  Initialization featrure:
+  Initialization feature:
   <%= form.params_select :initialization_feature, [ "0", "1", "2" ]  %>
-
 </fieldset>
 
 <fieldset>
