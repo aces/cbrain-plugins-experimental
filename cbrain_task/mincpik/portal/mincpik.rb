@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of PortalTask to launch mincpik.
@@ -27,16 +27,14 @@ class CbrainTask::Mincpik < PortalTask
 
   def self.default_launch_args #:nodoc:
     {
-
-                :slice            => "",
-                :scale            => "",
-                :width            => "",
-                :depth            => "",
-                :image_range      => "",
-                :image_color      => "",
-                :slicing_options  => "",
-                :image_format     => ""
-                
+      :slice            => "",
+      :scale            => "",
+      :width            => "",
+      :depth            => "",
+      :image_range      => "",
+      :image_color      => "",
+      :slicing_options  => "",
+      :image_format     => ""
     }
   end
 
@@ -48,7 +46,7 @@ class CbrainTask::Mincpik < PortalTask
       file_ids.each do |file|
           userfile = Userfile.find(file)
           if((userfile.name=~/(\.mnc)/))
-            count = count +1
+            count = count + 1
             task = self.dup # not .clone, as of Rails 3.1.10
             task.params[:mincfile_id]            = file
             task.params[:interface_userfile_ids] = [ file ]

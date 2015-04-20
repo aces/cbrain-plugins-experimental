@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # Analyze2hrrt model
@@ -44,14 +44,14 @@ class CbrainTask::Analyze2hrrt < PortalTask
     cb_error "Error: need a single collection ID." if collections.size != 1
 
     collection_id = collections[0]
-    collection = Userfile.find(collection_id)    
+    collection = Userfile.find(collection_id)
     unless collection && collection.is_a?(FileCollection)
       cb_error "Error: No collection found for id #{collection_id}"
     end
 
     ""
-   end
-    
+  end
+
   def after_form #:nodoc:
     params        = self.params
     collection_id = params[:interface_userfile_ids][0]
@@ -62,6 +62,6 @@ class CbrainTask::Analyze2hrrt < PortalTask
   def untouchable_params_attributes #:nodoc:
     { :analyze_collection_id => true, :file_base => true, :hrrt_collection_id => true }
   end
-  
+
 end
 

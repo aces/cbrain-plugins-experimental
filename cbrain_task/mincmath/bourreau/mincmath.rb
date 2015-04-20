@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of ClusterTask to run mincmath.
@@ -42,7 +42,7 @@ class CbrainTask::Mincmath < ClusterTask
       safe_symlink(cachename, mincfile.name)
       # first mincfile decides destination?
       self.results_data_provider_id ||= mincfile.data_provider_id
-    end 
+    end
 
     params[:out_name] ||= "mincmath_#{Time.now.to_i}.mnc"
 
@@ -57,15 +57,14 @@ class CbrainTask::Mincmath < ClusterTask
     params       = self.params
     out_name     = params[:out_name]
 
-    file_names  = Userfile.find(params[:interface_userfile_ids]).map(&:name).join(" ")
-    
-    mincmath_args= {}
-    add =""
-    no_check_d =""
+    file_names   = Userfile.find(params[:interface_userfile_ids]).map(&:name).join(" ")
+
+    add          = ""
+    no_check_d   = ""
 
     add = params[:add] ? "-add" : ""
     no_check_d = params[:nocheck_dimensions] ? "-nocheck_dimensions" : ""
-    
+
     self.addlog("Here we go mincmath #{add} #{params[:nocheck_dimensions]} #{file_names} #{out_name}")
 
     [
@@ -77,7 +76,7 @@ class CbrainTask::Mincmath < ClusterTask
   def save_results #:nodoc:
     params       = self.params
     out_name     = params[:out_name]
-    
+
 
     unless (File.exists?(out_name))
       self.addlog("Could not find result file '#{out_name}'.")

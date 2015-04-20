@@ -64,12 +64,11 @@ class CbrainTask::AntsRegistration < ClusterTask
 
   def cluster_commands #:nodoc:
     params       = self.params
-
     errors       = validate_options
 
     if !errors.empty?
       param, error = errors.first
-      cb_error "#{pretty_params_names[param]} #{message}"
+      cb_error "#{pretty_params_names[param]} #{error}"
     end
 
     fixed_image        = params[:fixed_image_name]

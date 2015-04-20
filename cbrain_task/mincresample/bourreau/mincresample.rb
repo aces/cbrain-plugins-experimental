@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of ClusterTask to run mincresample.
@@ -29,9 +29,9 @@ class CbrainTask::Mincresample < ClusterTask
   include RecoverableTask # This task is naturally recoverable
 
   def setup #:nodoc:
-    params = self.params
-    mincfile_id = params[:mincfile_id] 
-    mincfile = Userfile.find(mincfile_id)
+    params      = self.params
+    mincfile_id = params[:mincfile_id]
+    mincfile    = Userfile.find(mincfile_id)
     unless mincfile
       self.addlog("Could not find active record entry for userfile #{mincfile_id}")
       return false
@@ -44,11 +44,11 @@ class CbrainTask::Mincresample < ClusterTask
     unless (params[:transformation_id].blank?)
       process_input_files(params[:transformation_id])
     end
-    
+
     unless (params[:like_id].blank?)
       process_input_files(params[:like_id])
     end
-     
+
     true
   end
 
@@ -70,18 +70,18 @@ class CbrainTask::Mincresample < ClusterTask
 
   def cluster_commands #:nodoc:
     params       = self.params
-    
+
     mincfile_name  = Userfile.find(params[:mincfile_id]).name
     like_file      = params[:like_id]
     transformation_file = params[:transformation_id]
 
     resample_tid =""
     resample_like =""
-    
+
     resample_sinc = params[:sinc] ? "-sinc" : ""
-   
+
     resample_t = params[:transformation] ? " -tfm_input_sampling" : ""
-    
+
     unless transformation_file.blank?
       transformation_name = Userfile.find(transformation_file).name
       resample_tid = "-transformation #{transformation_name}"
@@ -103,10 +103,10 @@ class CbrainTask::Mincresample < ClusterTask
 
   def save_results #:nodoc:
     params       = self.params
-    mincfile_id = params[:mincfile_id] 
+    mincfile_id = params[:mincfile_id]
     mincfile = Userfile.find(mincfile_id)
     out_name = params[:out_name]
-    
+
 
     unless (File.exists?(out_name))
       self.addlog("Could not find result file #{out_name}.")

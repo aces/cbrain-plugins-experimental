@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of ClusterTask to run Trimmomatic.
@@ -28,7 +28,6 @@ class CbrainTask::Trimmomatic < ClusterTask
   include RestartableTask
   include RecoverableTask
 
-  # See CbrainTask.txt
   def setup #:nodoc:
     params       = self.params
     params[:interface_userfile_ids].each do |id|
@@ -44,7 +43,6 @@ class CbrainTask::Trimmomatic < ClusterTask
     totsec.seconds
   end
 
-  # See CbrainTask.txt
   def cluster_commands #:nodoc:
     params       = self.params
 
@@ -87,13 +85,12 @@ class CbrainTask::Trimmomatic < ClusterTask
     commands
 
   end
-  
-  # See CbrainTask.txt
+
   def save_results #:nodoc:
-    params       = self.params
+    params  = self.params
 
     infiles = FastaqFile.where(:id => params[:interface_userfile_ids]).all
-    
+
     # Verify all output files are there
     unless infiles.all? { |infile|
         outname = "out-#{self.id}/out-#{infile.id}.fastaq.gz"
@@ -116,7 +113,7 @@ class CbrainTask::Trimmomatic < ClusterTask
       else
         keywords = output_renaming_standard_keywords # std keywords, like '{time}' and '{date}'
         output_renaming_add_numbered_keywords(keywords, infile.name, "in") # add '{in-1}', '{in-2}' etc
-        outname = pattern.pattern_substitute(keywords)
+        outname  = pattern.pattern_substitute(keywords)
       end
       cb_error "Collision for output filename '#{outname}'." if outnames[outname]
       outnames[outname] = infile.id
@@ -125,7 +122,7 @@ class CbrainTask::Trimmomatic < ClusterTask
     id_to_outnames = outnames.invert
 
     # Find version number of trimmomatic
-    outver, errver = tool_config_system("echo $TRIMMOMATIC_JAR")
+    outver = tool_config_system("echo $TRIMMOMATIC_JAR").first
     trimver = (outver =~ /trimmomatic-(\S*?)\.jar/i) ? Regexp.last_match[1] : "(unk)"
 
     # Create outputs

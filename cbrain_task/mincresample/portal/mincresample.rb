@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of PortalTask to launch mincresample.
@@ -53,7 +53,7 @@ class CbrainTask::Mincresample < PortalTask
     file_ids.each do |file|
       userfile = Userfile.find(file)
       next if userfile.name !~ /\.mnc/ || userfile.name == likefile # ignore this one
-      count = count +1
+      count = count + 1
       task = self.dup # not .clone, as of Rails 3.1.10
       task.params[:mincfile_id]            = file
       task.params[:interface_userfile_ids] = [ file ]
