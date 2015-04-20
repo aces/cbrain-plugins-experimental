@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of CbrainTask::ClusterTask to run Fdf2dcm.
@@ -46,7 +46,7 @@ class CbrainTask::Fdf2dcm < ClusterTask
 
     fdf_col.sync_to_cache
     fdfcache = fdf_col.cache_full_path.to_s
-    
+
     safe_symlink(fdfcache,"fdf_col")
     safe_mkdir("results",0700)
 
@@ -55,39 +55,39 @@ class CbrainTask::Fdf2dcm < ClusterTask
 
   def cluster_commands #:nodoc:
     params        = self.params
-    fs_verbose    = params[:verbose].blank? ? 0:1 
+    fs_verbose    = params[:verbose].blank? ? 0:1
     if fs_verbose == 1
-      fs_option   = "-V"    
+      fs_option   = "-V"
     else
       fs_option   = ""
-    end  
+    end
     [
       "fdf2dcm #{fs_option} fdf_col",
       "mv fdf_col/*.dcm results",
     ]
   end
-  
+
   def save_results #:nodoc:
     params       = self.params
     fdf_colid    = params[:fdf_colid] # the ID of a FileCollection
     fdf_col      = Userfile.find(fdf_colid)
 
-    io = IO.popen("find results -type f -name \"*.dcm\" -print","r") 
-                  
+    io = IO.popen("find results -type f -name \"*.dcm\" -print","r")
+
     numfail =  0
     numok   =  0
 
     dcmfiles = []
-    io.each_line do |file| 
+    io.each_line do |file|
         file = file.sub(/\n$/,"")
         basename = File.basename(file)
-        
+
         dcmfile  = safe_userfile_find_or_new(DicomFile,
           :name             => basename,
           :data_provider_id => self.results_data_provider_id
         )
 
-        dcmfile.cache_copy_from_local_file(file)                
+        dcmfile.cache_copy_from_local_file(file)
         if dcmfile.save
           dcmfile.move_to_child_of(fdf_col)
           numok += 1
@@ -99,11 +99,11 @@ class CbrainTask::Fdf2dcm < ClusterTask
           numfail += 1
           self.addlog("Could not save back converted file '#{basename}'.")
         end
-      
+
     end
 
     io.close
-    params[:created_dcmfile_ids] = dcmfiles.map &:id
+    params[:created_dcmfile_ids] = dcmfiles.map(&:id)
     self.addlog_to_userfiles_these_created_these([fdf_col],dcmfiles)
 
     return true if numok > 0 && numfail == 0
@@ -114,6 +114,6 @@ class CbrainTask::Fdf2dcm < ClusterTask
     end
   end
   # Todo: implement the restartable and recoverable ability
-  
+
 end
 

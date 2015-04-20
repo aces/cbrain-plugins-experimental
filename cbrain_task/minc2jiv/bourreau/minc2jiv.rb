@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of ClusterTask to run minc2jiv.
@@ -58,25 +58,24 @@ class CbrainTask::Minc2jiv < ClusterTask
   end
 
   def cluster_commands #:nodoc:
-    params       = self.params
     [
       "minc2jiv.pl -force -output_path . in.mnc"
     ]
   end
 
   def save_results #:nodoc:
-    params       = self.params
+    params          = self.params
 
     mincfile_id     = params[:mincfile_id]
     mincfile        = Userfile.find(mincfile_id)
-    
+
     params.delete(:jiv_file_id)
 
     unless (File.exists?(Tmpheader_file) && File.exists?(Tmprawbyte_file))
       self.addlog("Could not find resultfiles #{Tmpheader_file} && #{Tmprawbyte_file}.")
       return false
     end
-    
+
     safe_mkdir("output.jiv")
     orig_plainbasename = mincfile.name.sub(/\.mnc$/,"")
     File.copy(Tmpheader_file, "output.jiv/" + orig_plainbasename + ".header")
@@ -97,7 +96,7 @@ class CbrainTask::Minc2jiv < ClusterTask
     else
       cb_error("Could not save back result file '#{jiv_file.name}'.")
     end
-    
+
     self.addlog_to_userfiles_these_created_these([ mincfile ], [ jiv_file ])
 
     true

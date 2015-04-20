@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of ClusterTask to run cw5.
@@ -31,7 +31,6 @@ class CbrainTask::Cw5 < ClusterTask
   include RecoverableTask # This task is naturally recoverable
 
   def setup #:nodoc:
-
     params      = self.params
     optic_colid = params[:file_ids]  # the ID of a FileCollection
     optic_col   = Userfile.find(optic_colid)
@@ -97,11 +96,10 @@ class CbrainTask::Cw5 < ClusterTask
   end
 
   def cluster_commands #:nodoc:
-    params       = self.params
 
     matlab_command = "/opt/share/matlab-7.2/bin/matlab -nojvm -nodesktop -nodisplay -r \"chdir('result'); addpath('../config_col'); addpath('../optic_col'); "
-    cw5_command = ""
-    entry_name = ""
+    cw5_command    = ""
+    entry_name     = ""
 
     input_files_pattern = File.join('optic_col','**','*_0[A,B,C,D]00000.bin')
 
@@ -159,6 +157,6 @@ class CbrainTask::Cw5 < ClusterTask
       return false
     end
 
-   end
+  end
 end
 

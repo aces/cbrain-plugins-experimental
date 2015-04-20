@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of CbrainTask to launch Rriplsnpairs1.
@@ -27,23 +27,17 @@ class CbrainTask::Rriplsnpairs1 < PortalTask
 
   def self.default_launch_args #:nodoc:
     {
-	 :n_ra_xxxxM => "1024M",
-	  :p_ra_xxxxM => "1024M"
+	    :n_ra_xxxxM => "1024M",
+	    :p_ra_xxxxM => "1024M"
     }
   end
-  
+
   def before_form #:nodoc:
-    params = self.params
-   
-   "" 
-    
+    return ""
   end
 
   def after_form #:nodoc:
-    params = self.params
-
-return ""
-
-end
+    return ""
+  end
 end
 
