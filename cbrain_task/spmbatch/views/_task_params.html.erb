@@ -18,7 +18,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 -%>
 
@@ -85,7 +85,7 @@ function selectAllOptions(selection)
 	 <tr>
 		<td></td>
 		<td></td>
-		<td><small>Execution from top to bottom</small></td>		
+		<td><small>Execution from top to bottom</small></td>
 	 </tr>
 	 <tr>
 	 <td>
@@ -93,41 +93,41 @@ function selectAllOptions(selection)
          </select>
 	 </td>
 	 <td>
-	 <input type="button" value="=>" 
+	 <input type="button" value="=>"
 	        onclick="index = this.form.batchs_in.selectedIndex;
 	                 insert_a_line(this.form.batchs_out, this.form.batchs_in.options[index].text,this.form.batchs_in.value );
-	                 removeABatch(this.form.batchs_in); " /><br/>	
+	                 removeABatch(this.form.batchs_in); " /><br/>
 	 <input type="button" value="<="
 	        onclick="index = this.form.batchs_out.selectedIndex;
-	                 insert_a_line(this.form.batchs_in, this.form.batchs_out.options[index].text,this.form.batchs_out.value); 
+	                 insert_a_line(this.form.batchs_in, this.form.batchs_out.options[index].text,this.form.batchs_out.value);
 	                 removeABatch(this.form.batchs_out);" />
 	 </td>
-	 <td>	
+	 <td>
 	 <select name="batchs_out" size ="6" MULTIPLE></select>
          </td>
          </tr>
-         </table> 
+         </table>
 
 
      <table class="simple">
-       <tr> 
+       <tr>
            <th>Control Options</th>
        </tr>
        <tr>
-         <td> 
+         <td>
 	       <table class="simple">
 		         <td>
 			        <%= render :partial => task_partial('spmbatch_validate_note') %>
 	             </td>
 	             <td>
-	               <%= check_box_tag( :noValidation.to_la, "1", params[:noValidation] ) %>     
+	               <%= check_box_tag( :noValidation.to_la, "1", params[:noValidation] ) %>
 	             </td>
              </tr>
              <tr>
 		         <td>
                    <%= render :partial => task_partial('spmbatch_saveall_note') %>
 	             <td>
-	               <%= check_box_tag( :save_all.to_la, "1", params[:save_all] ) %>     
+	               <%= check_box_tag( :save_all.to_la, "1", params[:save_all] ) %>
 	             </td>
              </tr>
            </table>
@@ -137,7 +137,7 @@ function selectAllOptions(selection)
 
      <br>
 
-     <h3>Subjects found in dataset: <em><%= Userfile.find(params[:collection_id]).name %></em></h3>
+     <h3>Subjects found in dataset: <em><%= link_to_userfile_if_accessible params[:collection_id] %></em></h3>
      <%= hidden_field_tag :collection_id.to_la, params[:collection_id] %>
 
      <%= render :partial => task_partial('spmbatch_subjects_note') %>
@@ -152,7 +152,7 @@ function selectAllOptions(selection)
          <% params[:file_args].values.each_with_index do |file,idx| %>
            <%= render :partial => task_partial('spmbatch_subjects_from_col'),  :locals  => {:idx => idx, :file => file} %>
          <% end %>
-      </table>	
+      </table>
 
       <center>
       <% if @task.new_record? %>

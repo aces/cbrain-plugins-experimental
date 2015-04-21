@@ -18,16 +18,16 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 -%>
 
 <H3>Option Parameters:<H3>
-    
+
 List of Userfiles selected:<BR>
 <UL>
   <% params[:interface_userfile_ids].each do |id| %>
-  <LI><%= h(Userfile.find(id).name) %></LI>
+  <LI><%= link_to_userfile_if_accessible(id) %></LI>
   <% end %>
 </UL>
 
@@ -35,5 +35,5 @@ List of Userfiles selected:<BR>
 
 <BR>
 Verbose output mode: <%= check_box_tag :verbose.to_la, "1", params[:verbose] %>
-<P> 
+<P>
 
