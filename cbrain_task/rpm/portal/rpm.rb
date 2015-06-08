@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of PortalTask to launch rpm.
@@ -53,8 +53,8 @@ class CbrainTask::Rpm < PortalTask
 
   def final_task_list #:nodoc:
     params = self.params
-    number_of_subtasks = params[:number_of_subtasks].to_i 
-    
+    number_of_subtasks = params[:number_of_subtasks].to_i
+
     rpm_combiner = self.dup # not .clone, as of Rails 3.1.10 #CbrainTask::Rpm.new
     rpm_combiner.status='New'
     rpm_combiner.params = params.merge({
@@ -65,13 +65,13 @@ class CbrainTask::Rpm < PortalTask
     img_collection = FileCollection.find(params[:img_collection_id])
     file_names = img_collection.list_files.map(&:name)
     # Use random file of a collection.
-    image_filename = File.basename(file_names[0], '.hdr') # strip .hdr if present this leaves us with filename.i 
+    image_filename = File.basename(file_names[0], '.hdr') # strip .hdr if present this leaves us with filename.i
     # We'll need it during cluster_commands stage.
 
     shared_workdir_tid = nil
 
     task_list = []
-    number_of_subtasks.times do |i| 
+    number_of_subtasks.times do |i|
       rpm_subtask = self.dup # not .clone, as of Rails 3.1.10 #CbrainTask::Rpm.new
       rpm_subtask.status = 'New'
       rpm_subtask.params = params.merge({
@@ -80,31 +80,31 @@ class CbrainTask::Rpm < PortalTask
         :subtask_id        => i,
         :number_of_subtasks => number_of_subtasks
       })
-      
+
       # All subtasks will share workdir with 1st task.
       if i == 0
         rpm_subtask.save!
-        shared_workdir_tid = rpm_subtask.id 
+        shared_workdir_tid = rpm_subtask.id
       else
-        rpm_subtask.share_workdir_with(shared_workdir_tid, "Queued")         
+        rpm_subtask.share_workdir_with(shared_workdir_tid, "Queued")
         rpm_subtask.save!
       end
       rpm_combiner.add_prerequisites_for_setup(rpm_subtask.id, "Completed")
 
       task_list << rpm_subtask
     end
-        
+
     rpm_combiner.share_wd_tid = shared_workdir_tid
     rpm_combiner.save!
 
     task_list << rpm_combiner
-    
+
     task_list # they're all saved anyway at this point.
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :rpm_task_type => true, :image_filename => true, :subtask_id => true, :rpm_task_type => true, :results_collection_id => true}
+    { :rpm_task_type => true, :image_filename => true, :subtask_id => true, :results_collection_id => true}
   end
- 
+
 end
 
