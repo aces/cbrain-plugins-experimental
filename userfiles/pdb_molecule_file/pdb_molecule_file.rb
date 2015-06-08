@@ -25,10 +25,6 @@ class PdbMoleculeFile < MoleculeFile
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
-  def format_name #:nodoc:
-    "PDB Molecule"
-  end
-
   def self.pretty_type #:nodoc:
     "PDB Molecule"
   end

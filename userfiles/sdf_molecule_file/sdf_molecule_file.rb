@@ -27,10 +27,6 @@ class SdfMoleculeFile < MoleculeFile
 
   has_viewer TextFile.find_viewer(:text_file)
 
-  def format_name #:nodoc:
-    "SDF Molecule"
-  end
-
   def self.pretty_type #:nodoc:
     "SDF Molecule"
   end

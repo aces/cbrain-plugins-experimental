@@ -27,10 +27,6 @@ class XyzMoleculeFile < MoleculeFile
 
   has_viewer TextFile.find_viewer(:text_file)
 
-  def format_name #:nodoc:
-    "XYZ Molecule"
-  end
-
   def self.pretty_type #:nodoc:
     "XYZ Molecule"
   end
