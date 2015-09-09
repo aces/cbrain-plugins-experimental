@@ -23,15 +23,21 @@
 -%>
 
 <fieldset>
-
   <legend>Input:</legend>
   <ul>
     <% params[:interface_userfile_ids].each do |id| %>
       <li><%= link_to_userfile_if_accessible(id) %></li>
     <% end %>
   </ul>
+</fieldset>
 
-  <div class="field_explanation">
-    <b>Note:</b> This task have no option.
-  </div>
+<fieldset>
+  <legend>Exclude sample:</legend><br>
+    <%= form.params_text_field :exclude_sample %>
+  <br>
+  <small>
+  <b>Note:</b> A list of sample to exclude of the study.<br>
+  If one sample just give the ID,<br>
+  if more than one ID separate each ID by a semicolon.
+  </small>
 </fieldset>

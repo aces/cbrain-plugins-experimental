@@ -53,18 +53,19 @@ class CbrainTask::MethylationPipeline < ClusterTask
   end
 
   def job_walltime_estimate #:nodoc:
-    return 1.hours
+    return 2.hours
   end
 
   def cluster_commands #:nodoc:
 
-    input_name  = Userfile.find(params[:inputfile_id]).name
+    input_name     = Userfile.find(params[:inputfile_id]).name
+    exclude_sample = params[:exclude_sample];
 
     output_name = "methylation_450k_pipeline_#{self.run_id}"
     params[:output_name] = output_name
 
     [
-      "methylation450kpipeline_cbrain.sh #{input_name} #{output_name}"
+      "methylation450kpipeline_cbrain.sh #{input_name} #{output_name} #{exclude_sample}"
     ]
 
   end
