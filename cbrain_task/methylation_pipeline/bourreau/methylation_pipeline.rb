@@ -65,7 +65,7 @@ class CbrainTask::MethylationPipeline < ClusterTask
     params[:output_name] = output_name
 
     [
-      "methylation450kpipeline_cbrain_process.sh #{input_name} #{output_name} #{exclude_sample}"
+      "/methylation450KPipeline/methylation450kpipeline_cbrain_process.sh #{input_name} #{output_name} #{exclude_sample}"
     ]
 
   end
