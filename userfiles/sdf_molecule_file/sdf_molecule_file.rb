@@ -39,5 +39,15 @@ class SdfMoleculeFile < MoleculeFile
     "SDF"
   end
 
+  # Because a MoleculeFile such as this one isn't a descendant of TextFile,
+  # but still the :text_file viewer of TextFile needs this method in its
+  # conditions.
+  def is_viewable? #:nodoc:
+    return false unless self.size.presence
+    return false unless self.size < 500_000
+    return false unless is_locally_synced?
+    true
+  end
+
 end
 
