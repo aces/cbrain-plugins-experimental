@@ -22,7 +22,7 @@
 #
 -%>
 
-<% qc_file = @userfile.cache_full_path.to_s + "/QC/QCReport.html"%>
+<% qc_file = @userfile.cache_full_path.to_s + "/QC_REPORT/QCReport.html"%>
 <% if File.file?(qc_file) %>
    <%= File.read(qc_file).html_safe %>;
 <%#= Should never go on the else normally %>

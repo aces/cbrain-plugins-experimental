@@ -23,7 +23,7 @@
 -%>
 
 <% if @userfile.is_locally_synced? %>
-  <% qc_file = @userfile.cache_full_path.to_s + "/QC/QCReport.html"%>
+  <% qc_file = @userfile.cache_full_path.to_s + "/QC_REPORT/QCReport.html"%>
   <% if File.file?(qc_file) %>
     <%= link_to("Show QC Data",
                 display_userfile_path(@userfile,
