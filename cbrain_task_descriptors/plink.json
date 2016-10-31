@@ -3,7 +3,6 @@
   "tool-version" : "0.0.1",
   "description" : "impute prep sanger test",
   "command-line" : "pwd=$PWD; mkdir /data; cp [PLINK_FILE_PED] /data/[PLINK_FILE_PED]; cp [PLINK_FILE_MAP] /data/[PLINK_FILE_MAP]; cp [STRAND_FILE] /data/[STRAND_FILE]; pl=[PLINK_FILE_PED]; plink=${pl%.ped}; cd /imputePrepSanger/;  sh imputePrep_script.sh ${plink} [STRAND_FILE]; cp -r /data ${pwd}/[OUTPUT]; cd ${pwd}; chmod -R +r [OUTPUT]",
-  "docker-index": "http://index.docker.io",
   "schema-version" : "0.2",
   "walltime-estimate" : 10000,
   "inputs" : [{
