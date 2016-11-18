@@ -1,11 +1,27 @@
 {
-  "name" : "plink",
+  "name" : "aplink",
   "tool-version" : "0.0.1",
   "description" : "impute prep sanger test",
-  "command-line" : "pwd=$PWD; mkdir /data; cp [PLINK_FILE_PED] /data/[PLINK_FILE_PED]; cp [PLINK_FILE_MAP] /data/[PLINK_FILE_MAP]; cp [STRAND_FILE] /data/[STRAND_FILE]; pl=[PLINK_FILE_PED]; plink=${pl%.ped}; cd /imputePrepSanger/;  sh imputePrep_script.sh ${plink} [STRAND_FILE]; cp -r /data ${pwd}/[OUTPUT]; cd ${pwd}; chmod -R +r [OUTPUT]",
+  "command-line" : " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};bash imputePrep_script.sh ${pl} ${st} [VAR_DATA] [FIX_DATA] [OUTPUT]",
   "schema-version" : "0.2",
   "walltime-estimate" : 10000,
-  "inputs" : [{
+  "inputs" : [ {
+    "id" : "var_data",
+    "name" : "Repository with variable inputs",
+    "type" : "File",
+    "description" : "Repository that contains variable inputs as the *.ped, *.map file, and the *.strand files",
+    "optional" : false,
+    "list" : false,
+    "command-line-key" : "[VAR_DATA]"
+  },{
+    "id" : "fix_data",
+    "name" : "Repository with fix inputs",
+    "type" : "File",
+    "description" : "Repository that contains fix inputs as the Sanger file and the ebi file",
+    "optional" : false,
+    "list" : false,
+    "command-line-key" : "[FIX_DATA]"
+  },{
     "id" : "outdir",
     "name" : "Output directory",
     "type" : "String",
@@ -14,30 +30,6 @@
     "list" : false,
     "command-line-key" : "[OUTPUT]",
     "default-value" : "PLINK_output"
-  },{
-    "id" : "plink_ped",
-    "name" : "Plink *.ped file",
-    "type" : "File",
-    "description" : "Plink ped file.",
-    "optional" : false,
-    "list" : false,
-    "command-line-key" : "[PLINK_FILE_PED]"
-  }, {
-    "id" : "plink_map",
-    "name" : "Plink *.map file",
-    "type" : "File",
-    "description" : "Plink map file.",
-    "optional" : false,
-    "list" : false,
-    "command-line-key" : "[PLINK_FILE_MAP]"
-  }, {
-    "id" : "strand",
-    "name" : "Strand file",
-    "type" : "File",
-    "description" : "Input data",
-    "optional" : false,
-    "list" : false,
-    "command-line-key" : "[STRAND_FILE]"
   }],
   "output-files" :  [{
     "id" : "folder_out",
