@@ -1,5 +1,5 @@
 {
-  "name" : "aplink",
+  "name" : "plink",
   "tool-version" : "0.0.1",
   "description" : "impute prep sanger test",
   "command-line" : " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};bash imputePrep_script.sh ${pl} ${st} [VAR_DATA] [FIX_DATA] [OUTPUT]",
