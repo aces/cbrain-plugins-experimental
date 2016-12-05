@@ -2,10 +2,46 @@
   "name" : "plink",
   "tool-version" : "0.0.1",
   "description" : "impute prep sanger test",
-  "command-line" : " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};bash imputePrep_script.sh ${pl} ${st} [VAR_DATA] [FIX_DATA] [OUTPUT]",
+  "command-line" : " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};bash imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] [FIX_DATA] [OUTPUT]",
   "schema-version" : "0.2",
   "walltime-estimate" : 10000,
   "inputs" : [ {
+    "id" : "mind",
+    "name" : "Maximum per person missing",
+    "type" : "Number",
+    "description" : "Maximum per person missing",
+    "optional" : false,
+    "list" : false,
+    "command-line-key" : "[MIND]",
+    "default-value" : "0.1"
+  },{
+    "id" : "geno",
+    "name" : "Maximum per SNP missing",
+    "type" : "Number",
+    "description" : "maximum per SNP missing",
+    "optional" : false,
+    "list" : false,
+    "command-line-key" : "[GENO]",
+    "default-value" : "0.1"
+  },{
+    "id" : "maf",
+    "name" : "Minor allele frequency",
+    "type" : "Number",
+    "description" : "Minor allele frequency",
+    "optional" : false,
+    "list" : false,
+    "command-line-key" : "[MAF]",
+    "default-value" : "0.05"
+  },{
+    "id" : "hwe",
+    "name" : "Hardy-Weinberg equilibrium",
+    "type" : "Number",
+    "description" : "Hardy-Weinberg equilibrium",
+    "optional" : false,
+    "list" : false,
+    "command-line-key" : "[HWE]",
+    "default-value" : "5e-8"
+  },{
     "id" : "var_data",
     "name" : "Repository with variable inputs",
     "type" : "File",
