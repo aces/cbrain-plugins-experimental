@@ -3,7 +3,7 @@
   "tool-version" : "1.0.0",
   "description" : "This pipeline takes genotype files, and adjusts the strand, the positions, the reference alleles, performs quality control steps and output a vcf file that satisfies the requirement for submittion to the Sanger Imputation Service (https://imputation.sanger.ac.uk/) for imputation using the Haplotype Reference Consortim reference panel. ",
   "command-line" : " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};bash imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] [FIX_DATA] [OUTPUT]",
-  "schema-version" : "0.2",
+  "schema-version" : "0.4",
   "walltime-estimate" : 10000,
   "inputs" : [ {
     "id" : "mind",
@@ -12,7 +12,7 @@
     "description" : "If in an individual the proportion of genotype missing is higher than this parameter, that individual is excluded from the dataset.",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[MIND]",
+    "value-key" : "[MIND]",
     "default-value" : "0.1"
   },{
     "id" : "geno",
@@ -21,7 +21,7 @@
     "description" : "If for a SNP the proportion of missing genotype is higher than this parameter, that SNP is excluded from the dataset.",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[GENO]",
+    "value-key" : "[GENO]",
     "default-value" : "0.1"
   },{
     "id" : "maf",
@@ -30,7 +30,7 @@
     "description" : "If the frequency of the minor allele for a SNP is lower than this parameter, this SNP is excluded from the dataset.",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[MAF]",
+    "value-key" : "[MAF]",
     "default-value" : "0.05"
   },{
     "id" : "hwe",
@@ -39,7 +39,7 @@
     "description" : "If, for a SNP, the p-value obtained from a test of Hardy-Weinberg equilibrium is lower than this parameter, the equilibrium hypothesis is rejected and the SNP is excluded from the dataset. ",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[HWE]",
+    "value-key" : "[HWE]",
     "default-value" : "5e-8"
   },{
     "id" : "var_data",
@@ -48,7 +48,7 @@
     "description" : "Repository that contains variable inputs as the *.ped, *.map file, and the *.strand files",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[VAR_DATA]"
+    "value-key" : "[VAR_DATA]"
   },{
     "id" : "fix_data",
     "name" : "Repository with fixed inputs",
@@ -56,7 +56,7 @@
     "description" : "Repository that contains variable inputs as the *.ped, *.map file, and the *.strand file. The strand file needs to match your genotyping chip, and build 37.",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[FIX_DATA]"
+    "value-key" : "[FIX_DATA]"
   },{
     "id" : "outdir",
     "name" : "Output directory",
@@ -64,7 +64,7 @@
     "description" : "Output directory name.",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[OUTPUT]",
+    "value-key" : "[OUTPUT]",
     "default-value" : "PLINK_output"
   }],
   "output-files" :  [{
