@@ -3,7 +3,7 @@
   "tool-version" : "0.0.1",
   "description" : "impute prep sanger test",
   "command-line" : " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};bash imputePrep_script.sh ${pl} ${st} [VAR_DATA] [FIX_DATA] [OUTPUT]",
-  "schema-version" : "0.2",
+  "schema-version" : "0.4",
   "walltime-estimate" : 10000,
   "inputs" : [ {
     "id" : "var_data",
@@ -12,7 +12,7 @@
     "description" : "Repository that contains variable inputs as the *.ped, *.map file, and the *.strand files",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[VAR_DATA]"
+    "value-key" : "[VAR_DATA]"
   },{
     "id" : "fix_data",
     "name" : "Repository with fix inputs",
@@ -20,7 +20,7 @@
     "description" : "Repository that contains fix inputs as the Sanger file and the ebi file",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[FIX_DATA]"
+    "value-key" : "[FIX_DATA]"
   },{
     "id" : "outdir",
     "name" : "Output directory",
@@ -28,7 +28,7 @@
     "description" : "Output directory name.",
     "optional" : false,
     "list" : false,
-    "command-line-key" : "[OUTPUT]",
+    "value-key" : "[OUTPUT]",
     "default-value" : "PLINK_output"
   }],
   "output-files" :  [{
