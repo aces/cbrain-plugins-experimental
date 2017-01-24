@@ -1,7 +1,7 @@
 {
   "name" : "imputePrepSanger",
   "tool-version" : "1.0.0",
-  "description" : "This pipeline takes genotype files, and adjusts the strand, the positions, the reference alleles, performs quality control steps and output a vcf file that satisfies the requirement for submittion to the Sanger Imputation Service (https://imputation.sanger.ac.uk/) for imputation using the Haplotype Reference Consortim reference panel. ",
+  "description" : "This pipeline takes genotype files, and adjusts the strand, the positions, the reference alleles, performs quality control steps and output a vcf file that satisfies the requirement for submittion to the Sanger Imputation Service (https://imputation.sanger.ac.uk/) for imputation using the Haplotype Reference Consortim reference panel. The strand files for most genotyping chip can be found on Will Rayner's website (http://www.well.ox.ac.uk/~wrayner/strand/).",
   "command-line" : " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};bash imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] [FIX_DATA] [OUTPUT]",
   "schema-version" : "0.4",
   "walltime-estimate" : 10000,
@@ -45,7 +45,7 @@
     "id" : "var_data",
     "name" : "Repository with variable inputs",
     "type" : "File",
-    "description" : "Repository that contains variable inputs as the *.ped, *.map file, and the *.strand files",
+    "description" : "Repository that contains variable inputs as the *.ped, *.map file, and the *.strand files. The strand file needs to match your genotyping chip, and build 37.",
     "optional" : false,
     "list" : false,
     "value-key" : "[VAR_DATA]"
@@ -53,7 +53,7 @@
     "id" : "fix_data",
     "name" : "Repository with fixed inputs",
     "type" : "File",
-    "description" : "Repository that contains variable inputs as the *.ped, *.map file, and the *.strand file. The strand file needs to match your genotyping chip, and build 37.",
+    "description" : "Repository that contains the reference data needed to run the pipeline.",
     "optional" : false,
     "list" : false,
     "value-key" : "[FIX_DATA]"
@@ -65,7 +65,7 @@
     "optional" : false,
     "list" : false,
     "value-key" : "[OUTPUT]",
-    "default-value" : "PLINK_output"
+    "default-value" : "imputePrepSanger_output"
   }],
   "output-files" :  [{
     "id" : "folder_out",
