@@ -2,7 +2,7 @@
   "name" : "imputePrepSangerSingularity",
   "tool-version" : "1.0.0",
   "description" : "This pipeline takes genotype files, and adjusts the strand, the positions, the reference alleles, performs quality control steps and output a vcf file that satisfies the requirement for submittion to the Sanger Imputation Service (https://imputation.sanger.ac.uk/) for imputation using the Haplotype Reference Consortim reference panel. The strand files for most genotyping chip can be found on Will Rayner's website (http://www.well.ox.ac.uk/~wrayner/strand/).",
-  "command-line" : " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};singularity run /home/nbeck/singularity_playground/ips-2017-02-13-f9aceea8b61f.img imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] [FIX_DATA] [OUTPUT]",
+  "command-line" : " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};singularity run $IPS_SINGULARITY_IMAGE imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] [FIX_DATA] [OUTPUT]",
   "schema-version" : "0.4",
   "walltime-estimate" : 10000,
   "inputs" : [ {
