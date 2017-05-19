@@ -2,7 +2,7 @@
   "name" : "pcev",
   "tool-version" : "1.0.0",
   "description" : "This is a pipeline to run a pcev analysis from the R package",
-  "command-line" : "bash run_pcevCBRAIN.sh [OUTPUT] [Y_DATA] [X_DATA]",
+  "command-line" : "bash run_pcevCBRAIN.sh [OUTPUT] [Y_DATA] [X_DATA] [C_DATA]",
   "schema-version" : "0.4",
   "container-image": {
     "type": "docker",
@@ -22,7 +22,7 @@
     "id" : "x_data",
     "name" : "X file",
     "type" : "File",
-    "description" : "The name of the csv file corresponding to X, the response matrix",
+    "description" : "The covariates matrix",
     "optional" : false,
     "list" : false,
     "value-key" : "[X_DATA]"
@@ -30,7 +30,7 @@
     "id" : "c_data",
     "name" : "C file",
     "type" : "File",
-    "description" : "The name of the csv file corresponding to C, the response matrix",
+    "description" : "The confounders matrix",
     "optional" : true,
     "list" : false,
     "value-key" : "[C_DATA]"
