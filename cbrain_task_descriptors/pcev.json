@@ -1,55 +1,64 @@
 {
-  "name" : "pcev",
-  "tool-version" : "1.0.0",
-  "description" : "This is a pipeline to run a pcev analysis from the R package",
-  "command-line" : "bash run_pcevCBRAIN.sh [OUTPUT] [Y_DATA] [X_DATA] [C_DATA]",
-  "schema-version" : "0.4",
-  "container-image": {
-    "type": "docker",
-    "image": "eauforest/pcev_pipelinecbrain",
-    "index": "http://index.docker.io"
-    },
-  "walltime-estimate" : 10000,
-  "inputs" : [ {
-    "id" : "y_data",
-    "name" : "Y file",
-    "type" : "File",
-    "description" : "The name of the csv file corresponding to Y, the response matrix",
-    "optional" : false,
-    "list" : false,
-    "value-key" : "[Y_DATA]"
-  },{
-    "id" : "x_data",
-    "name" : "X file",
-    "type" : "File",
-    "description" : "The covariates matrix",
-    "optional" : false,
-    "list" : false,
-    "value-key" : "[X_DATA]"
-  },{
-    "id" : "c_data",
-    "name" : "C file",
-    "type" : "File",
-    "description" : "The confounders matrix",
-    "optional" : true,
-    "list" : false,
-    "value-key" : "[C_DATA]"
-  },{
-    "id" : "outdir",
-    "name" : "Output directory",
-    "type" : "String",
-    "description" : "Output directory name.",
-    "optional" : false,
-    "list" : false,
-    "value-key" : "[OUTPUT]",
-    "default-value" : "pcev_output"
-  }],
-  "output-files" :  [{
-    "id" : "folder_out",
-    "name" : "Output folder",
-    "description" : "A folder containing the output files",
-    "path-template" : "[OUTPUT]",
-    "list" : false,
-    "optional" : false
-  }]
+    "tool-version": "1.0.0", 
+    "name": "pcev", 
+    "command-line": "bash run_pcevCBRAIN.sh [OUTPUT] [Y_DATA] [X_DATA] [C_DATA]", 
+    "inputs": [
+        {
+            "description": "The name of the csv file corresponding to Y, the response matrix", 
+            "value-key": "[Y_DATA]", 
+            "type": "File", 
+            "list": false, 
+            "optional": false, 
+            "id": "y_data", 
+            "name": "Y file"
+        }, 
+        {
+            "description": "The covariates matrix", 
+            "value-key": "[X_DATA]", 
+            "type": "File", 
+            "list": false, 
+            "optional": false, 
+            "id": "x_data", 
+            "name": "X file"
+        }, 
+        {
+            "description": "The confounders matrix", 
+            "value-key": "[C_DATA]", 
+            "type": "File", 
+            "list": false, 
+            "optional": true, 
+            "id": "c_data", 
+            "name": "C file"
+        }, 
+        {
+            "description": "Output directory name.", 
+            "default-value": "pcev_output", 
+            "value-key": "[OUTPUT]", 
+            "type": "String", 
+            "list": false, 
+            "optional": false, 
+            "id": "outdir", 
+            "name": "Output directory"
+        }
+    ], 
+    "container-image": {
+        "index": "index.docker.io", 
+        "image": "eauforest/pcev_pipelinecbrain", 
+        "type": "docker"
+    }, 
+    "schema-version": "0.5", 
+    "output-files": [
+        {
+            "description": "A folder containing the output files", 
+            "list": false, 
+            "id": "folder_out", 
+            "optional": false, 
+            "path-template": "[OUTPUT]", 
+            "name": "Output folder"
+        }
+    ], 
+    "suggested-resources": {
+        "walltime-estimate": 10000
+    }, 
+    "description": "This is a pipeline to run a pcev analysis from the R package"
 }
