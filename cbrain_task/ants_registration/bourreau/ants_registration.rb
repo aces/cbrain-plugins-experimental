@@ -34,7 +34,7 @@ class CbrainTask::AntsRegistration < ClusterTask
     params = self.params
 
     userfile_ids  = params[:interface_userfile_ids] || []
-    userfiles     = Userfile.where(id: userfile_ids)
+    userfiles     = Userfile.where(id: userfile_ids).all.to_a
     userfiles.each do |userfile|
       self.addlog("Preparing input file '#{userfile.name}'")
       userfile.sync_to_cache
