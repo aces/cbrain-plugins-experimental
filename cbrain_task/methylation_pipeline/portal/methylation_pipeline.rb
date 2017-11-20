@@ -39,7 +39,7 @@ class CbrainTask::MethylationPipeline < PortalTask
     params = self.params
 
     ids    = params[:interface_userfile_ids]
-    files  = Userfile.find_all_by_id(ids)
+    files  = Userfile.where(id: ids)
     cb_error "Error: this task run on a FileCollection" unless files.size == 1 && files[0].is_a?(FileCollection)
 
     ""
