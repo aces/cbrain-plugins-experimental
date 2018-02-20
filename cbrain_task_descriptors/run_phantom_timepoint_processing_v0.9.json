@@ -1,0 +1,103 @@
+{
+    "command-line": " python /opt/phantom/run-process-timepoint.py [FILECOL] [MODEL] [MODEL_ROI] [MASK] [BRICKS] [SCAN_SOFTWARE] [SCAN_MODEL] [SERIAL] [ACQ_DATE]", 
+    "container-image": {
+        "image": "phantom_process_w_wrapper.simg", 
+        "type": "singularity"
+    }, 
+    "description": "Phantom processing script", 
+    "inputs": [
+        {
+            "command-line-flag": "--filecol", 
+            "id": "file_collect", 
+            "list": false, 
+            "name": "File Collection", 
+            "optional": false, 
+            "type": "File", 
+            "value-key": "[FILECOL]"
+        }, 
+        {
+            "command-line-flag": "--serial", 
+            "id": "serial", 
+            "list": false, 
+            "name": "Scanner serial", 
+            "optional": true, 
+            "type": "String", 
+            "value-key": "[SERIAL]"
+        }, 
+        {
+            "command-line-flag": "--acq_date", 
+            "id": "acq_date", 
+            "list": false, 
+            "name": "Acquisition date", 
+            "optional": true, 
+            "type": "String", 
+            "value-key": "[ACQ_DATE]"
+        }, 
+        {
+            "command-line-flag": "--scanner_model", 
+            "id": "scanner_model", 
+            "list": false, 
+            "name": "Scanner model", 
+            "optional": true, 
+            "type": "String", 
+            "value-key": "[SCAN_MODEL]"
+        }, 
+        {
+            "command-line-flag": "--scanner_software", 
+            "id": "scanner_software", 
+            "list": false, 
+            "name": "Scanner software version", 
+            "optional": true, 
+            "type": "String", 
+            "value-key": "[SCAN_SOFTWARE]"
+        }, 
+        {
+            "command-line-flag": "--model", 
+            "id": "model_file", 
+            "list": false, 
+            "name": "Model File", 
+            "optional": true, 
+            "type": "File", 
+            "value-key": "[MODEL]"
+        }, 
+        {
+            "command-line-flag": "--model_roi", 
+            "id": "model_rio_file", 
+            "list": false, 
+            "name": "Model File", 
+            "optional": true, 
+            "type": "File", 
+            "value-key": "[MODEL_ROI]"
+        }, 
+        {
+            "command-line-flag": "--mask", 
+            "id": "mask_file", 
+            "list": false, 
+            "name": "Mask File", 
+            "optional": true, 
+            "type": "File", 
+            "value-key": "[MASK]"
+        }, 
+        {
+            "command-line-flag": "--bricks", 
+            "id": "brick_file", 
+            "list": false, 
+            "name": "Bricks File", 
+            "optional": true, 
+            "type": "File", 
+            "value-key": "[BRICKS]"
+        } 
+            
+    ],  
+    "name": "Phantom processing tool with wrapper", 
+    "output-files": [
+        {
+            "id": "OUTPUT_dir",
+	    "list":false,
+            "name": "Output directory", 
+            "path-template": "[FILECOL]_proccessed_phantom_timepoint_pipeline"
+        } 
+    ], 
+    "schema-version": "0.5", 
+    "tool-version": "0.0.1"
+}
