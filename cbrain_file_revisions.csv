@@ -1,12 +1,12 @@
-v4.6.1 -#- 2016-12-19 15:47:42 -0500 -#- CBRAIN Team -#- __cbrain-plugins-experimental_TAG__
-6a5e50dd077b578ccb75c164e18de837b1cbb6e3 -#- 2016-12-19 15:39:08 -0500 -#- Natacha Beck -#- __cbrain-plugins-experimental_HEAD__
-6cd71a7482cfacb4fa2371903ae73c3dcf2dfc3e -#- 2016-08-18 14:06:49 -0400 -#- Pierre Rioux -#- cbrain_file_revisions.csv
+v5.0.2 -#- 2018-03-09 11:56:23 -0500 -#- CBRAIN Team -#- __cbrain-plugins-experimental_TAG__
+776e97186b1c559d6d303237ba297b8613c4f6ac -#- 2018-02-21 08:14:35 -0500 -#- Shawn T. Brown -#- __cbrain-plugins-experimental_HEAD__
+0dfb61866e448de7416d7ddd59446357677bfd4d -#- 2016-12-19 15:50:25 -0500 -#- Pierre Rioux -#- cbrain_file_revisions.csv
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/analyze2hrrt/bourreau/analyze2hrrt.rb
 41490862731e3431004d02e6ae651fd5b619b89e -#- 2015-04-20 15:50:51 -0400 -#- Natacha Beck -#- cbrain_task/analyze2hrrt/portal/analyze2hrrt.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/analyze2hrrt/views/_show_params.html.erb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/analyze2hrrt/views/_task_params.html.erb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/analyze2hrrt/views/public/edit_params_help.html
-41490862731e3431004d02e6ae651fd5b619b89e -#- 2015-04-20 15:50:51 -0400 -#- Natacha Beck -#- cbrain_task/ants_registration/bourreau/ants_registration.rb
+0020b5bc8b8f09ce44568a44ed8929478fb4b891 -#- 2017-11-20 13:34:26 -0500 -#- Natacha Beck -#- cbrain_task/ants_registration/bourreau/ants_registration.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/ants_registration/common/ants_registration.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/ants_registration/portal/ants_registration.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/ants_registration/views/_show_params.html.erb
@@ -44,7 +44,7 @@ v4.6.1 -#- 2016-12-19 15:47:42 -0500 -#- CBRAIN Team -#- __cbrain-plugins-experi
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/fdf2sdt/views/public/edit_params_help.html
 98ff8449a9ee61cf1906e04958b87b6db6e5d471 -#- 2015-10-07 10:16:49 -0400 -#- Natacha Beck -#- cbrain_task/methylation_pipeline/bourreau/methylation_pipeline.rb
 752736b4c1dfb2cc0bf6cc178038c64a334c9436 -#- 2015-07-30 12:10:17 -0400 -#- Natacha Beck -#- cbrain_task/methylation_pipeline/common/methylation_pipeline.rb
-752736b4c1dfb2cc0bf6cc178038c64a334c9436 -#- 2015-07-30 12:10:17 -0400 -#- Natacha Beck -#- cbrain_task/methylation_pipeline/portal/methylation_pipeline.rb
+0020b5bc8b8f09ce44568a44ed8929478fb4b891 -#- 2017-11-20 13:34:26 -0500 -#- Natacha Beck -#- cbrain_task/methylation_pipeline/portal/methylation_pipeline.rb
 752736b4c1dfb2cc0bf6cc178038c64a334c9436 -#- 2015-07-30 12:10:17 -0400 -#- Natacha Beck -#- cbrain_task/methylation_pipeline/views/_show_params.html.erb
 96b584e5c9d0d636b410b1f2395c80e2d1228cc2 -#- 2016-07-18 13:24:08 -0400 -#- Natacha Beck -#- cbrain_task/methylation_pipeline/views/_task_params.html.erb
 752736b4c1dfb2cc0bf6cc178038c64a334c9436 -#- 2015-07-30 12:10:17 -0400 -#- Natacha Beck -#- cbrain_task/methylation_pipeline/views/public/edit_params_help.html
@@ -104,7 +104,9 @@ d8fecf79295d5970302fac131fb9b5b51c2ae791 -#- 2015-04-07 15:55:21 -0400 -#- Pierr
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/portal/trimmomatic.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/views/_show_params.html.erb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/views/_task_params.html.erb
-236073d2e6582532976ed7339f933b6ae7e2872a -#- 2016-12-19 15:37:21 -0500 -#- Natacha Beck -#- cbrain_task_descriptors/impute_prep_sanger.json
+cac895b18c7709d0e92dea332a33df59f8b86bf6 -#- 2017-09-15 16:37:37 -0400 -#- Natacha Beck -#- cbrain_task_descriptors/impute_prep_sanger.json
+cac895b18c7709d0e92dea332a33df59f8b86bf6 -#- 2017-09-15 16:37:37 -0400 -#- Natacha Beck -#- cbrain_task_descriptors/impute_prep_sanger_singularity.json
+cac895b18c7709d0e92dea332a33df59f8b86bf6 -#- 2017-09-15 16:37:37 -0400 -#- Natacha Beck -#- cbrain_task_descriptors/pcev.json
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- userfiles/fastaq_file/fastaq_file.rb
 6cee056ff78c1f0fa285f6933024da12a5cb430e -#- 2016-08-30 10:39:38 -0400 -#- Natacha Beck -#- userfiles/methylation_output/methylation_output.rb
 0fa25ea4517d2ecdd1a0cc4717335ba826a74aaa -#- 2016-09-02 09:48:31 -0400 -#- Natacha Beck -#- userfiles/methylation_output/views/_methylation_output.html.erb
