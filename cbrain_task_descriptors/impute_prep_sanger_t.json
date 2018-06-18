@@ -1,6 +1,6 @@
 {
     "tool-version": "1.0.0", 
-    "name": "imputePrepSangerS", 
+    "name": "imputePrepSangerT", 
     "command-line": "cp /imputePrepSanger/checkPositions.awk .; pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};st=${st%.strand};bash imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] [FIX_DATA] [OUTPUT]", 
     "inputs": [
         {
