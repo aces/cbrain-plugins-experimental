@@ -81,7 +81,7 @@
             "value-key": "VERBOSE"
         }
     ],
-    "name": "tool name",
+    "name": "fsl_eddy_cuda_for_hcp",
     "schema-version": "0.5",
     "suggested-resources": {
         "cpu-cores": 1,
