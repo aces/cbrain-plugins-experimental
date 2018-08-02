@@ -7,7 +7,7 @@
             "id": "basepath",
             "name": "basepath",
             "optional": false,
-            "type": "String",
+            "type": "File",
             "value-key": "BASEPATH"
         },
         {
@@ -24,6 +24,7 @@
             "id": "output",
             "name": "output",
             "optional": true,
+            "default-value":"FSL_Eddy_Output",
             "type": "String",
             "value-key": "OUTPUT"
         },
@@ -34,7 +35,7 @@
             "id": "shell",
             "name": "shell",
             "optional": true,
-            "type": "String",
+            "type": "Number",
             "value-choices": [
                 95,
                 96,
