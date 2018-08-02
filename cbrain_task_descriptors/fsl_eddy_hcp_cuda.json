@@ -23,8 +23,7 @@
             "description": "output directory location if not CWD",
             "id": "output",
             "name": "output",
-            "optional": true,
-            "default-value":"FSL_Eddy_Output",
+            "optional": false,
             "type": "String",
             "value-key": "OUTPUT"
         },
@@ -99,7 +98,7 @@
             "description": "A folder containing all of the output of the eddy run",
             "id": "folder_out",
    	    "optional":false,
-            "path-template": "[OUTPUT]",
+            "path-template": "OUTPUT",
             "name": "Output folder"
         }
     ],
