@@ -86,8 +86,8 @@
     "schema-version": "0.5",
     "suggested-resources": {
         "cpu-cores": 1,
-        "ram": 1,
-        "walltime-estimate": 60
+        "ram": 8,
+        "walltime-estimate": 7200
     },
     "container-image":{
         "image":"shots47s/eddy_fslwrapper_singularity",
