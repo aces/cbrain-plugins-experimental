@@ -1,64 +1,64 @@
 {
-    "tool-version": "1.0.0", 
-    "name": "pcev", 
     "command-line": "bash run_pcevCBRAIN.sh [OUTPUT] [Y_DATA] [X_DATA] [C_DATA]", 
+    "container-image": {
+        "image": "eauforest/pcev_pipelinecbrain", 
+        "index": "index.docker.io", 
+        "type": "docker"
+    }, 
+    "description": "This is a pipeline to run a pcev analysis from the R package", 
     "inputs": [
         {
             "description": "The name of the csv file corresponding to Y, the response matrix", 
-            "value-key": "[Y_DATA]", 
-            "type": "File", 
-            "list": false, 
-            "optional": false, 
             "id": "y_data", 
-            "name": "Y file"
+            "list": false, 
+            "name": "Y file", 
+            "optional": false, 
+            "type": "File", 
+            "value-key": "[Y_DATA]"
         }, 
         {
             "description": "The covariates matrix", 
-            "value-key": "[X_DATA]", 
-            "type": "File", 
-            "list": false, 
-            "optional": false, 
             "id": "x_data", 
-            "name": "X file"
+            "list": false, 
+            "name": "X file", 
+            "optional": false, 
+            "type": "File", 
+            "value-key": "[X_DATA]"
         }, 
         {
             "description": "The confounders matrix", 
-            "value-key": "[C_DATA]", 
-            "type": "File", 
-            "list": false, 
-            "optional": true, 
             "id": "c_data", 
-            "name": "C file"
+            "list": false, 
+            "name": "C file", 
+            "optional": true, 
+            "type": "File", 
+            "value-key": "[C_DATA]"
         }, 
         {
-            "description": "Output directory name.", 
             "default-value": "pcev_output", 
-            "value-key": "[OUTPUT]", 
-            "type": "String", 
-            "list": false, 
-            "optional": false, 
+            "description": "Output directory name.", 
             "id": "outdir", 
-            "name": "Output directory"
+            "list": false, 
+            "name": "Output directory", 
+            "optional": false, 
+            "type": "String", 
+            "value-key": "[OUTPUT]"
         }
     ], 
-    "container-image": {
-        "index": "index.docker.io", 
-        "image": "eauforest/pcev_pipelinecbrain", 
-        "type": "docker"
-    }, 
-    "schema-version": "0.5", 
+    "name": "pcev", 
     "output-files": [
         {
             "description": "A folder containing the output files", 
-            "list": false, 
             "id": "folder_out", 
+            "list": false, 
+            "name": "Output folder", 
             "optional": false, 
-            "path-template": "[OUTPUT]", 
-            "name": "Output folder"
+            "path-template": "[OUTPUT]"
         }
     ], 
+    "schema-version": "0.5", 
     "suggested-resources": {
         "walltime-estimate": 10000
     }, 
-    "description": "This is a pipeline to run a pcev analysis from the R package"
+    "tool-version": "1.0.0"
 }
