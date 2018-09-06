@@ -1,7 +1,7 @@
 {
     "tool-version": "1.0.0", 
-    "name": "imputePrepSanger", 
-    "command-line": " pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};bash imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] [FIX_DATA] [OUTPUT]", 
+    "name": "imputePrepSangerT", 
+    "command-line": "cp /imputePrepSanger/checkPositions.awk .; pl=`ls [VAR_DATA]/*.ped`;pl=${pl##*/};pl=${pl%.ped};st=`ls [VAR_DATA]/*.strand`;st=${st##*/};st=${st%.strand};bash imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] [FIX_DATA] [OUTPUT]", 
     "inputs": [
         {
             "description": "If in an individual the proportion of genotype missing is higher than this parameter, that individual is excluded from the dataset.", 
