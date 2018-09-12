@@ -1,7 +1,7 @@
 {
     "tool-version": "1.0.0",
     "name": "imputePrepSanger",
-    "command-line": "cp /imputePrepSanger/*.awk . || exit 20 ; ln -f -s /fix_data fix_data || exit 21 ; test -f [VAR_DATA]/*.ped || ( echo Missing PED file && exit 22 ) ; test -f [VAR_DATA]/*.strand || ( echo Missing STRAND file && exit 23 ) ; pl=$(basename [VAR_DATA]/*.ped .ped) ; st=$(basename [VAR_DATA]/*.strand .strand) ; bash imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] fix_data [OUTPUT]",
+    "command-line": "cp /imputePrepSanger/*.awk . || exit 20 ; mkdir -p fix_data || exit 21 ; ln -f -s /fix_data/* fix_data || exit 21 ; test -f [VAR_DATA]/*.ped || ( echo Missing PED file && exit 22 ) ; test -f [VAR_DATA]/*.strand || ( echo Missing STRAND file && exit 23 ) ; pl=$(basename [VAR_DATA]/*.ped .ped) ; st=$(basename [VAR_DATA]/*.strand .strand) ; bash imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] fix_data [OUTPUT]",
     "inputs": [
         {
             "description": "If in an individual the proportion of genotype missing is higher than this parameter, that individual is excluded from the dataset.",
