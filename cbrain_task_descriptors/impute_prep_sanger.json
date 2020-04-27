@@ -1,6 +1,7 @@
 {
     "tool-version": "1.0.0",
     "name": "imputePrepSanger",
+    "author": "Greenwood Lab Montreal",
     "command-line": "cp /imputePrepSanger/*.awk . || exit 20 ; mkdir -p fix_data || exit 21 ; ln -f -s /fix_data/* fix_data || exit 21 ; test -f [VAR_DATA]/*.ped || ( echo Missing PED file && exit 22 ) ; test -f [VAR_DATA]/*.strand || ( echo Missing STRAND file && exit 23 ) ; pl=$(basename [VAR_DATA]/*.ped .ped) ; st=$(basename [VAR_DATA]/*.strand .strand) ; bash imputePrep_script.sh ${pl} ${st} [MIND] [GENO] [MAF] [HWE] [VAR_DATA] fix_data [OUTPUT]",
     "inputs": [
         {
@@ -83,5 +84,8 @@
     "suggested-resources": {
         "walltime-estimate": 10000
     },
-    "description": "This pipeline takes genotype files, and adjusts the strand, the positions, the reference alleles, performs quality control steps and output a vcf file that satisfies the requirement for submittion to the Sanger Imputation Service (https://imputation.sanger.ac.uk/) for imputation using the Haplotype Reference Consortim reference panel. The strand files for most genotyping chip can be found on Will Rayner's website (http://www.well.ox.ac.uk/~wrayner/strand/)."
+    "description": "This pipeline takes genotype files, and adjusts the strand, the positions, the reference alleles, performs quality control steps and output a vcf file that satisfies the requirement for submittion to the Sanger Imputation Service (https://imputation.sanger.ac.uk/) for imputation using the Haplotype Reference Consortim reference panel. The strand files for most genotyping chip can be found on Will Rayner's website (http://www.well.ox.ac.uk/~wrayner/strand/).",
+    "custom": {
+        "cbrain:author": "Natacha Beck"
+    }
 }
