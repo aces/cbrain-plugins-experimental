@@ -1,0 +1,70 @@
+{
+    "command-line": "nextflow run /tractoflow/main.nf --[TYPE] [DATA_FOLDER] [DTI_SHELLS] [FODF_SHELLS] [OUTPUT]",
+    "container-image": {
+        "image": "scilus/docker-tractoflow:2.1.0",
+        "index": "docker://",
+        "type": "singularity"
+    },
+    "description": "TractoFlow pipeline is developed by the Sherbrooke Connectivity Imaging Lab (SCIL) in order to process diffusion MRI dataset from the raw data to the tractography. The pipeline is based on Nextflow and Singularity. The goal with this pipeline is to be fast and reproducible.",
+    "error-codes": [
+        {
+            "code": 1,
+            "description": "Crashed"
+        }
+    ],
+    "inputs": [
+        {
+            "description": "Can be used with BIDS dataset or standard dataset.",
+            "value-key": "[TYPE]",
+            "type": "String",
+            "list": false,
+            "value-choices": [
+                "root",
+                "bids"
+            ],
+            "optional": true,
+            "id": "type",
+            "name": "Data type",
+            "default-value": "root"
+        },
+        {
+            "id": "DATA_FOLDER",
+            "name": "Input folder",
+            "optional": false,
+            "type": "File",
+            "value-key": "[DATA_FOLDER]"
+        },
+        {
+            "command-line-flag": "--dti_shells",
+            "id": "DTI_SHELLS",
+            "name": "DTI metrics (typically b-value < 1200 e.g. “0 1000”) ",
+            "optional": false,
+            "type": "String",
+            "value-key": "[DTI_SHELLS]"
+        },
+        {
+            "command-line-flag": "--fodf_shells",
+            "id": "FODF_SHELLS",
+            "name": "shells used to compute the fODF metrics (typically b > 700 e.g. “0 1000 2000”",
+            "optional": false,
+            "type": "String",
+            "value-key": "[FODF_SHELLS]"
+        }
+    ],
+    "name": "TractoFlow",
+    "output-files": [
+        {
+            "command-line-flag": "--output_dir",
+            "id": "OUTPUT",
+            "name": "Output",
+            "optional": false,
+            "path-template": "Output",
+            "value-key": "[OUTPUT]"
+        }
+    ],
+    "schema-version": "0.5",
+    "suggested-resources": {
+        "walltime-estimate": 3600
+    },
+    "tool-version": "v0.1.0"
+}
