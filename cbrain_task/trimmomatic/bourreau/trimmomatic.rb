@@ -112,7 +112,7 @@ class CbrainTask::Trimmomatic < ClusterTask
         outname = infile.name.sub(/\.gz$/i,"") + ".trim.gz"
       else
         keywords = output_renaming_standard_keywords # std keywords, like '{time}' and '{date}'
-        output_renaming_add_numbered_keywords(keywords, infile.name, "in") # add '{in-1}', '{in-2}' etc
+        output_renaming_add_numbered_keywords(keywords, infile.name, "in-") # add '{in-1}', '{in-2}' etc
         outname  = pattern.pattern_substitute(keywords)
       end
       cb_error "Collision for output filename '#{outname}'." if outnames[outname]
