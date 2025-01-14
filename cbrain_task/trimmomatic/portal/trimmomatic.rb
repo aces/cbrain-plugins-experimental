@@ -74,7 +74,7 @@ class CbrainTask::Trimmomatic < PortalTask
       # Adjust description
       task.description  = (task.description.presence || "").strip
       task.description += "\n\n" if task.description.present?
-      task.description += Userfile.where(:id => subset_ids).limit(10).raw_first_column(:name).join("\n")
+      task.description += Userfile.where(:id => subset_ids).limit(10).pluck(:name).join("\n")
 
       task_list << task
     end

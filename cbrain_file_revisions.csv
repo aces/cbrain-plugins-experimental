@@ -1,6 +1,6 @@
-v6.2.0 -#- 2022-08-09 15:37:53 -0400 -#- CBRAIN Team -#- __cbrain-plugins-experimental_TAG__
-a29ac0ea8c4e1df42bad376136e4860cb62db641 -#- 2021-02-26 11:04:34 -0500 -#- Pierre Rioux -#- __cbrain-plugins-experimental_HEAD__
-a29ac0ea8c4e1df42bad376136e4860cb62db641 -#- 2021-02-26 11:04:34 -0500 -#- Pierre Rioux -#- cbrain_file_revisions.csv
+v6.1.0-1 -#- 2023-01-26 14:23:15 -0500 -#- CBRAIN Team -#- __cbrain-plugins-experimental_TAG__
+f040b5e0a9898434f84cf277b3725e96a34f38b1 -#- 2022-08-09 15:38:59 -0400 -#- Pierre Rioux -#- __cbrain-plugins-experimental_HEAD__
+f040b5e0a9898434f84cf277b3725e96a34f38b1 -#- 2022-08-09 15:38:59 -0400 -#- Pierre Rioux -#- cbrain_file_revisions.csv
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/analyze2hrrt/bourreau/analyze2hrrt.rb
 41490862731e3431004d02e6ae651fd5b619b89e -#- 2015-04-20 15:50:51 -0400 -#- Natacha Beck -#- cbrain_task/analyze2hrrt/portal/analyze2hrrt.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/analyze2hrrt/views/_show_params.html.erb
@@ -99,7 +99,7 @@ d8fecf79295d5970302fac131fb9b5b51c2ae791 -#- 2015-04-07 15:55:21 -0400 -#- Pierr
 d8fecf79295d5970302fac131fb9b5b51c2ae791 -#- 2015-04-07 15:55:21 -0400 -#- Pierre Rioux -#- cbrain_task/spmbatch/views/_spmbatch_validate_note.html.erb
 4898ce7db13247ca9663ab70f7bb0aa354467850 -#- 2015-04-20 16:39:58 -0400 -#- Pierre Rioux -#- cbrain_task/spmbatch/views/_task_params.html.erb
 d8fecf79295d5970302fac131fb9b5b51c2ae791 -#- 2015-04-07 15:55:21 -0400 -#- Pierre Rioux -#- cbrain_task/spmbatch/views/public/edit_params_help.html
-41490862731e3431004d02e6ae651fd5b619b89e -#- 2015-04-20 15:50:51 -0400 -#- Natacha Beck -#- cbrain_task/trimmomatic/bourreau/trimmomatic.rb
+f040b5e0a9898434f84cf277b3725e96a34f38b1 -#- 2022-08-09 15:38:59 -0400 -#- Pierre Rioux -#- cbrain_task/trimmomatic/bourreau/trimmomatic.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/common/trimmomatic.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/portal/trimmomatic.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/views/_show_params.html.erb
