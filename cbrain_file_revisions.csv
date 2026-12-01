@@ -1,6 +1,9 @@
-v6.1.0-1 -#- 2023-01-26 14:23:15 -0500 -#- CBRAIN Team -#- __cbrain-plugins-experimental_TAG__
-f040b5e0a9898434f84cf277b3725e96a34f38b1 -#- 2022-08-09 15:38:59 -0400 -#- Pierre Rioux -#- __cbrain-plugins-experimental_HEAD__
-f040b5e0a9898434f84cf277b3725e96a34f38b1 -#- 2022-08-09 15:38:59 -0400 -#- Pierre Rioux -#- cbrain_file_revisions.csv
+v8.0.0 -#- 2026-12-01 15:54:26 -0500 -#- CBRAIN Team -#- __cbrain-plugins-experimental_TAG__
+9ca9ec5e99e43afd07e6bb9e928e544bd37d09c7 -#- 2026-08-06 12:49:46 -0400 -#- Pierre Rioux -#- __cbrain-plugins-experimental_HEAD__
+2f121e68c6a5e0b544847af7b16ed8c1e41615e8 -#- 2025-12-28 10:53:11 -0500 -#- Pierre Rioux -#- boutiques_descriptors/fsl_eddy_hcp_cuda.json
+2f121e68c6a5e0b544847af7b16ed8c1e41615e8 -#- 2025-12-28 10:53:11 -0500 -#- Pierre Rioux -#- boutiques_descriptors/subfolder_extractor.json
+2f121e68c6a5e0b544847af7b16ed8c1e41615e8 -#- 2025-12-28 10:53:11 -0500 -#- Pierre Rioux -#- boutiques_descriptors/tractoflow.json
+9c94f89aba9eb370ffb9c94c82cc93fadd304d62 -#- 2025-01-14 15:31:27 -0500 -#- Pierre Rioux -#- cbrain_file_revisions.csv
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/analyze2hrrt/bourreau/analyze2hrrt.rb
 41490862731e3431004d02e6ae651fd5b619b89e -#- 2015-04-20 15:50:51 -0400 -#- Natacha Beck -#- cbrain_task/analyze2hrrt/portal/analyze2hrrt.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/analyze2hrrt/views/_show_params.html.erb
@@ -101,10 +104,9 @@ d8fecf79295d5970302fac131fb9b5b51c2ae791 -#- 2015-04-07 15:55:21 -0400 -#- Pierr
 d8fecf79295d5970302fac131fb9b5b51c2ae791 -#- 2015-04-07 15:55:21 -0400 -#- Pierre Rioux -#- cbrain_task/spmbatch/views/public/edit_params_help.html
 f040b5e0a9898434f84cf277b3725e96a34f38b1 -#- 2022-08-09 15:38:59 -0400 -#- Pierre Rioux -#- cbrain_task/trimmomatic/bourreau/trimmomatic.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/common/trimmomatic.rb
-7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/portal/trimmomatic.rb
+9c94f89aba9eb370ffb9c94c82cc93fadd304d62 -#- 2025-01-14 15:31:27 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/portal/trimmomatic.rb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/views/_show_params.html.erb
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- cbrain_task/trimmomatic/views/_task_params.html.erb
-4dfe93e565aae060a92993237eb89ce8bfa41250 -#- 2018-08-02 16:22:53 -0400 -#- Shawn T. Brown -#- cbrain_task_descriptors/fsl_eddy_hcp_cuda.json
 7c0766178a7ff4d37d8bd161dfdd19a3f4ba0760 -#- 2015-01-13 15:00:30 -0500 -#- Pierre Rioux -#- userfiles/fastaq_file/fastaq_file.rb
 6cee056ff78c1f0fa285f6933024da12a5cb430e -#- 2016-08-30 10:39:38 -0400 -#- Natacha Beck -#- userfiles/methylation_output/methylation_output.rb
 0fa25ea4517d2ecdd1a0cc4717335ba826a74aaa -#- 2016-09-02 09:48:31 -0400 -#- Natacha Beck -#- userfiles/methylation_output/views/_methylation_output.html.erb

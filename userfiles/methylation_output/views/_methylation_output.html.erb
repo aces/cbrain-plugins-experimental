@@ -40,7 +40,7 @@
     base_dir = (base_directory || params[:base_directory]) rescue ""  # might be unset
 %>
 
-<%= render :file    => FileCollection.find_viewer(:file_collection).partial_path,
+<%= render :partial => FileCollection.find_viewer(:file_collection).partial_path,
            :locals  => { :base_directory => base_dir }
 %>
 
